@@ -46,7 +46,7 @@ type TransactionDetailResponseTenderInfo struct {
 	AccountToken *string `json:"accountToken,omitempty"`
 	AccountTokenMessage *string `json:"accountTokenMessage,omitempty"`
 	CreateAccountToken *bool `json:"createAccountToken,omitempty"`
-	CommissionType *string `json:"commissionType,omitempty"`
+	CommissionType *TransactionPaymentResponseAchTenderInfoCommissionType `json:"commissionType,omitempty"`
 	CommissionValue *float32 `json:"commissionValue,omitempty"`
 	CommissionFixedValue *float32 `json:"commissionFixedValue,omitempty"`
 	Currency *string `json:"currency,omitempty"`
@@ -935,9 +935,9 @@ func (o *TransactionDetailResponseTenderInfo) SetCreateAccountToken(v bool) {
 }
 
 // GetCommissionType returns the CommissionType field value if set, zero value otherwise.
-func (o *TransactionDetailResponseTenderInfo) GetCommissionType() string {
+func (o *TransactionDetailResponseTenderInfo) GetCommissionType() TransactionPaymentResponseAchTenderInfoCommissionType {
 	if o == nil || IsNil(o.CommissionType) {
-		var ret string
+		var ret TransactionPaymentResponseAchTenderInfoCommissionType
 		return ret
 	}
 	return *o.CommissionType
@@ -945,7 +945,7 @@ func (o *TransactionDetailResponseTenderInfo) GetCommissionType() string {
 
 // GetCommissionTypeOk returns a tuple with the CommissionType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TransactionDetailResponseTenderInfo) GetCommissionTypeOk() (*string, bool) {
+func (o *TransactionDetailResponseTenderInfo) GetCommissionTypeOk() (*TransactionPaymentResponseAchTenderInfoCommissionType, bool) {
 	if o == nil || IsNil(o.CommissionType) {
 		return nil, false
 	}
@@ -961,8 +961,8 @@ func (o *TransactionDetailResponseTenderInfo) HasCommissionType() bool {
 	return false
 }
 
-// SetCommissionType gets a reference to the given string and assigns it to the CommissionType field.
-func (o *TransactionDetailResponseTenderInfo) SetCommissionType(v string) {
+// SetCommissionType gets a reference to the given TransactionPaymentResponseAchTenderInfoCommissionType and assigns it to the CommissionType field.
+func (o *TransactionDetailResponseTenderInfo) SetCommissionType(v TransactionPaymentResponseAchTenderInfoCommissionType) {
 	o.CommissionType = &v
 }
 

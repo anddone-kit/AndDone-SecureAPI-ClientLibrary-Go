@@ -177,7 +177,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	pFLitePaymentLinkRequest := *openapiclient.NewPFLitePaymentLinkRequest("QuoteKey_example", "Title_example", "PaymentDescription_example", "ExpireIn_example", "ExpireInUnit_example", []openapiclient.PFLitePaymentLinkRequestReferenceDataListInner{*openapiclient.NewPFLitePaymentLinkRequestReferenceDataListInner("ReferenceType_example", "ReferenceKey_example")}, *openapiclient.NewPFLitePaymentLinkRequestSettings("SelectedCustomerFields_example", "AdditionalDetailsPreference_example", *openapiclient.NewPaymentLinkRequestSettingsIntent([]string{"PaymentTypes_example"}))) // PFLitePaymentLinkRequest | Payment Link Request
+	pFLitePaymentLinkRequest := *openapiclient.NewPFLitePaymentLinkRequest("QuoteKey_example", "Title_example", "PaymentDescription_example", int32(123), "ExpireInUnit_example", []openapiclient.PFLitePaymentLinkRequestReferenceDataListInner{*openapiclient.NewPFLitePaymentLinkRequestReferenceDataListInner("ReferenceType_example", "ReferenceKey_example")}, *openapiclient.NewPFLitePaymentLinkRequestSettings("SelectedCustomerFields_example", "AdditionalDetailsPreference_example", *openapiclient.NewPaymentLinkRequestSettingsIntent([]string{"PaymentTypes_example"}))) // PFLitePaymentLinkRequest | Payment Link Request
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

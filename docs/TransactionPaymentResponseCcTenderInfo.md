@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **AccountToken** | Pointer to **string** |  | [optional] 
 **AccountTokenMessage** | Pointer to **string** |  | [optional] 
 **CreateAccountToken** | Pointer to **bool** |  | [optional] 
-**CommissionType** | Pointer to **string** |  | [optional] 
+**CommissionType** | Pointer to [**TransactionPaymentResponseAchTenderInfoCommissionType**](TransactionPaymentResponseAchTenderInfoCommissionType.md) |  | [optional] 
 **CommissionValue** | Pointer to **float32** |  | [optional] 
 **CommissionFixedValue** | Pointer to **float32** |  | [optional] 
 
@@ -523,20 +523,20 @@ HasCreateAccountToken returns a boolean if a field has been set.
 
 ### GetCommissionType
 
-`func (o *TransactionPaymentResponseCcTenderInfo) GetCommissionType() string`
+`func (o *TransactionPaymentResponseCcTenderInfo) GetCommissionType() TransactionPaymentResponseAchTenderInfoCommissionType`
 
 GetCommissionType returns the CommissionType field if non-nil, zero value otherwise.
 
 ### GetCommissionTypeOk
 
-`func (o *TransactionPaymentResponseCcTenderInfo) GetCommissionTypeOk() (*string, bool)`
+`func (o *TransactionPaymentResponseCcTenderInfo) GetCommissionTypeOk() (*TransactionPaymentResponseAchTenderInfoCommissionType, bool)`
 
 GetCommissionTypeOk returns a tuple with the CommissionType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCommissionType
 
-`func (o *TransactionPaymentResponseCcTenderInfo) SetCommissionType(v string)`
+`func (o *TransactionPaymentResponseCcTenderInfo) SetCommissionType(v TransactionPaymentResponseAchTenderInfoCommissionType)`
 
 SetCommissionType sets CommissionType field to given value.
 

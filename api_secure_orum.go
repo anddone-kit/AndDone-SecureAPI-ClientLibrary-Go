@@ -76,7 +76,7 @@ func (r ApiSecureBankaccountsDetailsPostRequest) VerificationEntityRequest(verif
 	return r
 }
 
-func (r ApiSecureBankaccountsDetailsPostRequest) Execute() ([]VerifyBankAccountResponse, *http.Response, error) {
+func (r ApiSecureBankaccountsDetailsPostRequest) Execute() (*VerifyBankAccountResponse, *http.Response, error) {
 	return r.ApiService.SecureBankaccountsDetailsPostExecute(r)
 }
 
@@ -94,13 +94,13 @@ func (a *SecureOrumAPIService) SecureBankaccountsDetailsPost(ctx context.Context
 }
 
 // Execute executes the request
-//  @return []VerifyBankAccountResponse
-func (a *SecureOrumAPIService) SecureBankaccountsDetailsPostExecute(r ApiSecureBankaccountsDetailsPostRequest) ([]VerifyBankAccountResponse, *http.Response, error) {
+//  @return VerifyBankAccountResponse
+func (a *SecureOrumAPIService) SecureBankaccountsDetailsPostExecute(r ApiSecureBankaccountsDetailsPostRequest) (*VerifyBankAccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []VerifyBankAccountResponse
+		localVarReturnValue  *VerifyBankAccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecureOrumAPIService.SecureBankaccountsDetailsPost")
@@ -260,7 +260,7 @@ func (r ApiSecureBankaccountsVerifyPostRequest) VerifyBankAccountRequest(verifyB
 	return r
 }
 
-func (r ApiSecureBankaccountsVerifyPostRequest) Execute() ([]VerifyBankAccountResponse, *http.Response, error) {
+func (r ApiSecureBankaccountsVerifyPostRequest) Execute() (*VerifyBankAccountResponse, *http.Response, error) {
 	return r.ApiService.SecureBankaccountsVerifyPostExecute(r)
 }
 
@@ -278,13 +278,13 @@ func (a *SecureOrumAPIService) SecureBankaccountsVerifyPost(ctx context.Context)
 }
 
 // Execute executes the request
-//  @return []VerifyBankAccountResponse
-func (a *SecureOrumAPIService) SecureBankaccountsVerifyPostExecute(r ApiSecureBankaccountsVerifyPostRequest) ([]VerifyBankAccountResponse, *http.Response, error) {
+//  @return VerifyBankAccountResponse
+func (a *SecureOrumAPIService) SecureBankaccountsVerifyPostExecute(r ApiSecureBankaccountsVerifyPostRequest) (*VerifyBankAccountResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []VerifyBankAccountResponse
+		localVarReturnValue  *VerifyBankAccountResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecureOrumAPIService.SecureBankaccountsVerifyPost")

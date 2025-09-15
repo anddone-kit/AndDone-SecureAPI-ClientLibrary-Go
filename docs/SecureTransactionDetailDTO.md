@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **TraceNumber** | Pointer to **string** |  | [optional] 
 **TransactionCode** | Pointer to **string** |  | [optional] 
 **TransactionOrigin** | Pointer to **string** |  | [optional] 
-**RefundOrigin** | Pointer to **int32** |  | [optional] 
+**RefundOrigin** | Pointer to [**TransactionPaymentResponseRefundOrigin**](TransactionPaymentResponseRefundOrigin.md) |  | [optional] 
 **BillingContact** | Pointer to [**TransactionPaymentResponseBillingContact**](TransactionPaymentResponseBillingContact.md) |  | [optional] 
 **ShippingContact** | Pointer to [**TransactionPaymentResponseBillingContact**](TransactionPaymentResponseBillingContact.md) |  | [optional] 
 **ReferenceTransactionId** | Pointer to **string** |  | [optional] 
@@ -171,20 +171,20 @@ HasTransactionOrigin returns a boolean if a field has been set.
 
 ### GetRefundOrigin
 
-`func (o *SecureTransactionDetailDTO) GetRefundOrigin() int32`
+`func (o *SecureTransactionDetailDTO) GetRefundOrigin() TransactionPaymentResponseRefundOrigin`
 
 GetRefundOrigin returns the RefundOrigin field if non-nil, zero value otherwise.
 
 ### GetRefundOriginOk
 
-`func (o *SecureTransactionDetailDTO) GetRefundOriginOk() (*int32, bool)`
+`func (o *SecureTransactionDetailDTO) GetRefundOriginOk() (*TransactionPaymentResponseRefundOrigin, bool)`
 
 GetRefundOriginOk returns a tuple with the RefundOrigin field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRefundOrigin
 
-`func (o *SecureTransactionDetailDTO) SetRefundOrigin(v int32)`
+`func (o *SecureTransactionDetailDTO) SetRefundOrigin(v TransactionPaymentResponseRefundOrigin)`
 
 SetRefundOrigin sets RefundOrigin field to given value.
 

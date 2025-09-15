@@ -72,7 +72,7 @@ type MerchantTransactionEntityResponseDataInner struct {
 	AdjustmentDisplayName *string `json:"adjustmentDisplayName,omitempty"`
 	AdjustmentDescriptorMessage *string `json:"adjustmentDescriptorMessage,omitempty"`
 	PaymentAdjustmentType *string `json:"paymentAdjustmentType,omitempty"`
-	CommissionType *string `json:"commissionType,omitempty"`
+	CommissionType *TransactionPaymentResponseAchTenderInfoCommissionType `json:"commissionType,omitempty"`
 	CommissionValue *float32 `json:"commissionValue,omitempty"`
 	CommissionFixedValue *float32 `json:"commissionFixedValue,omitempty"`
 	AccountToken *string `json:"accountToken,omitempty"`
@@ -1799,9 +1799,9 @@ func (o *MerchantTransactionEntityResponseDataInner) SetPaymentAdjustmentType(v 
 }
 
 // GetCommissionType returns the CommissionType field value if set, zero value otherwise.
-func (o *MerchantTransactionEntityResponseDataInner) GetCommissionType() string {
+func (o *MerchantTransactionEntityResponseDataInner) GetCommissionType() TransactionPaymentResponseAchTenderInfoCommissionType {
 	if o == nil || IsNil(o.CommissionType) {
-		var ret string
+		var ret TransactionPaymentResponseAchTenderInfoCommissionType
 		return ret
 	}
 	return *o.CommissionType
@@ -1809,7 +1809,7 @@ func (o *MerchantTransactionEntityResponseDataInner) GetCommissionType() string 
 
 // GetCommissionTypeOk returns a tuple with the CommissionType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MerchantTransactionEntityResponseDataInner) GetCommissionTypeOk() (*string, bool) {
+func (o *MerchantTransactionEntityResponseDataInner) GetCommissionTypeOk() (*TransactionPaymentResponseAchTenderInfoCommissionType, bool) {
 	if o == nil || IsNil(o.CommissionType) {
 		return nil, false
 	}
@@ -1825,8 +1825,8 @@ func (o *MerchantTransactionEntityResponseDataInner) HasCommissionType() bool {
 	return false
 }
 
-// SetCommissionType gets a reference to the given string and assigns it to the CommissionType field.
-func (o *MerchantTransactionEntityResponseDataInner) SetCommissionType(v string) {
+// SetCommissionType gets a reference to the given TransactionPaymentResponseAchTenderInfoCommissionType and assigns it to the CommissionType field.
+func (o *MerchantTransactionEntityResponseDataInner) SetCommissionType(v TransactionPaymentResponseAchTenderInfoCommissionType) {
 	o.CommissionType = &v
 }
 

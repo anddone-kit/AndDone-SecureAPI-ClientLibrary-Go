@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PaymentTypes** | Pointer to **string** |  | [optional] 
+**PaymentTypes** | Pointer to **[]string** |  | [optional] 
 
 ## Methods
 
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetPaymentTypes
 
-`func (o *SecureTokenLinkResponseIntent) GetPaymentTypes() string`
+`func (o *SecureTokenLinkResponseIntent) GetPaymentTypes() []string`
 
 GetPaymentTypes returns the PaymentTypes field if non-nil, zero value otherwise.
 
 ### GetPaymentTypesOk
 
-`func (o *SecureTokenLinkResponseIntent) GetPaymentTypesOk() (*string, bool)`
+`func (o *SecureTokenLinkResponseIntent) GetPaymentTypesOk() (*[]string, bool)`
 
 GetPaymentTypesOk returns a tuple with the PaymentTypes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPaymentTypes
 
-`func (o *SecureTokenLinkResponseIntent) SetPaymentTypes(v string)`
+`func (o *SecureTokenLinkResponseIntent) SetPaymentTypes(v []string)`
 
 SetPaymentTypes sets PaymentTypes field to given value.
 

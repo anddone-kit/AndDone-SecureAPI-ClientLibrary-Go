@@ -45,7 +45,7 @@ type PFEndorsementRequestQuotePoliciesInner struct {
 	// This denotes the expiration date and it is required if adding new policy.
 	ExpirationDate string `json:"expirationDate"`
 	// This denotes the number of terms.
-	Term *float32 `json:"term,omitempty"`
+	Term *int32 `json:"term,omitempty"`
 	// This denotes the minimum earned amount.
 	MinimumEarned *float32 `json:"minimumEarned,omitempty"`
 	// This denotes the minimum earned percent.
@@ -481,9 +481,9 @@ func (o *PFEndorsementRequestQuotePoliciesInner) SetExpirationDate(v string) {
 }
 
 // GetTerm returns the Term field value if set, zero value otherwise.
-func (o *PFEndorsementRequestQuotePoliciesInner) GetTerm() float32 {
+func (o *PFEndorsementRequestQuotePoliciesInner) GetTerm() int32 {
 	if o == nil || IsNil(o.Term) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.Term
@@ -491,7 +491,7 @@ func (o *PFEndorsementRequestQuotePoliciesInner) GetTerm() float32 {
 
 // GetTermOk returns a tuple with the Term field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuotePoliciesInner) GetTermOk() (*float32, bool) {
+func (o *PFEndorsementRequestQuotePoliciesInner) GetTermOk() (*int32, bool) {
 	if o == nil || IsNil(o.Term) {
 		return nil, false
 	}
@@ -507,8 +507,8 @@ func (o *PFEndorsementRequestQuotePoliciesInner) HasTerm() bool {
 	return false
 }
 
-// SetTerm gets a reference to the given float32 and assigns it to the Term field.
-func (o *PFEndorsementRequestQuotePoliciesInner) SetTerm(v float32) {
+// SetTerm gets a reference to the given int32 and assigns it to the Term field.
+func (o *PFEndorsementRequestQuotePoliciesInner) SetTerm(v int32) {
 	o.Term = &v
 }
 

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **IsSuccessStatusCode** | Pointer to **bool** |  | [optional] 
 **Message** | Pointer to **string** |  | [optional] 
 **ErrorCode** | Pointer to **string** |  | [optional] 
-**StatusCode** | Pointer to **string** |  | [optional] 
+**StatusCode** | Pointer to **float32** |  | [optional] 
 
 ## Methods
 
@@ -105,20 +105,20 @@ HasErrorCode returns a boolean if a field has been set.
 
 ### GetStatusCode
 
-`func (o *VerifyBankAccountResponseHttpResponse) GetStatusCode() string`
+`func (o *VerifyBankAccountResponseHttpResponse) GetStatusCode() float32`
 
 GetStatusCode returns the StatusCode field if non-nil, zero value otherwise.
 
 ### GetStatusCodeOk
 
-`func (o *VerifyBankAccountResponseHttpResponse) GetStatusCodeOk() (*string, bool)`
+`func (o *VerifyBankAccountResponseHttpResponse) GetStatusCodeOk() (*float32, bool)`
 
 GetStatusCodeOk returns a tuple with the StatusCode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatusCode
 
-`func (o *VerifyBankAccountResponseHttpResponse) SetStatusCode(v string)`
+`func (o *VerifyBankAccountResponseHttpResponse) SetStatusCode(v float32)`
 
 SetStatusCode sets StatusCode field to given value.
 

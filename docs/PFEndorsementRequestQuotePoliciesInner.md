@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **Coverage** | Pointer to **string** | This denotes the coverage and it is required if adding new policy. | [optional] 
 **EffectiveDate** | **string** | This denotes the effective date. | 
 **ExpirationDate** | **string** | This denotes the expiration date and it is required if adding new policy. | 
-**Term** | Pointer to **float32** | This denotes the number of terms. | [optional] 
+**Term** | Pointer to **int32** | This denotes the number of terms. | [optional] 
 **MinimumEarned** | Pointer to **float32** | This denotes the minimum earned amount. | [optional] 
 **MinimumEarnedPercent** | Pointer to **float32** | This denotes the minimum earned percent. | [optional] 
 **Auditable** | Pointer to **bool** | This denotes the flag if it is auditable or not. | [optional] 
@@ -360,20 +360,20 @@ SetExpirationDate sets ExpirationDate field to given value.
 
 ### GetTerm
 
-`func (o *PFEndorsementRequestQuotePoliciesInner) GetTerm() float32`
+`func (o *PFEndorsementRequestQuotePoliciesInner) GetTerm() int32`
 
 GetTerm returns the Term field if non-nil, zero value otherwise.
 
 ### GetTermOk
 
-`func (o *PFEndorsementRequestQuotePoliciesInner) GetTermOk() (*float32, bool)`
+`func (o *PFEndorsementRequestQuotePoliciesInner) GetTermOk() (*int32, bool)`
 
 GetTermOk returns a tuple with the Term field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTerm
 
-`func (o *PFEndorsementRequestQuotePoliciesInner) SetTerm(v float32)`
+`func (o *PFEndorsementRequestQuotePoliciesInner) SetTerm(v int32)`
 
 SetTerm sets Term field to given value.
 

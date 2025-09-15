@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **IsPayInFull** | Pointer to **bool** |  | [optional] 
 **Title** | **string** |  | 
 **PaymentDescription** | **string** |  | 
-**ExpireIn** | **string** |  | 
+**ExpireIn** | **int32** |  | 
 **ExpireInUnit** | **string** |  | 
 **ReferenceDataList** | [**[]PFLitePaymentLinkRequestReferenceDataListInner**](PFLitePaymentLinkRequestReferenceDataListInner.md) |  | 
 **CallbackParameters** | Pointer to [**PFLitePaymentLinkRequestCallbackParameters**](PFLitePaymentLinkRequestCallbackParameters.md) |  | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewPFLitePaymentLinkRequest
 
-`func NewPFLitePaymentLinkRequest(quoteKey string, title string, paymentDescription string, expireIn string, expireInUnit string, referenceDataList []PFLitePaymentLinkRequestReferenceDataListInner, settings PFLitePaymentLinkRequestSettings, ) *PFLitePaymentLinkRequest`
+`func NewPFLitePaymentLinkRequest(quoteKey string, title string, paymentDescription string, expireIn int32, expireInUnit string, referenceDataList []PFLitePaymentLinkRequestReferenceDataListInner, settings PFLitePaymentLinkRequestSettings, ) *PFLitePaymentLinkRequest`
 
 NewPFLitePaymentLinkRequest instantiates a new PFLitePaymentLinkRequest object
 This constructor will assign default values to properties that have it defined,
@@ -121,20 +121,20 @@ SetPaymentDescription sets PaymentDescription field to given value.
 
 ### GetExpireIn
 
-`func (o *PFLitePaymentLinkRequest) GetExpireIn() string`
+`func (o *PFLitePaymentLinkRequest) GetExpireIn() int32`
 
 GetExpireIn returns the ExpireIn field if non-nil, zero value otherwise.
 
 ### GetExpireInOk
 
-`func (o *PFLitePaymentLinkRequest) GetExpireInOk() (*string, bool)`
+`func (o *PFLitePaymentLinkRequest) GetExpireInOk() (*int32, bool)`
 
 GetExpireInOk returns a tuple with the ExpireIn field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExpireIn
 
-`func (o *PFLitePaymentLinkRequest) SetExpireIn(v string)`
+`func (o *PFLitePaymentLinkRequest) SetExpireIn(v int32)`
 
 SetExpireIn sets ExpireIn field to given value.
 

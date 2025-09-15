@@ -25,7 +25,7 @@ type PFLitePaymentLinkRequest struct {
 	IsPayInFull *bool `json:"isPayInFull,omitempty"`
 	Title string `json:"title"`
 	PaymentDescription string `json:"paymentDescription"`
-	ExpireIn string `json:"expireIn"`
+	ExpireIn int32 `json:"expireIn"`
 	ExpireInUnit string `json:"expireInUnit"`
 	ReferenceDataList []PFLitePaymentLinkRequestReferenceDataListInner `json:"referenceDataList"`
 	CallbackParameters *PFLitePaymentLinkRequestCallbackParameters `json:"callbackParameters,omitempty"`
@@ -39,7 +39,7 @@ type _PFLitePaymentLinkRequest PFLitePaymentLinkRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPFLitePaymentLinkRequest(quoteKey string, title string, paymentDescription string, expireIn string, expireInUnit string, referenceDataList []PFLitePaymentLinkRequestReferenceDataListInner, settings PFLitePaymentLinkRequestSettings) *PFLitePaymentLinkRequest {
+func NewPFLitePaymentLinkRequest(quoteKey string, title string, paymentDescription string, expireIn int32, expireInUnit string, referenceDataList []PFLitePaymentLinkRequestReferenceDataListInner, settings PFLitePaymentLinkRequestSettings) *PFLitePaymentLinkRequest {
 	this := PFLitePaymentLinkRequest{}
 	this.QuoteKey = quoteKey
 	this.Title = title
@@ -164,9 +164,9 @@ func (o *PFLitePaymentLinkRequest) SetPaymentDescription(v string) {
 }
 
 // GetExpireIn returns the ExpireIn field value
-func (o *PFLitePaymentLinkRequest) GetExpireIn() string {
+func (o *PFLitePaymentLinkRequest) GetExpireIn() int32 {
 	if o == nil {
-		var ret string
+		var ret int32
 		return ret
 	}
 
@@ -175,7 +175,7 @@ func (o *PFLitePaymentLinkRequest) GetExpireIn() string {
 
 // GetExpireInOk returns a tuple with the ExpireIn field value
 // and a boolean to check if the value has been set.
-func (o *PFLitePaymentLinkRequest) GetExpireInOk() (*string, bool) {
+func (o *PFLitePaymentLinkRequest) GetExpireInOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -183,7 +183,7 @@ func (o *PFLitePaymentLinkRequest) GetExpireInOk() (*string, bool) {
 }
 
 // SetExpireIn sets field value
-func (o *PFLitePaymentLinkRequest) SetExpireIn(v string) {
+func (o *PFLitePaymentLinkRequest) SetExpireIn(v int32) {
 	o.ExpireIn = v
 }
 

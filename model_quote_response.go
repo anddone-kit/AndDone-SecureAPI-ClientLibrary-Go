@@ -30,7 +30,7 @@ type QuoteResponse struct {
 	// The ID of the merchant.
 	MerchantId *string `json:"merchantId,omitempty"`
 	// The ID of the program.
-	ProgramId *float32 `json:"programId,omitempty"`
+	ProgramId *int32 `json:"programId,omitempty"`
 	// The name of the program.
 	ProgramName *string `json:"programName,omitempty"`
 	// The ID of the payment intent.
@@ -61,7 +61,7 @@ type QuoteResponse struct {
 	// Total amount.
 	TotalAmount *float32 `json:"totalAmount,omitempty"`
 	// The document stamp.
-	DocStamp *float32 `json:"docStamp,omitempty"`
+	DocStamp *int32 `json:"docStamp,omitempty"`
 	// The first due date.
 	FirstDueDate *string `json:"firstDueDate,omitempty"`
 	// The annual percentage rate (APR).
@@ -71,7 +71,7 @@ type QuoteResponse struct {
 	// The batch ID.
 	BatchId *string `json:"batchId,omitempty"`
 	// The number of payments retained.
-	PaymentsRetained *float32 `json:"paymentsRetained,omitempty"`
+	PaymentsRetained *int32 `json:"paymentsRetained,omitempty"`
 	// The amount retained from the payment.
 	PaymentRetainedAmount *float32 `json:"paymentRetainedAmount,omitempty"`
 	// The URL for the retail agent register login.
@@ -286,9 +286,9 @@ func (o *QuoteResponse) SetMerchantId(v string) {
 }
 
 // GetProgramId returns the ProgramId field value if set, zero value otherwise.
-func (o *QuoteResponse) GetProgramId() float32 {
+func (o *QuoteResponse) GetProgramId() int32 {
 	if o == nil || IsNil(o.ProgramId) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.ProgramId
@@ -296,7 +296,7 @@ func (o *QuoteResponse) GetProgramId() float32 {
 
 // GetProgramIdOk returns a tuple with the ProgramId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *QuoteResponse) GetProgramIdOk() (*float32, bool) {
+func (o *QuoteResponse) GetProgramIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ProgramId) {
 		return nil, false
 	}
@@ -312,8 +312,8 @@ func (o *QuoteResponse) HasProgramId() bool {
 	return false
 }
 
-// SetProgramId gets a reference to the given float32 and assigns it to the ProgramId field.
-func (o *QuoteResponse) SetProgramId(v float32) {
+// SetProgramId gets a reference to the given int32 and assigns it to the ProgramId field.
+func (o *QuoteResponse) SetProgramId(v int32) {
 	o.ProgramId = &v
 }
 
@@ -798,9 +798,9 @@ func (o *QuoteResponse) SetTotalAmount(v float32) {
 }
 
 // GetDocStamp returns the DocStamp field value if set, zero value otherwise.
-func (o *QuoteResponse) GetDocStamp() float32 {
+func (o *QuoteResponse) GetDocStamp() int32 {
 	if o == nil || IsNil(o.DocStamp) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.DocStamp
@@ -808,7 +808,7 @@ func (o *QuoteResponse) GetDocStamp() float32 {
 
 // GetDocStampOk returns a tuple with the DocStamp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *QuoteResponse) GetDocStampOk() (*float32, bool) {
+func (o *QuoteResponse) GetDocStampOk() (*int32, bool) {
 	if o == nil || IsNil(o.DocStamp) {
 		return nil, false
 	}
@@ -824,8 +824,8 @@ func (o *QuoteResponse) HasDocStamp() bool {
 	return false
 }
 
-// SetDocStamp gets a reference to the given float32 and assigns it to the DocStamp field.
-func (o *QuoteResponse) SetDocStamp(v float32) {
+// SetDocStamp gets a reference to the given int32 and assigns it to the DocStamp field.
+func (o *QuoteResponse) SetDocStamp(v int32) {
 	o.DocStamp = &v
 }
 
@@ -958,9 +958,9 @@ func (o *QuoteResponse) SetBatchId(v string) {
 }
 
 // GetPaymentsRetained returns the PaymentsRetained field value if set, zero value otherwise.
-func (o *QuoteResponse) GetPaymentsRetained() float32 {
+func (o *QuoteResponse) GetPaymentsRetained() int32 {
 	if o == nil || IsNil(o.PaymentsRetained) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.PaymentsRetained
@@ -968,7 +968,7 @@ func (o *QuoteResponse) GetPaymentsRetained() float32 {
 
 // GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *QuoteResponse) GetPaymentsRetainedOk() (*float32, bool) {
+func (o *QuoteResponse) GetPaymentsRetainedOk() (*int32, bool) {
 	if o == nil || IsNil(o.PaymentsRetained) {
 		return nil, false
 	}
@@ -984,8 +984,8 @@ func (o *QuoteResponse) HasPaymentsRetained() bool {
 	return false
 }
 
-// SetPaymentsRetained gets a reference to the given float32 and assigns it to the PaymentsRetained field.
-func (o *QuoteResponse) SetPaymentsRetained(v float32) {
+// SetPaymentsRetained gets a reference to the given int32 and assigns it to the PaymentsRetained field.
+func (o *QuoteResponse) SetPaymentsRetained(v int32) {
 	o.PaymentsRetained = &v
 }
 

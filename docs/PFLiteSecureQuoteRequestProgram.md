@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ProgramId** | Pointer to **string** |  | [optional] 
+**ProgramId** | Pointer to **int32** |  | [optional] 
 **LoanType** | **string** |  | 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetProgramId
 
-`func (o *PFLiteSecureQuoteRequestProgram) GetProgramId() string`
+`func (o *PFLiteSecureQuoteRequestProgram) GetProgramId() int32`
 
 GetProgramId returns the ProgramId field if non-nil, zero value otherwise.
 
 ### GetProgramIdOk
 
-`func (o *PFLiteSecureQuoteRequestProgram) GetProgramIdOk() (*string, bool)`
+`func (o *PFLiteSecureQuoteRequestProgram) GetProgramIdOk() (*int32, bool)`
 
 GetProgramIdOk returns a tuple with the ProgramId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgramId
 
-`func (o *PFLiteSecureQuoteRequestProgram) SetProgramId(v string)`
+`func (o *PFLiteSecureQuoteRequestProgram) SetProgramId(v int32)`
 
 SetProgramId sets ProgramId field to given value.
 

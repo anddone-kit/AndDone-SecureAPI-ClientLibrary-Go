@@ -19,7 +19,7 @@ var _ MappedNullable = &SecureTokenLinkResponseIntent{}
 
 // SecureTokenLinkResponseIntent struct for SecureTokenLinkResponseIntent
 type SecureTokenLinkResponseIntent struct {
-	PaymentTypes *string `json:"paymentTypes,omitempty"`
+	PaymentTypes []string `json:"paymentTypes,omitempty"`
 }
 
 // NewSecureTokenLinkResponseIntent instantiates a new SecureTokenLinkResponseIntent object
@@ -40,17 +40,17 @@ func NewSecureTokenLinkResponseIntentWithDefaults() *SecureTokenLinkResponseInte
 }
 
 // GetPaymentTypes returns the PaymentTypes field value if set, zero value otherwise.
-func (o *SecureTokenLinkResponseIntent) GetPaymentTypes() string {
+func (o *SecureTokenLinkResponseIntent) GetPaymentTypes() []string {
 	if o == nil || IsNil(o.PaymentTypes) {
-		var ret string
+		var ret []string
 		return ret
 	}
-	return *o.PaymentTypes
+	return o.PaymentTypes
 }
 
 // GetPaymentTypesOk returns a tuple with the PaymentTypes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SecureTokenLinkResponseIntent) GetPaymentTypesOk() (*string, bool) {
+func (o *SecureTokenLinkResponseIntent) GetPaymentTypesOk() ([]string, bool) {
 	if o == nil || IsNil(o.PaymentTypes) {
 		return nil, false
 	}
@@ -66,9 +66,9 @@ func (o *SecureTokenLinkResponseIntent) HasPaymentTypes() bool {
 	return false
 }
 
-// SetPaymentTypes gets a reference to the given string and assigns it to the PaymentTypes field.
-func (o *SecureTokenLinkResponseIntent) SetPaymentTypes(v string) {
-	o.PaymentTypes = &v
+// SetPaymentTypes gets a reference to the given []string and assigns it to the PaymentTypes field.
+func (o *SecureTokenLinkResponseIntent) SetPaymentTypes(v []string) {
+	o.PaymentTypes = v
 }
 
 func (o SecureTokenLinkResponseIntent) MarshalJSON() ([]byte, error) {

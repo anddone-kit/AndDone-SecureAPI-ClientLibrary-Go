@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **PFType** | Pointer to **string** | The type of premium finance. | [optional] 
 **IsEndorsement** | Pointer to **bool** | Indicates if the quote is an endorsement. | [optional] 
 **MerchantId** | Pointer to **string** | The ID of the merchant. | [optional] 
-**ProgramId** | Pointer to **float32** | The ID of the program. | [optional] 
+**ProgramId** | Pointer to **int32** | The ID of the program. | [optional] 
 **ProgramName** | Pointer to **string** | The name of the program. | [optional] 
 **PaymentIntentId** | Pointer to **string** | The ID of the payment intent. | [optional] 
 **AccountNumber** | Pointer to **string** | The account number. | [optional] 
@@ -25,12 +25,12 @@ Name | Type | Description | Notes
 **TotalPayments** | Pointer to **float32** | The total payments. | [optional] 
 **PaymentAmount** | Pointer to **float32** | The payment amount. | [optional] 
 **TotalAmount** | Pointer to **float32** | Total amount. | [optional] 
-**DocStamp** | Pointer to **float32** | The document stamp. | [optional] 
+**DocStamp** | Pointer to **int32** | The document stamp. | [optional] 
 **FirstDueDate** | Pointer to **string** | The first due date. | [optional] 
 **Apr** | Pointer to **float32** | The annual percentage rate (APR). | [optional] 
 **Installments** | Pointer to **int32** | The number of installments. | [optional] 
 **BatchId** | Pointer to **string** | The batch ID. | [optional] 
-**PaymentsRetained** | Pointer to **float32** | The number of payments retained. | [optional] 
+**PaymentsRetained** | Pointer to **int32** | The number of payments retained. | [optional] 
 **PaymentRetainedAmount** | Pointer to **float32** | The amount retained from the payment. | [optional] 
 **RetailAgentRegisterLoginURL** | Pointer to **string** | The URL for the retail agent register login. | [optional] 
 **InsuredName** | Pointer to **string** | The name of the insured. | [optional] 
@@ -193,20 +193,20 @@ HasMerchantId returns a boolean if a field has been set.
 
 ### GetProgramId
 
-`func (o *QuoteResponse) GetProgramId() float32`
+`func (o *QuoteResponse) GetProgramId() int32`
 
 GetProgramId returns the ProgramId field if non-nil, zero value otherwise.
 
 ### GetProgramIdOk
 
-`func (o *QuoteResponse) GetProgramIdOk() (*float32, bool)`
+`func (o *QuoteResponse) GetProgramIdOk() (*int32, bool)`
 
 GetProgramIdOk returns a tuple with the ProgramId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgramId
 
-`func (o *QuoteResponse) SetProgramId(v float32)`
+`func (o *QuoteResponse) SetProgramId(v int32)`
 
 SetProgramId sets ProgramId field to given value.
 
@@ -593,20 +593,20 @@ HasTotalAmount returns a boolean if a field has been set.
 
 ### GetDocStamp
 
-`func (o *QuoteResponse) GetDocStamp() float32`
+`func (o *QuoteResponse) GetDocStamp() int32`
 
 GetDocStamp returns the DocStamp field if non-nil, zero value otherwise.
 
 ### GetDocStampOk
 
-`func (o *QuoteResponse) GetDocStampOk() (*float32, bool)`
+`func (o *QuoteResponse) GetDocStampOk() (*int32, bool)`
 
 GetDocStampOk returns a tuple with the DocStamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDocStamp
 
-`func (o *QuoteResponse) SetDocStamp(v float32)`
+`func (o *QuoteResponse) SetDocStamp(v int32)`
 
 SetDocStamp sets DocStamp field to given value.
 
@@ -718,20 +718,20 @@ HasBatchId returns a boolean if a field has been set.
 
 ### GetPaymentsRetained
 
-`func (o *QuoteResponse) GetPaymentsRetained() float32`
+`func (o *QuoteResponse) GetPaymentsRetained() int32`
 
 GetPaymentsRetained returns the PaymentsRetained field if non-nil, zero value otherwise.
 
 ### GetPaymentsRetainedOk
 
-`func (o *QuoteResponse) GetPaymentsRetainedOk() (*float32, bool)`
+`func (o *QuoteResponse) GetPaymentsRetainedOk() (*int32, bool)`
 
 GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPaymentsRetained
 
-`func (o *QuoteResponse) SetPaymentsRetained(v float32)`
+`func (o *QuoteResponse) SetPaymentsRetained(v int32)`
 
 SetPaymentsRetained sets PaymentsRetained field to given value.
 

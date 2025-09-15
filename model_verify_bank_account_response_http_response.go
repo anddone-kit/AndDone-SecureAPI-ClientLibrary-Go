@@ -22,7 +22,7 @@ type VerifyBankAccountResponseHttpResponse struct {
 	IsSuccessStatusCode *bool `json:"isSuccessStatusCode,omitempty"`
 	Message *string `json:"message,omitempty"`
 	ErrorCode *string `json:"errorCode,omitempty"`
-	StatusCode *string `json:"statusCode,omitempty"`
+	StatusCode *float32 `json:"statusCode,omitempty"`
 }
 
 // NewVerifyBankAccountResponseHttpResponse instantiates a new VerifyBankAccountResponseHttpResponse object
@@ -139,9 +139,9 @@ func (o *VerifyBankAccountResponseHttpResponse) SetErrorCode(v string) {
 }
 
 // GetStatusCode returns the StatusCode field value if set, zero value otherwise.
-func (o *VerifyBankAccountResponseHttpResponse) GetStatusCode() string {
+func (o *VerifyBankAccountResponseHttpResponse) GetStatusCode() float32 {
 	if o == nil || IsNil(o.StatusCode) {
-		var ret string
+		var ret float32
 		return ret
 	}
 	return *o.StatusCode
@@ -149,7 +149,7 @@ func (o *VerifyBankAccountResponseHttpResponse) GetStatusCode() string {
 
 // GetStatusCodeOk returns a tuple with the StatusCode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VerifyBankAccountResponseHttpResponse) GetStatusCodeOk() (*string, bool) {
+func (o *VerifyBankAccountResponseHttpResponse) GetStatusCodeOk() (*float32, bool) {
 	if o == nil || IsNil(o.StatusCode) {
 		return nil, false
 	}
@@ -165,8 +165,8 @@ func (o *VerifyBankAccountResponseHttpResponse) HasStatusCode() bool {
 	return false
 }
 
-// SetStatusCode gets a reference to the given string and assigns it to the StatusCode field.
-func (o *VerifyBankAccountResponseHttpResponse) SetStatusCode(v string) {
+// SetStatusCode gets a reference to the given float32 and assigns it to the StatusCode field.
+func (o *VerifyBankAccountResponseHttpResponse) SetStatusCode(v float32) {
 	o.StatusCode = &v
 }
 

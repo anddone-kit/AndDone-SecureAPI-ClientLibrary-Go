@@ -57,7 +57,7 @@ Name | Type | Description | Notes
 **AdjustmentDisplayName** | Pointer to **string** |  | [optional] 
 **AdjustmentDescriptorMessage** | Pointer to **string** |  | [optional] 
 **PaymentAdjustmentType** | Pointer to **string** |  | [optional] 
-**CommissionType** | Pointer to **string** |  | [optional] 
+**CommissionType** | Pointer to [**TransactionPaymentResponseAchTenderInfoCommissionType**](TransactionPaymentResponseAchTenderInfoCommissionType.md) |  | [optional] 
 **CommissionValue** | Pointer to **float32** |  | [optional] 
 **CommissionFixedValue** | Pointer to **float32** |  | [optional] 
 **AccountToken** | Pointer to **string** |  | [optional] 
@@ -1414,20 +1414,20 @@ HasPaymentAdjustmentType returns a boolean if a field has been set.
 
 ### GetCommissionType
 
-`func (o *TransactionPaymentResponseRefundTransactionsDataInner) GetCommissionType() string`
+`func (o *TransactionPaymentResponseRefundTransactionsDataInner) GetCommissionType() TransactionPaymentResponseAchTenderInfoCommissionType`
 
 GetCommissionType returns the CommissionType field if non-nil, zero value otherwise.
 
 ### GetCommissionTypeOk
 
-`func (o *TransactionPaymentResponseRefundTransactionsDataInner) GetCommissionTypeOk() (*string, bool)`
+`func (o *TransactionPaymentResponseRefundTransactionsDataInner) GetCommissionTypeOk() (*TransactionPaymentResponseAchTenderInfoCommissionType, bool)`
 
 GetCommissionTypeOk returns a tuple with the CommissionType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCommissionType
 
-`func (o *TransactionPaymentResponseRefundTransactionsDataInner) SetCommissionType(v string)`
+`func (o *TransactionPaymentResponseRefundTransactionsDataInner) SetCommissionType(v TransactionPaymentResponseAchTenderInfoCommissionType)`
 
 SetCommissionType sets CommissionType field to given value.
 

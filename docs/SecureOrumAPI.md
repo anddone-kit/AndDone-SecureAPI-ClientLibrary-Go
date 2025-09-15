@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## SecureBankaccountsDetailsPost
 
-> []VerifyBankAccountResponse SecureBankaccountsDetailsPost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).Id(id).Type_(type_).VerificationEntityRequest(verificationEntityRequest).Execute()
+> VerifyBankAccountResponse SecureBankaccountsDetailsPost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).Id(id).Type_(type_).VerificationEntityRequest(verificationEntityRequest).Execute()
 
 This API will request for verified bank account.
 
@@ -43,7 +43,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecureOrumAPI.SecureBankaccountsDetailsPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecureBankaccountsDetailsPost`: []VerifyBankAccountResponse
+	// response from `SecureBankaccountsDetailsPost`: VerifyBankAccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `SecureOrumAPI.SecureBankaccountsDetailsPost`: %v\n", resp)
 }
 ```
@@ -69,7 +69,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]VerifyBankAccountResponse**](VerifyBankAccountResponse.md)
+[**VerifyBankAccountResponse**](VerifyBankAccountResponse.md)
 
 ### Authorization
 
@@ -87,7 +87,7 @@ Name | Type | Description  | Notes
 
 ## SecureBankaccountsVerifyPost
 
-> []VerifyBankAccountResponse SecureBankaccountsVerifyPost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).VerifyBankAccountRequest(verifyBankAccountRequest).Execute()
+> VerifyBankAccountResponse SecureBankaccountsVerifyPost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).VerifyBankAccountRequest(verifyBankAccountRequest).Execute()
 
 This API will request for account verification.
 
@@ -117,7 +117,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecureOrumAPI.SecureBankaccountsVerifyPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecureBankaccountsVerifyPost`: []VerifyBankAccountResponse
+	// response from `SecureBankaccountsVerifyPost`: VerifyBankAccountResponse
 	fmt.Fprintf(os.Stdout, "Response from `SecureOrumAPI.SecureBankaccountsVerifyPost`: %v\n", resp)
 }
 ```
@@ -141,7 +141,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]VerifyBankAccountResponse**](VerifyBankAccountResponse.md)
+[**VerifyBankAccountResponse**](VerifyBankAccountResponse.md)
 
 ### Authorization
 

@@ -21,7 +21,7 @@ var _ MappedNullable = &PFLiteSecureQuoteRequestProgram{}
 
 // PFLiteSecureQuoteRequestProgram struct for PFLiteSecureQuoteRequestProgram
 type PFLiteSecureQuoteRequestProgram struct {
-	ProgramId *string `json:"programId,omitempty"`
+	ProgramId *int32 `json:"programId,omitempty"`
 	LoanType string `json:"loanType"`
 }
 
@@ -46,9 +46,9 @@ func NewPFLiteSecureQuoteRequestProgramWithDefaults() *PFLiteSecureQuoteRequestP
 }
 
 // GetProgramId returns the ProgramId field value if set, zero value otherwise.
-func (o *PFLiteSecureQuoteRequestProgram) GetProgramId() string {
+func (o *PFLiteSecureQuoteRequestProgram) GetProgramId() int32 {
 	if o == nil || IsNil(o.ProgramId) {
-		var ret string
+		var ret int32
 		return ret
 	}
 	return *o.ProgramId
@@ -56,7 +56,7 @@ func (o *PFLiteSecureQuoteRequestProgram) GetProgramId() string {
 
 // GetProgramIdOk returns a tuple with the ProgramId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFLiteSecureQuoteRequestProgram) GetProgramIdOk() (*string, bool) {
+func (o *PFLiteSecureQuoteRequestProgram) GetProgramIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ProgramId) {
 		return nil, false
 	}
@@ -72,8 +72,8 @@ func (o *PFLiteSecureQuoteRequestProgram) HasProgramId() bool {
 	return false
 }
 
-// SetProgramId gets a reference to the given string and assigns it to the ProgramId field.
-func (o *PFLiteSecureQuoteRequestProgram) SetProgramId(v string) {
+// SetProgramId gets a reference to the given int32 and assigns it to the ProgramId field.
+func (o *PFLiteSecureQuoteRequestProgram) SetProgramId(v int32) {
 	o.ProgramId = &v
 }
 

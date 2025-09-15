@@ -23,7 +23,7 @@ type TransactionDetailResponse struct {
 	BatchId *string `json:"batchId,omitempty"`
 	TransactionCode *string `json:"transactionCode,omitempty"`
 	TransactionOrigin *string `json:"transactionOrigin,omitempty"`
-	RefundOrigin *int32 `json:"refundOrigin,omitempty"`
+	RefundOrigin *TransactionPaymentResponseRefundOrigin `json:"refundOrigin,omitempty"`
 	BillingContact *TransactionPaymentResponseBillingContact `json:"billingContact,omitempty"`
 	ReferenceTransactionId *string `json:"referenceTransactionId,omitempty"`
 	TransactionDate *string `json:"transactionDate,omitempty"`
@@ -215,9 +215,9 @@ func (o *TransactionDetailResponse) SetTransactionOrigin(v string) {
 }
 
 // GetRefundOrigin returns the RefundOrigin field value if set, zero value otherwise.
-func (o *TransactionDetailResponse) GetRefundOrigin() int32 {
+func (o *TransactionDetailResponse) GetRefundOrigin() TransactionPaymentResponseRefundOrigin {
 	if o == nil || IsNil(o.RefundOrigin) {
-		var ret int32
+		var ret TransactionPaymentResponseRefundOrigin
 		return ret
 	}
 	return *o.RefundOrigin
@@ -225,7 +225,7 @@ func (o *TransactionDetailResponse) GetRefundOrigin() int32 {
 
 // GetRefundOriginOk returns a tuple with the RefundOrigin field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TransactionDetailResponse) GetRefundOriginOk() (*int32, bool) {
+func (o *TransactionDetailResponse) GetRefundOriginOk() (*TransactionPaymentResponseRefundOrigin, bool) {
 	if o == nil || IsNil(o.RefundOrigin) {
 		return nil, false
 	}
@@ -241,8 +241,8 @@ func (o *TransactionDetailResponse) HasRefundOrigin() bool {
 	return false
 }
 
-// SetRefundOrigin gets a reference to the given int32 and assigns it to the RefundOrigin field.
-func (o *TransactionDetailResponse) SetRefundOrigin(v int32) {
+// SetRefundOrigin gets a reference to the given TransactionPaymentResponseRefundOrigin and assigns it to the RefundOrigin field.
+func (o *TransactionDetailResponse) SetRefundOrigin(v TransactionPaymentResponseRefundOrigin) {
 	o.RefundOrigin = &v
 }
 
