@@ -20,7 +20,7 @@ var _ MappedNullable = &PFGenerateQuoteResponseItem{}
 // PFGenerateQuoteResponseItem struct for PFGenerateQuoteResponseItem
 type PFGenerateQuoteResponseItem struct {
 	// The key associated with the quote.
-	QuoteKey *float32 `json:"quoteKey,omitempty"`
+	QuoteKey *int32 `json:"quoteKey,omitempty"`
 	// The premium amount.
 	Premium *float32 `json:"premium,omitempty"`
 	// The down payment amount.
@@ -41,10 +41,12 @@ type PFGenerateQuoteResponseItem struct {
 	Apr *float32 `json:"apr,omitempty"`
 	// The number of installments.
 	Installments *int32 `json:"installments,omitempty"`
+	// The offerAutoPay status.
+	OfferAutoPay *bool `json:"offerAutoPay,omitempty"`
 	// The batch ID.
 	BatchId *string `json:"batchId,omitempty"`
 	// The number of payments retained.
-	PaymentsRetained *float32 `json:"paymentsRetained,omitempty"`
+	PaymentsRetained *int32 `json:"paymentsRetained,omitempty"`
 	// The amount retained from the payment.
 	PaymentRetainedAmount *float32 `json:"paymentRetainedAmount,omitempty"`
 	// The URL for the unsigned PFA document.
@@ -78,9 +80,9 @@ func NewPFGenerateQuoteResponseItemWithDefaults() *PFGenerateQuoteResponseItem {
 }
 
 // GetQuoteKey returns the QuoteKey field value if set, zero value otherwise.
-func (o *PFGenerateQuoteResponseItem) GetQuoteKey() float32 {
+func (o *PFGenerateQuoteResponseItem) GetQuoteKey() int32 {
 	if o == nil || IsNil(o.QuoteKey) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.QuoteKey
@@ -88,7 +90,7 @@ func (o *PFGenerateQuoteResponseItem) GetQuoteKey() float32 {
 
 // GetQuoteKeyOk returns a tuple with the QuoteKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFGenerateQuoteResponseItem) GetQuoteKeyOk() (*float32, bool) {
+func (o *PFGenerateQuoteResponseItem) GetQuoteKeyOk() (*int32, bool) {
 	if o == nil || IsNil(o.QuoteKey) {
 		return nil, false
 	}
@@ -104,8 +106,8 @@ func (o *PFGenerateQuoteResponseItem) HasQuoteKey() bool {
 	return false
 }
 
-// SetQuoteKey gets a reference to the given float32 and assigns it to the QuoteKey field.
-func (o *PFGenerateQuoteResponseItem) SetQuoteKey(v float32) {
+// SetQuoteKey gets a reference to the given int32 and assigns it to the QuoteKey field.
+func (o *PFGenerateQuoteResponseItem) SetQuoteKey(v int32) {
 	o.QuoteKey = &v
 }
 
@@ -429,6 +431,38 @@ func (o *PFGenerateQuoteResponseItem) SetInstallments(v int32) {
 	o.Installments = &v
 }
 
+// GetOfferAutoPay returns the OfferAutoPay field value if set, zero value otherwise.
+func (o *PFGenerateQuoteResponseItem) GetOfferAutoPay() bool {
+	if o == nil || IsNil(o.OfferAutoPay) {
+		var ret bool
+		return ret
+	}
+	return *o.OfferAutoPay
+}
+
+// GetOfferAutoPayOk returns a tuple with the OfferAutoPay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PFGenerateQuoteResponseItem) GetOfferAutoPayOk() (*bool, bool) {
+	if o == nil || IsNil(o.OfferAutoPay) {
+		return nil, false
+	}
+	return o.OfferAutoPay, true
+}
+
+// HasOfferAutoPay returns a boolean if a field has been set.
+func (o *PFGenerateQuoteResponseItem) HasOfferAutoPay() bool {
+	if o != nil && !IsNil(o.OfferAutoPay) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferAutoPay gets a reference to the given bool and assigns it to the OfferAutoPay field.
+func (o *PFGenerateQuoteResponseItem) SetOfferAutoPay(v bool) {
+	o.OfferAutoPay = &v
+}
+
 // GetBatchId returns the BatchId field value if set, zero value otherwise.
 func (o *PFGenerateQuoteResponseItem) GetBatchId() string {
 	if o == nil || IsNil(o.BatchId) {
@@ -462,9 +496,9 @@ func (o *PFGenerateQuoteResponseItem) SetBatchId(v string) {
 }
 
 // GetPaymentsRetained returns the PaymentsRetained field value if set, zero value otherwise.
-func (o *PFGenerateQuoteResponseItem) GetPaymentsRetained() float32 {
+func (o *PFGenerateQuoteResponseItem) GetPaymentsRetained() int32 {
 	if o == nil || IsNil(o.PaymentsRetained) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.PaymentsRetained
@@ -472,7 +506,7 @@ func (o *PFGenerateQuoteResponseItem) GetPaymentsRetained() float32 {
 
 // GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFGenerateQuoteResponseItem) GetPaymentsRetainedOk() (*float32, bool) {
+func (o *PFGenerateQuoteResponseItem) GetPaymentsRetainedOk() (*int32, bool) {
 	if o == nil || IsNil(o.PaymentsRetained) {
 		return nil, false
 	}
@@ -488,8 +522,8 @@ func (o *PFGenerateQuoteResponseItem) HasPaymentsRetained() bool {
 	return false
 }
 
-// SetPaymentsRetained gets a reference to the given float32 and assigns it to the PaymentsRetained field.
-func (o *PFGenerateQuoteResponseItem) SetPaymentsRetained(v float32) {
+// SetPaymentsRetained gets a reference to the given int32 and assigns it to the PaymentsRetained field.
+func (o *PFGenerateQuoteResponseItem) SetPaymentsRetained(v int32) {
 	o.PaymentsRetained = &v
 }
 
@@ -759,6 +793,9 @@ func (o PFGenerateQuoteResponseItem) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Installments) {
 		toSerialize["installments"] = o.Installments
+	}
+	if !IsNil(o.OfferAutoPay) {
+		toSerialize["offerAutoPay"] = o.OfferAutoPay
 	}
 	if !IsNil(o.BatchId) {
 		toSerialize["batchId"] = o.BatchId

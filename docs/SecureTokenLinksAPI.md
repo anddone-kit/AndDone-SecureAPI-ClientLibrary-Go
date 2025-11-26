@@ -72,7 +72,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -144,7 +144,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -193,8 +193,8 @@ func main() {
 	toExpiryDate := "toExpiryDate_example" // string | toExpiryDate (optional)
 	fromDate := "fromDate_example" // string | fromDate (optional)
 	toDate := "toDate_example" // string | toDate (optional)
-	startRow := float32(8.14) // float32 | Set StartRow (optional)
-	pageSize := float32(8.14) // float32 | Set PageSize (optional)
+	startRow := int32(56) // int32 | Set StartRow (optional)
+	pageSize := int32(56) // int32 | Set PageSize (optional)
 	sortField := "sortField_example" // string | Set SortField (optional)
 	asc := true // bool | Set Asc (optional)
 
@@ -239,8 +239,8 @@ Name | Type | Description  | Notes
  **toExpiryDate** | **string** | toExpiryDate | 
  **fromDate** | **string** | fromDate | 
  **toDate** | **string** | toDate | 
- **startRow** | **float32** | Set StartRow | 
- **pageSize** | **float32** | Set PageSize | 
+ **startRow** | **int32** | Set StartRow | 
+ **pageSize** | **int32** | Set PageSize | 
  **sortField** | **string** | Set SortField | 
  **asc** | **bool** | Set Asc | 
 
@@ -250,7 +250,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -285,7 +285,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	tokenLinkSecureRequest := *openapiclient.NewTokenLinkSecureRequest("Title_example", int32(123), "ExpireInUnit_example", *openapiclient.NewTokenLinkSecureRequestIntent([]string{"PaymentTypes_example"})) // TokenLinkSecureRequest | Secure Token Link Request
+	tokenLinkSecureRequest := *openapiclient.NewTokenLinkSecureRequest("Title_example", int32(123), "ExpireInUnit_example", *openapiclient.NewPaymentIntentRequestIntent([]string{"PaymentTypes_example"})) // TokenLinkSecureRequest | Secure Token Link Request
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -322,7 +322,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -357,7 +357,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	secureTokenLinkUpdateRequest := *openapiclient.NewSecureTokenLinkUpdateRequest("TokenLinkId_example", int32(123), "ExpireInUnit_example", *openapiclient.NewPaymentIntentRequestIntent()) // SecureTokenLinkUpdateRequest | Secure Token Link Update Request
+	secureTokenLinkUpdateRequest := *openapiclient.NewSecureTokenLinkUpdateRequest("TokenLinkId_example", int32(123), "ExpireInUnit_example", *openapiclient.NewPaymentIntentResponseIntent()) // SecureTokenLinkUpdateRequest | Secure Token Link Update Request
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -392,7 +392,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

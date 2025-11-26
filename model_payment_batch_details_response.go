@@ -32,14 +32,14 @@ type PaymentBatchDetailsResponse struct {
 	CreatedBy *string `json:"createdBy,omitempty"`
 	ModifiedOn *string `json:"modifiedOn,omitempty"`
 	ModifiedBy *string `json:"modifiedBy,omitempty"`
-	CaptureCount *float32 `json:"captureCount,omitempty"`
+	CaptureCount *int32 `json:"captureCount,omitempty"`
 	CaptureAmount *float32 `json:"captureAmount,omitempty"`
-	VoidedCount *float32 `json:"voidedCount,omitempty"`
+	VoidedCount *int32 `json:"voidedCount,omitempty"`
 	VoidedAmount *float32 `json:"voidedAmount,omitempty"`
 	TotalLiveAmount *float32 `json:"totalLiveAmount,omitempty"`
-	RefundedCount *float32 `json:"refundedCount,omitempty"`
+	RefundedCount *int32 `json:"refundedCount,omitempty"`
 	RefundedAmount *float32 `json:"refundedAmount,omitempty"`
-	ChargebackCount *float32 `json:"chargebackCount,omitempty"`
+	ChargebackCount *int32 `json:"chargebackCount,omitempty"`
 	ChargebackAmount *float32 `json:"chargebackAmount,omitempty"`
 	TransactionDetails []PaymentBatchDetailsResponseTransactionDetailsInner `json:"transactionDetails,omitempty"`
 }
@@ -478,9 +478,9 @@ func (o *PaymentBatchDetailsResponse) SetModifiedBy(v string) {
 }
 
 // GetCaptureCount returns the CaptureCount field value if set, zero value otherwise.
-func (o *PaymentBatchDetailsResponse) GetCaptureCount() float32 {
+func (o *PaymentBatchDetailsResponse) GetCaptureCount() int32 {
 	if o == nil || IsNil(o.CaptureCount) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.CaptureCount
@@ -488,7 +488,7 @@ func (o *PaymentBatchDetailsResponse) GetCaptureCount() float32 {
 
 // GetCaptureCountOk returns a tuple with the CaptureCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentBatchDetailsResponse) GetCaptureCountOk() (*float32, bool) {
+func (o *PaymentBatchDetailsResponse) GetCaptureCountOk() (*int32, bool) {
 	if o == nil || IsNil(o.CaptureCount) {
 		return nil, false
 	}
@@ -504,8 +504,8 @@ func (o *PaymentBatchDetailsResponse) HasCaptureCount() bool {
 	return false
 }
 
-// SetCaptureCount gets a reference to the given float32 and assigns it to the CaptureCount field.
-func (o *PaymentBatchDetailsResponse) SetCaptureCount(v float32) {
+// SetCaptureCount gets a reference to the given int32 and assigns it to the CaptureCount field.
+func (o *PaymentBatchDetailsResponse) SetCaptureCount(v int32) {
 	o.CaptureCount = &v
 }
 
@@ -542,9 +542,9 @@ func (o *PaymentBatchDetailsResponse) SetCaptureAmount(v float32) {
 }
 
 // GetVoidedCount returns the VoidedCount field value if set, zero value otherwise.
-func (o *PaymentBatchDetailsResponse) GetVoidedCount() float32 {
+func (o *PaymentBatchDetailsResponse) GetVoidedCount() int32 {
 	if o == nil || IsNil(o.VoidedCount) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.VoidedCount
@@ -552,7 +552,7 @@ func (o *PaymentBatchDetailsResponse) GetVoidedCount() float32 {
 
 // GetVoidedCountOk returns a tuple with the VoidedCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentBatchDetailsResponse) GetVoidedCountOk() (*float32, bool) {
+func (o *PaymentBatchDetailsResponse) GetVoidedCountOk() (*int32, bool) {
 	if o == nil || IsNil(o.VoidedCount) {
 		return nil, false
 	}
@@ -568,8 +568,8 @@ func (o *PaymentBatchDetailsResponse) HasVoidedCount() bool {
 	return false
 }
 
-// SetVoidedCount gets a reference to the given float32 and assigns it to the VoidedCount field.
-func (o *PaymentBatchDetailsResponse) SetVoidedCount(v float32) {
+// SetVoidedCount gets a reference to the given int32 and assigns it to the VoidedCount field.
+func (o *PaymentBatchDetailsResponse) SetVoidedCount(v int32) {
 	o.VoidedCount = &v
 }
 
@@ -638,9 +638,9 @@ func (o *PaymentBatchDetailsResponse) SetTotalLiveAmount(v float32) {
 }
 
 // GetRefundedCount returns the RefundedCount field value if set, zero value otherwise.
-func (o *PaymentBatchDetailsResponse) GetRefundedCount() float32 {
+func (o *PaymentBatchDetailsResponse) GetRefundedCount() int32 {
 	if o == nil || IsNil(o.RefundedCount) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.RefundedCount
@@ -648,7 +648,7 @@ func (o *PaymentBatchDetailsResponse) GetRefundedCount() float32 {
 
 // GetRefundedCountOk returns a tuple with the RefundedCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentBatchDetailsResponse) GetRefundedCountOk() (*float32, bool) {
+func (o *PaymentBatchDetailsResponse) GetRefundedCountOk() (*int32, bool) {
 	if o == nil || IsNil(o.RefundedCount) {
 		return nil, false
 	}
@@ -664,8 +664,8 @@ func (o *PaymentBatchDetailsResponse) HasRefundedCount() bool {
 	return false
 }
 
-// SetRefundedCount gets a reference to the given float32 and assigns it to the RefundedCount field.
-func (o *PaymentBatchDetailsResponse) SetRefundedCount(v float32) {
+// SetRefundedCount gets a reference to the given int32 and assigns it to the RefundedCount field.
+func (o *PaymentBatchDetailsResponse) SetRefundedCount(v int32) {
 	o.RefundedCount = &v
 }
 
@@ -702,9 +702,9 @@ func (o *PaymentBatchDetailsResponse) SetRefundedAmount(v float32) {
 }
 
 // GetChargebackCount returns the ChargebackCount field value if set, zero value otherwise.
-func (o *PaymentBatchDetailsResponse) GetChargebackCount() float32 {
+func (o *PaymentBatchDetailsResponse) GetChargebackCount() int32 {
 	if o == nil || IsNil(o.ChargebackCount) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.ChargebackCount
@@ -712,7 +712,7 @@ func (o *PaymentBatchDetailsResponse) GetChargebackCount() float32 {
 
 // GetChargebackCountOk returns a tuple with the ChargebackCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentBatchDetailsResponse) GetChargebackCountOk() (*float32, bool) {
+func (o *PaymentBatchDetailsResponse) GetChargebackCountOk() (*int32, bool) {
 	if o == nil || IsNil(o.ChargebackCount) {
 		return nil, false
 	}
@@ -728,8 +728,8 @@ func (o *PaymentBatchDetailsResponse) HasChargebackCount() bool {
 	return false
 }
 
-// SetChargebackCount gets a reference to the given float32 and assigns it to the ChargebackCount field.
-func (o *PaymentBatchDetailsResponse) SetChargebackCount(v float32) {
+// SetChargebackCount gets a reference to the given int32 and assigns it to the ChargebackCount field.
+func (o *PaymentBatchDetailsResponse) SetChargebackCount(v int32) {
 	o.ChargebackCount = &v
 }
 

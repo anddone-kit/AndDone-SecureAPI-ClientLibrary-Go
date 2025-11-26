@@ -26,7 +26,7 @@ type PaymentIntentResponse struct {
 	PaymentDescription *string `json:"paymentDescription,omitempty"`
 	InvoiceNumber *string `json:"invoiceNumber,omitempty"`
 	ExpiresOn *string `json:"expiresOn,omitempty"`
-	Intent *PaymentIntentRequestIntent `json:"intent,omitempty"`
+	Intent *PaymentIntentResponseIntent `json:"intent,omitempty"`
 	SaveForFuture *bool `json:"saveForFuture,omitempty"`
 	EnablePremiumFinance *bool `json:"enablePremiumFinance,omitempty"`
 	Splits []PaymentIntentRequestSplitsInner `json:"splits,omitempty"`
@@ -285,9 +285,9 @@ func (o *PaymentIntentResponse) SetExpiresOn(v string) {
 }
 
 // GetIntent returns the Intent field value if set, zero value otherwise.
-func (o *PaymentIntentResponse) GetIntent() PaymentIntentRequestIntent {
+func (o *PaymentIntentResponse) GetIntent() PaymentIntentResponseIntent {
 	if o == nil || IsNil(o.Intent) {
-		var ret PaymentIntentRequestIntent
+		var ret PaymentIntentResponseIntent
 		return ret
 	}
 	return *o.Intent
@@ -295,7 +295,7 @@ func (o *PaymentIntentResponse) GetIntent() PaymentIntentRequestIntent {
 
 // GetIntentOk returns a tuple with the Intent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentIntentResponse) GetIntentOk() (*PaymentIntentRequestIntent, bool) {
+func (o *PaymentIntentResponse) GetIntentOk() (*PaymentIntentResponseIntent, bool) {
 	if o == nil || IsNil(o.Intent) {
 		return nil, false
 	}
@@ -311,8 +311,8 @@ func (o *PaymentIntentResponse) HasIntent() bool {
 	return false
 }
 
-// SetIntent gets a reference to the given PaymentIntentRequestIntent and assigns it to the Intent field.
-func (o *PaymentIntentResponse) SetIntent(v PaymentIntentRequestIntent) {
+// SetIntent gets a reference to the given PaymentIntentResponseIntent and assigns it to the Intent field.
+func (o *PaymentIntentResponse) SetIntent(v PaymentIntentResponseIntent) {
 	o.Intent = &v
 }
 

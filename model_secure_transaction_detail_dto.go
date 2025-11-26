@@ -42,8 +42,8 @@ type SecureTransactionDetailDTO struct {
 	Remarks *string `json:"remarks,omitempty"`
 	RecurringType *string `json:"recurringType,omitempty"`
 	RecurringId *string `json:"recurringId,omitempty"`
-	InstallmentNumber *float32 `json:"installmentNumber,omitempty"`
-	InstallmentCount *float32 `json:"installmentCount,omitempty"`
+	InstallmentNumber *int32 `json:"installmentNumber,omitempty"`
+	InstallmentCount *int32 `json:"installmentCount,omitempty"`
 	AllowDuplicates *bool `json:"allowDuplicates,omitempty"`
 	VerificationEnabled *bool `json:"verificationEnabled,omitempty"`
 	SentSuccessNotification *bool `json:"sentSuccessNotification,omitempty"`
@@ -54,7 +54,7 @@ type SecureTransactionDetailDTO struct {
 	TransactionStatus *string `json:"transactionStatus,omitempty"`
 	PreviousTransactionStatus *string `json:"previousTransactionStatus,omitempty"`
 	TransactionResult *TransactionPaymentResponseTransactionResult `json:"transactionResult,omitempty"`
-	Level *float32 `json:"level,omitempty"`
+	Level *int32 `json:"level,omitempty"`
 	PartnerId *string `json:"partnerId,omitempty"`
 	OrderId *string `json:"orderId,omitempty"`
 	InvoiceId *string `json:"invoiceId,omitempty"`
@@ -820,9 +820,9 @@ func (o *SecureTransactionDetailDTO) SetRecurringId(v string) {
 }
 
 // GetInstallmentNumber returns the InstallmentNumber field value if set, zero value otherwise.
-func (o *SecureTransactionDetailDTO) GetInstallmentNumber() float32 {
+func (o *SecureTransactionDetailDTO) GetInstallmentNumber() int32 {
 	if o == nil || IsNil(o.InstallmentNumber) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.InstallmentNumber
@@ -830,7 +830,7 @@ func (o *SecureTransactionDetailDTO) GetInstallmentNumber() float32 {
 
 // GetInstallmentNumberOk returns a tuple with the InstallmentNumber field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SecureTransactionDetailDTO) GetInstallmentNumberOk() (*float32, bool) {
+func (o *SecureTransactionDetailDTO) GetInstallmentNumberOk() (*int32, bool) {
 	if o == nil || IsNil(o.InstallmentNumber) {
 		return nil, false
 	}
@@ -846,15 +846,15 @@ func (o *SecureTransactionDetailDTO) HasInstallmentNumber() bool {
 	return false
 }
 
-// SetInstallmentNumber gets a reference to the given float32 and assigns it to the InstallmentNumber field.
-func (o *SecureTransactionDetailDTO) SetInstallmentNumber(v float32) {
+// SetInstallmentNumber gets a reference to the given int32 and assigns it to the InstallmentNumber field.
+func (o *SecureTransactionDetailDTO) SetInstallmentNumber(v int32) {
 	o.InstallmentNumber = &v
 }
 
 // GetInstallmentCount returns the InstallmentCount field value if set, zero value otherwise.
-func (o *SecureTransactionDetailDTO) GetInstallmentCount() float32 {
+func (o *SecureTransactionDetailDTO) GetInstallmentCount() int32 {
 	if o == nil || IsNil(o.InstallmentCount) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.InstallmentCount
@@ -862,7 +862,7 @@ func (o *SecureTransactionDetailDTO) GetInstallmentCount() float32 {
 
 // GetInstallmentCountOk returns a tuple with the InstallmentCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SecureTransactionDetailDTO) GetInstallmentCountOk() (*float32, bool) {
+func (o *SecureTransactionDetailDTO) GetInstallmentCountOk() (*int32, bool) {
 	if o == nil || IsNil(o.InstallmentCount) {
 		return nil, false
 	}
@@ -878,8 +878,8 @@ func (o *SecureTransactionDetailDTO) HasInstallmentCount() bool {
 	return false
 }
 
-// SetInstallmentCount gets a reference to the given float32 and assigns it to the InstallmentCount field.
-func (o *SecureTransactionDetailDTO) SetInstallmentCount(v float32) {
+// SetInstallmentCount gets a reference to the given int32 and assigns it to the InstallmentCount field.
+func (o *SecureTransactionDetailDTO) SetInstallmentCount(v int32) {
 	o.InstallmentCount = &v
 }
 
@@ -1204,9 +1204,9 @@ func (o *SecureTransactionDetailDTO) SetTransactionResult(v TransactionPaymentRe
 }
 
 // GetLevel returns the Level field value if set, zero value otherwise.
-func (o *SecureTransactionDetailDTO) GetLevel() float32 {
+func (o *SecureTransactionDetailDTO) GetLevel() int32 {
 	if o == nil || IsNil(o.Level) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.Level
@@ -1214,7 +1214,7 @@ func (o *SecureTransactionDetailDTO) GetLevel() float32 {
 
 // GetLevelOk returns a tuple with the Level field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SecureTransactionDetailDTO) GetLevelOk() (*float32, bool) {
+func (o *SecureTransactionDetailDTO) GetLevelOk() (*int32, bool) {
 	if o == nil || IsNil(o.Level) {
 		return nil, false
 	}
@@ -1230,8 +1230,8 @@ func (o *SecureTransactionDetailDTO) HasLevel() bool {
 	return false
 }
 
-// SetLevel gets a reference to the given float32 and assigns it to the Level field.
-func (o *SecureTransactionDetailDTO) SetLevel(v float32) {
+// SetLevel gets a reference to the given int32 and assigns it to the Level field.
+func (o *SecureTransactionDetailDTO) SetLevel(v int32) {
 	o.Level = &v
 }
 

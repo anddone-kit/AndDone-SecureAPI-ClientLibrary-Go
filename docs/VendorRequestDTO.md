@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **VendorName** | **string** |  | 
 **VendorAliasName** | Pointer to **string** |  | [optional] 
-**VendorDbName** | **string** | Database name of the vendor | 
+**VendorDbName** | Pointer to **string** | Database name of the vendor | [optional] 
 **LegalEntityType** | **string** |  | 
 **PaymentMethodType** | **string** |  | 
 **NotificationType** | **string** |  | 
@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewVendorRequestDTO
 
-`func NewVendorRequestDTO(vendorName string, vendorDbName string, legalEntityType string, paymentMethodType string, notificationType string, phoneNumber string, email string, physicalAddress VendorRequestDTOPhysicalAddress, ) *VendorRequestDTO`
+`func NewVendorRequestDTO(vendorName string, legalEntityType string, paymentMethodType string, notificationType string, phoneNumber string, email string, physicalAddress VendorRequestDTOPhysicalAddress, ) *VendorRequestDTO`
 
 NewVendorRequestDTO instantiates a new VendorRequestDTO object
 This constructor will assign default values to properties that have it defined,
@@ -102,6 +102,11 @@ and a boolean to check if the value has been set.
 
 SetVendorDbName sets VendorDbName field to given value.
 
+### HasVendorDbName
+
+`func (o *VendorRequestDTO) HasVendorDbName() bool`
+
+HasVendorDbName returns a boolean if a field has been set.
 
 ### GetLegalEntityType
 

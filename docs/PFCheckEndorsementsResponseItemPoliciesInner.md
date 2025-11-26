@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PolicyID** | Pointer to **float32** |  | [optional] 
+**PolicyID** | Pointer to **int32** |  | [optional] 
 **CompanyName** | Pointer to **string** |  | [optional] 
 **PolicyNumber** | Pointer to **string** |  | [optional] 
 **Premium** | Pointer to **float32** |  | [optional] 
 **CoverageType** | Pointer to **string** |  | [optional] 
 **CoverageTypeDescription** | Pointer to **string** |  | [optional] 
-**CompanyTypeID** | Pointer to **float32** |  | [optional] 
+**CompanyTypeID** | Pointer to **int32** |  | [optional] 
 
 ## Methods
 
@@ -33,20 +33,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetPolicyID
 
-`func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyID() float32`
+`func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyID() int32`
 
 GetPolicyID returns the PolicyID field if non-nil, zero value otherwise.
 
 ### GetPolicyIDOk
 
-`func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyIDOk() (*float32, bool)`
+`func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyIDOk() (*int32, bool)`
 
 GetPolicyIDOk returns a tuple with the PolicyID field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPolicyID
 
-`func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetPolicyID(v float32)`
+`func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetPolicyID(v int32)`
 
 SetPolicyID sets PolicyID field to given value.
 
@@ -183,20 +183,20 @@ HasCoverageTypeDescription returns a boolean if a field has been set.
 
 ### GetCompanyTypeID
 
-`func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeID() float32`
+`func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeID() int32`
 
 GetCompanyTypeID returns the CompanyTypeID field if non-nil, zero value otherwise.
 
 ### GetCompanyTypeIDOk
 
-`func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeIDOk() (*float32, bool)`
+`func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeIDOk() (*int32, bool)`
 
 GetCompanyTypeIDOk returns a tuple with the CompanyTypeID field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCompanyTypeID
 
-`func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetCompanyTypeID(v float32)`
+`func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetCompanyTypeID(v int32)`
 
 SetCompanyTypeID sets CompanyTypeID field to given value.
 

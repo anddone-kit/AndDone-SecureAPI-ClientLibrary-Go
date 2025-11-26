@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AgreementID** | Pointer to **float32** |  | [optional] 
-**ClientID** | Pointer to **float32** |  | [optional] 
+**AgreementID** | Pointer to **int32** |  | [optional] 
+**ClientID** | Pointer to **int32** |  | [optional] 
 **AccountNumber** | Pointer to **string** |  | [optional] 
 **ClientName** | Pointer to **string** |  | [optional] 
 **IsCommercial** | Pointer to **bool** |  | [optional] 
@@ -32,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAgreementID
 
-`func (o *PFCheckEndorsementsResponseItem) GetAgreementID() float32`
+`func (o *PFCheckEndorsementsResponseItem) GetAgreementID() int32`
 
 GetAgreementID returns the AgreementID field if non-nil, zero value otherwise.
 
 ### GetAgreementIDOk
 
-`func (o *PFCheckEndorsementsResponseItem) GetAgreementIDOk() (*float32, bool)`
+`func (o *PFCheckEndorsementsResponseItem) GetAgreementIDOk() (*int32, bool)`
 
 GetAgreementIDOk returns a tuple with the AgreementID field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAgreementID
 
-`func (o *PFCheckEndorsementsResponseItem) SetAgreementID(v float32)`
+`func (o *PFCheckEndorsementsResponseItem) SetAgreementID(v int32)`
 
 SetAgreementID sets AgreementID field to given value.
 
@@ -57,20 +57,20 @@ HasAgreementID returns a boolean if a field has been set.
 
 ### GetClientID
 
-`func (o *PFCheckEndorsementsResponseItem) GetClientID() float32`
+`func (o *PFCheckEndorsementsResponseItem) GetClientID() int32`
 
 GetClientID returns the ClientID field if non-nil, zero value otherwise.
 
 ### GetClientIDOk
 
-`func (o *PFCheckEndorsementsResponseItem) GetClientIDOk() (*float32, bool)`
+`func (o *PFCheckEndorsementsResponseItem) GetClientIDOk() (*int32, bool)`
 
 GetClientIDOk returns a tuple with the ClientID field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetClientID
 
-`func (o *PFCheckEndorsementsResponseItem) SetClientID(v float32)`
+`func (o *PFCheckEndorsementsResponseItem) SetClientID(v int32)`
 
 SetClientID sets ClientID field to given value.
 

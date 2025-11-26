@@ -19,8 +19,8 @@ var _ MappedNullable = &PFCheckEndorsementsResponseItem{}
 
 // PFCheckEndorsementsResponseItem struct for PFCheckEndorsementsResponseItem
 type PFCheckEndorsementsResponseItem struct {
-	AgreementID *float32 `json:"agreementID,omitempty"`
-	ClientID *float32 `json:"clientID,omitempty"`
+	AgreementID *int32 `json:"agreementID,omitempty"`
+	ClientID *int32 `json:"clientID,omitempty"`
 	AccountNumber *string `json:"accountNumber,omitempty"`
 	ClientName *string `json:"clientName,omitempty"`
 	IsCommercial *bool `json:"isCommercial,omitempty"`
@@ -45,9 +45,9 @@ func NewPFCheckEndorsementsResponseItemWithDefaults() *PFCheckEndorsementsRespon
 }
 
 // GetAgreementID returns the AgreementID field value if set, zero value otherwise.
-func (o *PFCheckEndorsementsResponseItem) GetAgreementID() float32 {
+func (o *PFCheckEndorsementsResponseItem) GetAgreementID() int32 {
 	if o == nil || IsNil(o.AgreementID) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.AgreementID
@@ -55,7 +55,7 @@ func (o *PFCheckEndorsementsResponseItem) GetAgreementID() float32 {
 
 // GetAgreementIDOk returns a tuple with the AgreementID field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFCheckEndorsementsResponseItem) GetAgreementIDOk() (*float32, bool) {
+func (o *PFCheckEndorsementsResponseItem) GetAgreementIDOk() (*int32, bool) {
 	if o == nil || IsNil(o.AgreementID) {
 		return nil, false
 	}
@@ -71,15 +71,15 @@ func (o *PFCheckEndorsementsResponseItem) HasAgreementID() bool {
 	return false
 }
 
-// SetAgreementID gets a reference to the given float32 and assigns it to the AgreementID field.
-func (o *PFCheckEndorsementsResponseItem) SetAgreementID(v float32) {
+// SetAgreementID gets a reference to the given int32 and assigns it to the AgreementID field.
+func (o *PFCheckEndorsementsResponseItem) SetAgreementID(v int32) {
 	o.AgreementID = &v
 }
 
 // GetClientID returns the ClientID field value if set, zero value otherwise.
-func (o *PFCheckEndorsementsResponseItem) GetClientID() float32 {
+func (o *PFCheckEndorsementsResponseItem) GetClientID() int32 {
 	if o == nil || IsNil(o.ClientID) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.ClientID
@@ -87,7 +87,7 @@ func (o *PFCheckEndorsementsResponseItem) GetClientID() float32 {
 
 // GetClientIDOk returns a tuple with the ClientID field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFCheckEndorsementsResponseItem) GetClientIDOk() (*float32, bool) {
+func (o *PFCheckEndorsementsResponseItem) GetClientIDOk() (*int32, bool) {
 	if o == nil || IsNil(o.ClientID) {
 		return nil, false
 	}
@@ -103,8 +103,8 @@ func (o *PFCheckEndorsementsResponseItem) HasClientID() bool {
 	return false
 }
 
-// SetClientID gets a reference to the given float32 and assigns it to the ClientID field.
-func (o *PFCheckEndorsementsResponseItem) SetClientID(v float32) {
+// SetClientID gets a reference to the given int32 and assigns it to the ClientID field.
+func (o *PFCheckEndorsementsResponseItem) SetClientID(v int32) {
 	o.ClientID = &v
 }
 

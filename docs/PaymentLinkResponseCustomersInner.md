@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **NotifyViaSMS** | Pointer to **bool** |  | [optional] 
 **NotifyViaEmail** | Pointer to **bool** |  | [optional] 
 **CreatedOn** | Pointer to **string** |  | [optional] 
+**CompanyName** | Pointer to **string** |  | [optional] 
 **Accounts** | Pointer to [**[]PaymentLinkResponseCustomersInnerAccountsInner**](PaymentLinkResponseCustomersInnerAccountsInner.md) |  | [optional] 
 **Address** | Pointer to [**TransactionPaymentResponseBillingContactAddress**](TransactionPaymentResponseBillingContactAddress.md) |  | [optional] 
 
@@ -207,6 +208,31 @@ SetCreatedOn sets CreatedOn field to given value.
 `func (o *PaymentLinkResponseCustomersInner) HasCreatedOn() bool`
 
 HasCreatedOn returns a boolean if a field has been set.
+
+### GetCompanyName
+
+`func (o *PaymentLinkResponseCustomersInner) GetCompanyName() string`
+
+GetCompanyName returns the CompanyName field if non-nil, zero value otherwise.
+
+### GetCompanyNameOk
+
+`func (o *PaymentLinkResponseCustomersInner) GetCompanyNameOk() (*string, bool)`
+
+GetCompanyNameOk returns a tuple with the CompanyName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompanyName
+
+`func (o *PaymentLinkResponseCustomersInner) SetCompanyName(v string)`
+
+SetCompanyName sets CompanyName field to given value.
+
+### HasCompanyName
+
+`func (o *PaymentLinkResponseCustomersInner) HasCompanyName() bool`
+
+HasCompanyName returns a boolean if a field has been set.
 
 ### GetAccounts
 

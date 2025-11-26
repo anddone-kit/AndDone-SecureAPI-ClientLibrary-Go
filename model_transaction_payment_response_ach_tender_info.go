@@ -44,7 +44,7 @@ type TransactionPaymentResponseAchTenderInfo struct {
 	CreateAccountToken *bool `json:"createAccountToken,omitempty"`
 	CommissionType *TransactionPaymentResponseAchTenderInfoCommissionType `json:"commissionType,omitempty"`
 	CommissionValue *float32 `json:"commissionValue,omitempty"`
-	CommissionFixedValue *float32 `json:"CommissionFixedValue,omitempty"`
+	CommissionFixedValue *float32 `json:"commissionFixedValue,omitempty"`
 }
 
 // NewTransactionPaymentResponseAchTenderInfo instantiates a new TransactionPaymentResponseAchTenderInfo object
@@ -982,7 +982,7 @@ func (o TransactionPaymentResponseAchTenderInfo) ToMap() (map[string]interface{}
 		toSerialize["commissionValue"] = o.CommissionValue
 	}
 	if !IsNil(o.CommissionFixedValue) {
-		toSerialize["CommissionFixedValue"] = o.CommissionFixedValue
+		toSerialize["commissionFixedValue"] = o.CommissionFixedValue
 	}
 	return toSerialize, nil
 }

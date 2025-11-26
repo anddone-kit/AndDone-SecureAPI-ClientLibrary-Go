@@ -22,7 +22,7 @@ var _ MappedNullable = &PFUpdatePFARequestDTO{}
 // PFUpdatePFARequestDTO struct for PFUpdatePFARequestDTO
 type PFUpdatePFARequestDTO struct {
 	// This denotes the quoteKey.
-	QuoteKey int32 `json:"quoteKey"`
+	QuoteKey float32 `json:"quoteKey"`
 }
 
 type _PFUpdatePFARequestDTO PFUpdatePFARequestDTO
@@ -31,7 +31,7 @@ type _PFUpdatePFARequestDTO PFUpdatePFARequestDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPFUpdatePFARequestDTO(quoteKey int32) *PFUpdatePFARequestDTO {
+func NewPFUpdatePFARequestDTO(quoteKey float32) *PFUpdatePFARequestDTO {
 	this := PFUpdatePFARequestDTO{}
 	this.QuoteKey = quoteKey
 	return &this
@@ -46,9 +46,9 @@ func NewPFUpdatePFARequestDTOWithDefaults() *PFUpdatePFARequestDTO {
 }
 
 // GetQuoteKey returns the QuoteKey field value
-func (o *PFUpdatePFARequestDTO) GetQuoteKey() int32 {
+func (o *PFUpdatePFARequestDTO) GetQuoteKey() float32 {
 	if o == nil {
-		var ret int32
+		var ret float32
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *PFUpdatePFARequestDTO) GetQuoteKey() int32 {
 
 // GetQuoteKeyOk returns a tuple with the QuoteKey field value
 // and a boolean to check if the value has been set.
-func (o *PFUpdatePFARequestDTO) GetQuoteKeyOk() (*int32, bool) {
+func (o *PFUpdatePFARequestDTO) GetQuoteKeyOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *PFUpdatePFARequestDTO) GetQuoteKeyOk() (*int32, bool) {
 }
 
 // SetQuoteKey sets field value
-func (o *PFUpdatePFARequestDTO) SetQuoteKey(v int32) {
+func (o *PFUpdatePFARequestDTO) SetQuoteKey(v float32) {
 	o.QuoteKey = v
 }
 

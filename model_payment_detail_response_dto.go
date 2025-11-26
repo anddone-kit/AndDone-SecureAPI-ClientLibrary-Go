@@ -24,7 +24,7 @@ type PaymentDetailResponseDTO struct {
 	VendorName *string `json:"vendorName,omitempty"`
 	MerchantDBAName *string `json:"merchantDBAName,omitempty"`
 	PaymentId *string `json:"paymentId,omitempty"`
-	CheckNumber *float32 `json:"checkNumber,omitempty"`
+	CheckNumber *int32 `json:"checkNumber,omitempty"`
 	PaymentMethod *string `json:"paymentMethod,omitempty"`
 	Amount *float32 `json:"amount,omitempty"`
 	BankName *string `json:"bankName,omitempty"`
@@ -212,9 +212,9 @@ func (o *PaymentDetailResponseDTO) SetPaymentId(v string) {
 }
 
 // GetCheckNumber returns the CheckNumber field value if set, zero value otherwise.
-func (o *PaymentDetailResponseDTO) GetCheckNumber() float32 {
+func (o *PaymentDetailResponseDTO) GetCheckNumber() int32 {
 	if o == nil || IsNil(o.CheckNumber) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.CheckNumber
@@ -222,7 +222,7 @@ func (o *PaymentDetailResponseDTO) GetCheckNumber() float32 {
 
 // GetCheckNumberOk returns a tuple with the CheckNumber field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentDetailResponseDTO) GetCheckNumberOk() (*float32, bool) {
+func (o *PaymentDetailResponseDTO) GetCheckNumberOk() (*int32, bool) {
 	if o == nil || IsNil(o.CheckNumber) {
 		return nil, false
 	}
@@ -238,8 +238,8 @@ func (o *PaymentDetailResponseDTO) HasCheckNumber() bool {
 	return false
 }
 
-// SetCheckNumber gets a reference to the given float32 and assigns it to the CheckNumber field.
-func (o *PaymentDetailResponseDTO) SetCheckNumber(v float32) {
+// SetCheckNumber gets a reference to the given int32 and assigns it to the CheckNumber field.
+func (o *PaymentDetailResponseDTO) SetCheckNumber(v int32) {
 	o.CheckNumber = &v
 }
 

@@ -19,7 +19,7 @@ var _ MappedNullable = &TransactionPaymentResponseRefundTransactions{}
 
 // TransactionPaymentResponseRefundTransactions struct for TransactionPaymentResponseRefundTransactions
 type TransactionPaymentResponseRefundTransactions struct {
-	TotalRowCount *float32 `json:"totalRowCount,omitempty"`
+	TotalRowCount *int32 `json:"totalRowCount,omitempty"`
 	Data []TransactionPaymentResponseRefundTransactionsDataInner `json:"data,omitempty"`
 }
 
@@ -41,9 +41,9 @@ func NewTransactionPaymentResponseRefundTransactionsWithDefaults() *TransactionP
 }
 
 // GetTotalRowCount returns the TotalRowCount field value if set, zero value otherwise.
-func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCount() float32 {
+func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCount() int32 {
 	if o == nil || IsNil(o.TotalRowCount) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.TotalRowCount
@@ -51,7 +51,7 @@ func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCount() float3
 
 // GetTotalRowCountOk returns a tuple with the TotalRowCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCountOk() (*float32, bool) {
+func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCountOk() (*int32, bool) {
 	if o == nil || IsNil(o.TotalRowCount) {
 		return nil, false
 	}
@@ -67,8 +67,8 @@ func (o *TransactionPaymentResponseRefundTransactions) HasTotalRowCount() bool {
 	return false
 }
 
-// SetTotalRowCount gets a reference to the given float32 and assigns it to the TotalRowCount field.
-func (o *TransactionPaymentResponseRefundTransactions) SetTotalRowCount(v float32) {
+// SetTotalRowCount gets a reference to the given int32 and assigns it to the TotalRowCount field.
+func (o *TransactionPaymentResponseRefundTransactions) SetTotalRowCount(v int32) {
 	o.TotalRowCount = &v
 }
 

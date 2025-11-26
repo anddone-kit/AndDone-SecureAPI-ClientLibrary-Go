@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BestNumber** | Pointer to **string** |  | [optional] 
 **UniqueID** | Pointer to **string** |  | [optional] 
-**Name** | **string** |  | 
+**Name** | Pointer to **string** |  | [optional] 
 **CareOf** | Pointer to **string** |  | [optional] 
 **Address1** | Pointer to **string** |  | [optional] 
 **Address2** | Pointer to **string** |  | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewPFEndorsementRequestQuotePoliciesInnerCompany
 
-`func NewPFEndorsementRequestQuotePoliciesInnerCompany(name string, ) *PFEndorsementRequestQuotePoliciesInnerCompany`
+`func NewPFEndorsementRequestQuotePoliciesInnerCompany() *PFEndorsementRequestQuotePoliciesInnerCompany`
 
 NewPFEndorsementRequestQuotePoliciesInnerCompany instantiates a new PFEndorsementRequestQuotePoliciesInnerCompany object
 This constructor will assign default values to properties that have it defined,
@@ -103,6 +103,11 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+### HasName
+
+`func (o *PFEndorsementRequestQuotePoliciesInnerCompany) HasName() bool`
+
+HasName returns a boolean if a field has been set.
 
 ### GetCareOf
 

@@ -12,8 +12,6 @@ package openapi
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the PFEndorsementRequestQuotePoliciesInnerCompany type satisfies the MappedNullable interface at compile time
@@ -21,27 +19,24 @@ var _ MappedNullable = &PFEndorsementRequestQuotePoliciesInnerCompany{}
 
 // PFEndorsementRequestQuotePoliciesInnerCompany struct for PFEndorsementRequestQuotePoliciesInnerCompany
 type PFEndorsementRequestQuotePoliciesInnerCompany struct {
-	BestNumber *string `json:"BestNumber,omitempty"`
-	UniqueID *string `json:"UniqueID,omitempty"`
-	Name string `json:"Name"`
-	CareOf *string `json:"CareOf,omitempty"`
-	Address1 *string `json:"Address1,omitempty"`
-	Address2 *string `json:"Address2,omitempty"`
-	City *string `json:"City,omitempty"`
-	State *string `json:"State,omitempty"`
-	Zip *string `json:"Zip,omitempty"`
+	BestNumber *string `json:"bestNumber,omitempty"`
+	UniqueID *string `json:"uniqueID,omitempty"`
+	Name *string `json:"name,omitempty"`
+	CareOf *string `json:"careOf,omitempty"`
+	Address1 *string `json:"address1,omitempty"`
+	Address2 *string `json:"address2,omitempty"`
+	City *string `json:"city,omitempty"`
+	State *string `json:"state,omitempty"`
+	Zip *string `json:"zip,omitempty"`
 	Phone *string `json:"phone,omitempty"`
 }
-
-type _PFEndorsementRequestQuotePoliciesInnerCompany PFEndorsementRequestQuotePoliciesInnerCompany
 
 // NewPFEndorsementRequestQuotePoliciesInnerCompany instantiates a new PFEndorsementRequestQuotePoliciesInnerCompany object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPFEndorsementRequestQuotePoliciesInnerCompany(name string) *PFEndorsementRequestQuotePoliciesInnerCompany {
+func NewPFEndorsementRequestQuotePoliciesInnerCompany() *PFEndorsementRequestQuotePoliciesInnerCompany {
 	this := PFEndorsementRequestQuotePoliciesInnerCompany{}
-	this.Name = name
 	return &this
 }
 
@@ -117,28 +112,36 @@ func (o *PFEndorsementRequestQuotePoliciesInnerCompany) SetUniqueID(v string) {
 	o.UniqueID = &v
 }
 
-// GetName returns the Name field value
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *PFEndorsementRequestQuotePoliciesInnerCompany) GetName() string {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-
-	return o.Name
+	return *o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *PFEndorsementRequestQuotePoliciesInnerCompany) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return &o.Name, true
+	return o.Name, true
 }
 
-// SetName sets field value
+// HasName returns a boolean if a field has been set.
+func (o *PFEndorsementRequestQuotePoliciesInnerCompany) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *PFEndorsementRequestQuotePoliciesInnerCompany) SetName(v string) {
-	o.Name = v
+	o.Name = &v
 }
 
 // GetCareOf returns the CareOf field value if set, zero value otherwise.
@@ -376,71 +379,36 @@ func (o PFEndorsementRequestQuotePoliciesInnerCompany) MarshalJSON() ([]byte, er
 func (o PFEndorsementRequestQuotePoliciesInnerCompany) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.BestNumber) {
-		toSerialize["BestNumber"] = o.BestNumber
+		toSerialize["bestNumber"] = o.BestNumber
 	}
 	if !IsNil(o.UniqueID) {
-		toSerialize["UniqueID"] = o.UniqueID
+		toSerialize["uniqueID"] = o.UniqueID
 	}
-	toSerialize["Name"] = o.Name
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
+	}
 	if !IsNil(o.CareOf) {
-		toSerialize["CareOf"] = o.CareOf
+		toSerialize["careOf"] = o.CareOf
 	}
 	if !IsNil(o.Address1) {
-		toSerialize["Address1"] = o.Address1
+		toSerialize["address1"] = o.Address1
 	}
 	if !IsNil(o.Address2) {
-		toSerialize["Address2"] = o.Address2
+		toSerialize["address2"] = o.Address2
 	}
 	if !IsNil(o.City) {
-		toSerialize["City"] = o.City
+		toSerialize["city"] = o.City
 	}
 	if !IsNil(o.State) {
-		toSerialize["State"] = o.State
+		toSerialize["state"] = o.State
 	}
 	if !IsNil(o.Zip) {
-		toSerialize["Zip"] = o.Zip
+		toSerialize["zip"] = o.Zip
 	}
 	if !IsNil(o.Phone) {
 		toSerialize["phone"] = o.Phone
 	}
 	return toSerialize, nil
-}
-
-func (o *PFEndorsementRequestQuotePoliciesInnerCompany) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"Name",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varPFEndorsementRequestQuotePoliciesInnerCompany := _PFEndorsementRequestQuotePoliciesInnerCompany{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPFEndorsementRequestQuotePoliciesInnerCompany)
-
-	if err != nil {
-		return err
-	}
-
-	*o = PFEndorsementRequestQuotePoliciesInnerCompany(varPFEndorsementRequestQuotePoliciesInnerCompany)
-
-	return err
 }
 
 type NullablePFEndorsementRequestQuotePoliciesInnerCompany struct {

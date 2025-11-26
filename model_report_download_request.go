@@ -12,6 +12,8 @@ package openapi
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ReportDownloadRequest type satisfies the MappedNullable interface at compile time
@@ -19,18 +21,21 @@ var _ MappedNullable = &ReportDownloadRequest{}
 
 // ReportDownloadRequest struct for ReportDownloadRequest
 type ReportDownloadRequest struct {
-	ReportId *string `json:"reportId,omitempty"`
+	ReportId string `json:"reportId"`
 	ReportGenerationLogId *string `json:"reportGenerationLogId,omitempty"`
 	FileCompress *bool `json:"fileCompress,omitempty"`
 	Date *string `json:"date,omitempty"`
 }
 
+type _ReportDownloadRequest ReportDownloadRequest
+
 // NewReportDownloadRequest instantiates a new ReportDownloadRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReportDownloadRequest() *ReportDownloadRequest {
+func NewReportDownloadRequest(reportId string) *ReportDownloadRequest {
 	this := ReportDownloadRequest{}
+	this.ReportId = reportId
 	return &this
 }
 
@@ -42,36 +47,28 @@ func NewReportDownloadRequestWithDefaults() *ReportDownloadRequest {
 	return &this
 }
 
-// GetReportId returns the ReportId field value if set, zero value otherwise.
+// GetReportId returns the ReportId field value
 func (o *ReportDownloadRequest) GetReportId() string {
-	if o == nil || IsNil(o.ReportId) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ReportId
+
+	return o.ReportId
 }
 
-// GetReportIdOk returns a tuple with the ReportId field value if set, nil otherwise
+// GetReportIdOk returns a tuple with the ReportId field value
 // and a boolean to check if the value has been set.
 func (o *ReportDownloadRequest) GetReportIdOk() (*string, bool) {
-	if o == nil || IsNil(o.ReportId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ReportId, true
+	return &o.ReportId, true
 }
 
-// HasReportId returns a boolean if a field has been set.
-func (o *ReportDownloadRequest) HasReportId() bool {
-	if o != nil && !IsNil(o.ReportId) {
-		return true
-	}
-
-	return false
-}
-
-// SetReportId gets a reference to the given string and assigns it to the ReportId field.
+// SetReportId sets field value
 func (o *ReportDownloadRequest) SetReportId(v string) {
-	o.ReportId = &v
+	o.ReportId = v
 }
 
 // GetReportGenerationLogId returns the ReportGenerationLogId field value if set, zero value otherwise.
@@ -180,9 +177,7 @@ func (o ReportDownloadRequest) MarshalJSON() ([]byte, error) {
 
 func (o ReportDownloadRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ReportId) {
-		toSerialize["reportId"] = o.ReportId
-	}
+	toSerialize["reportId"] = o.ReportId
 	if !IsNil(o.ReportGenerationLogId) {
 		toSerialize["reportGenerationLogId"] = o.ReportGenerationLogId
 	}
@@ -193,6 +188,43 @@ func (o ReportDownloadRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["date"] = o.Date
 	}
 	return toSerialize, nil
+}
+
+func (o *ReportDownloadRequest) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"reportId",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varReportDownloadRequest := _ReportDownloadRequest{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varReportDownloadRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ReportDownloadRequest(varReportDownloadRequest)
+
+	return err
 }
 
 type NullableReportDownloadRequest struct {

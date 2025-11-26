@@ -21,6 +21,7 @@ var _ MappedNullable = &HeadingDto{}
 type HeadingDto struct {
 	Name *string `json:"name,omitempty"`
 	Type *string `json:"type,omitempty"`
+	IsAggregateAmount *bool `json:"isAggregateAmount,omitempty"`
 }
 
 // NewHeadingDto instantiates a new HeadingDto object
@@ -104,6 +105,38 @@ func (o *HeadingDto) SetType(v string) {
 	o.Type = &v
 }
 
+// GetIsAggregateAmount returns the IsAggregateAmount field value if set, zero value otherwise.
+func (o *HeadingDto) GetIsAggregateAmount() bool {
+	if o == nil || IsNil(o.IsAggregateAmount) {
+		var ret bool
+		return ret
+	}
+	return *o.IsAggregateAmount
+}
+
+// GetIsAggregateAmountOk returns a tuple with the IsAggregateAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HeadingDto) GetIsAggregateAmountOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsAggregateAmount) {
+		return nil, false
+	}
+	return o.IsAggregateAmount, true
+}
+
+// HasIsAggregateAmount returns a boolean if a field has been set.
+func (o *HeadingDto) HasIsAggregateAmount() bool {
+	if o != nil && !IsNil(o.IsAggregateAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsAggregateAmount gets a reference to the given bool and assigns it to the IsAggregateAmount field.
+func (o *HeadingDto) SetIsAggregateAmount(v bool) {
+	o.IsAggregateAmount = &v
+}
+
 func (o HeadingDto) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -119,6 +152,9 @@ func (o HeadingDto) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
+	}
+	if !IsNil(o.IsAggregateAmount) {
+		toSerialize["isAggregateAmount"] = o.IsAggregateAmount
 	}
 	return toSerialize, nil
 }

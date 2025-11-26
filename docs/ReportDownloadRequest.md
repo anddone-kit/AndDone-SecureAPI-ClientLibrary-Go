@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ReportId** | Pointer to **string** |  | [optional] 
+**ReportId** | **string** |  | 
 **ReportGenerationLogId** | Pointer to **string** |  | [optional] 
 **FileCompress** | Pointer to **bool** |  | [optional] 
 **Date** | Pointer to **string** |  | [optional] 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewReportDownloadRequest
 
-`func NewReportDownloadRequest() *ReportDownloadRequest`
+`func NewReportDownloadRequest(reportId string, ) *ReportDownloadRequest`
 
 NewReportDownloadRequest instantiates a new ReportDownloadRequest object
 This constructor will assign default values to properties that have it defined,
@@ -47,11 +47,6 @@ and a boolean to check if the value has been set.
 
 SetReportId sets ReportId field to given value.
 
-### HasReportId
-
-`func (o *ReportDownloadRequest) HasReportId() bool`
-
-HasReportId returns a boolean if a field has been set.
 
 ### GetReportGenerationLogId
 

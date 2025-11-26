@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**QuoteKey** | Pointer to **float32** | The key associated with the quote. | [optional] 
+**QuoteKey** | Pointer to **int32** | The key associated with the quote. | [optional] 
 **Premium** | Pointer to **float32** | The premium amount. | [optional] 
 **DownAmount** | Pointer to **float32** | The down payment amount. | [optional] 
 **AmountFinanced** | Pointer to **float32** | The amount financed. | [optional] 
@@ -15,8 +15,9 @@ Name | Type | Description | Notes
 **FirstDueDate** | Pointer to **string** | The first due date. | [optional] 
 **Apr** | Pointer to **float32** | The annual percentage rate (APR). | [optional] 
 **Installments** | Pointer to **int32** | The number of installments. | [optional] 
+**OfferAutoPay** | Pointer to **bool** | The offerAutoPay status. | [optional] 
 **BatchId** | Pointer to **string** | The batch ID. | [optional] 
-**PaymentsRetained** | Pointer to **float32** | The number of payments retained. | [optional] 
+**PaymentsRetained** | Pointer to **int32** | The number of payments retained. | [optional] 
 **PaymentRetainedAmount** | Pointer to **float32** | The amount retained from the payment. | [optional] 
 **UnsignedPFAUrl** | Pointer to **string** | The URL for the unsigned PFA document. | [optional] 
 **RetailAgentRegisterLoginURL** | Pointer to **string** | The URL for the retail agent register login. | [optional] 
@@ -46,20 +47,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetQuoteKey
 
-`func (o *PFGenerateQuoteResponseItem) GetQuoteKey() float32`
+`func (o *PFGenerateQuoteResponseItem) GetQuoteKey() int32`
 
 GetQuoteKey returns the QuoteKey field if non-nil, zero value otherwise.
 
 ### GetQuoteKeyOk
 
-`func (o *PFGenerateQuoteResponseItem) GetQuoteKeyOk() (*float32, bool)`
+`func (o *PFGenerateQuoteResponseItem) GetQuoteKeyOk() (*int32, bool)`
 
 GetQuoteKeyOk returns a tuple with the QuoteKey field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuoteKey
 
-`func (o *PFGenerateQuoteResponseItem) SetQuoteKey(v float32)`
+`func (o *PFGenerateQuoteResponseItem) SetQuoteKey(v int32)`
 
 SetQuoteKey sets QuoteKey field to given value.
 
@@ -319,6 +320,31 @@ SetInstallments sets Installments field to given value.
 
 HasInstallments returns a boolean if a field has been set.
 
+### GetOfferAutoPay
+
+`func (o *PFGenerateQuoteResponseItem) GetOfferAutoPay() bool`
+
+GetOfferAutoPay returns the OfferAutoPay field if non-nil, zero value otherwise.
+
+### GetOfferAutoPayOk
+
+`func (o *PFGenerateQuoteResponseItem) GetOfferAutoPayOk() (*bool, bool)`
+
+GetOfferAutoPayOk returns a tuple with the OfferAutoPay field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOfferAutoPay
+
+`func (o *PFGenerateQuoteResponseItem) SetOfferAutoPay(v bool)`
+
+SetOfferAutoPay sets OfferAutoPay field to given value.
+
+### HasOfferAutoPay
+
+`func (o *PFGenerateQuoteResponseItem) HasOfferAutoPay() bool`
+
+HasOfferAutoPay returns a boolean if a field has been set.
+
 ### GetBatchId
 
 `func (o *PFGenerateQuoteResponseItem) GetBatchId() string`
@@ -346,20 +372,20 @@ HasBatchId returns a boolean if a field has been set.
 
 ### GetPaymentsRetained
 
-`func (o *PFGenerateQuoteResponseItem) GetPaymentsRetained() float32`
+`func (o *PFGenerateQuoteResponseItem) GetPaymentsRetained() int32`
 
 GetPaymentsRetained returns the PaymentsRetained field if non-nil, zero value otherwise.
 
 ### GetPaymentsRetainedOk
 
-`func (o *PFGenerateQuoteResponseItem) GetPaymentsRetainedOk() (*float32, bool)`
+`func (o *PFGenerateQuoteResponseItem) GetPaymentsRetainedOk() (*int32, bool)`
 
 GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPaymentsRetained
 
-`func (o *PFGenerateQuoteResponseItem) SetPaymentsRetained(v float32)`
+`func (o *PFGenerateQuoteResponseItem) SetPaymentsRetained(v int32)`
 
 SetPaymentsRetained sets PaymentsRetained field to given value.
 

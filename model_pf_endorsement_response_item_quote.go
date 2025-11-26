@@ -20,23 +20,23 @@ var _ MappedNullable = &PFEndorsementResponseItemQuote{}
 // PFEndorsementResponseItemQuote struct for PFEndorsementResponseItemQuote
 type PFEndorsementResponseItemQuote struct {
 	Pfa *string `json:"pfa,omitempty"`
-	QuoteKey *float32 `json:"quoteKey,omitempty"`
+	QuoteKey *int32 `json:"quoteKey,omitempty"`
 	Premium *float32 `json:"premium,omitempty"`
 	DownAmount *float32 `json:"downAmount,omitempty"`
 	AmountFinanced *float32 `json:"amountFinanced,omitempty"`
 	FinanceCharge *float32 `json:"financeCharge,omitempty"`
 	TotalPayments *float32 `json:"totalPayments,omitempty"`
 	PaymentAmount *float32 `json:"paymentAmount,omitempty"`
-	DocStamp *float32 `json:"docStamp,omitempty"`
+	DocStamp *int32 `json:"docStamp,omitempty"`
 	FirstDueDate *string `json:"firstDueDate,omitempty"`
 	Apr *float32 `json:"apr,omitempty"`
 	Installments *int32 `json:"installments,omitempty"`
-	PaymentsRetained *float32 `json:"paymentsRetained,omitempty"`
+	PaymentsRetained *int32 `json:"paymentsRetained,omitempty"`
 	PaymentRetainedAmount *float32 `json:"paymentRetainedAmount,omitempty"`
 	ESignResult *PFEndorsementResponseItemQuoteESignResult `json:"eSignResult,omitempty"`
 	IsDownPaymentRequired *bool `json:"isDownPaymentRequired,omitempty"`
-	IsEsignRequired *bool `json:"IsEsignRequired,omitempty"`
-	IsEndorsement *bool `json:"IsEndorsement,omitempty"`
+	IsEsignRequired *bool `json:"isEsignRequired,omitempty"`
+	IsEndorsement *bool `json:"isEndorsement,omitempty"`
 }
 
 // NewPFEndorsementResponseItemQuote instantiates a new PFEndorsementResponseItemQuote object
@@ -89,9 +89,9 @@ func (o *PFEndorsementResponseItemQuote) SetPfa(v string) {
 }
 
 // GetQuoteKey returns the QuoteKey field value if set, zero value otherwise.
-func (o *PFEndorsementResponseItemQuote) GetQuoteKey() float32 {
+func (o *PFEndorsementResponseItemQuote) GetQuoteKey() int32 {
 	if o == nil || IsNil(o.QuoteKey) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.QuoteKey
@@ -99,7 +99,7 @@ func (o *PFEndorsementResponseItemQuote) GetQuoteKey() float32 {
 
 // GetQuoteKeyOk returns a tuple with the QuoteKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementResponseItemQuote) GetQuoteKeyOk() (*float32, bool) {
+func (o *PFEndorsementResponseItemQuote) GetQuoteKeyOk() (*int32, bool) {
 	if o == nil || IsNil(o.QuoteKey) {
 		return nil, false
 	}
@@ -115,8 +115,8 @@ func (o *PFEndorsementResponseItemQuote) HasQuoteKey() bool {
 	return false
 }
 
-// SetQuoteKey gets a reference to the given float32 and assigns it to the QuoteKey field.
-func (o *PFEndorsementResponseItemQuote) SetQuoteKey(v float32) {
+// SetQuoteKey gets a reference to the given int32 and assigns it to the QuoteKey field.
+func (o *PFEndorsementResponseItemQuote) SetQuoteKey(v int32) {
 	o.QuoteKey = &v
 }
 
@@ -313,9 +313,9 @@ func (o *PFEndorsementResponseItemQuote) SetPaymentAmount(v float32) {
 }
 
 // GetDocStamp returns the DocStamp field value if set, zero value otherwise.
-func (o *PFEndorsementResponseItemQuote) GetDocStamp() float32 {
+func (o *PFEndorsementResponseItemQuote) GetDocStamp() int32 {
 	if o == nil || IsNil(o.DocStamp) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.DocStamp
@@ -323,7 +323,7 @@ func (o *PFEndorsementResponseItemQuote) GetDocStamp() float32 {
 
 // GetDocStampOk returns a tuple with the DocStamp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementResponseItemQuote) GetDocStampOk() (*float32, bool) {
+func (o *PFEndorsementResponseItemQuote) GetDocStampOk() (*int32, bool) {
 	if o == nil || IsNil(o.DocStamp) {
 		return nil, false
 	}
@@ -339,8 +339,8 @@ func (o *PFEndorsementResponseItemQuote) HasDocStamp() bool {
 	return false
 }
 
-// SetDocStamp gets a reference to the given float32 and assigns it to the DocStamp field.
-func (o *PFEndorsementResponseItemQuote) SetDocStamp(v float32) {
+// SetDocStamp gets a reference to the given int32 and assigns it to the DocStamp field.
+func (o *PFEndorsementResponseItemQuote) SetDocStamp(v int32) {
 	o.DocStamp = &v
 }
 
@@ -441,9 +441,9 @@ func (o *PFEndorsementResponseItemQuote) SetInstallments(v int32) {
 }
 
 // GetPaymentsRetained returns the PaymentsRetained field value if set, zero value otherwise.
-func (o *PFEndorsementResponseItemQuote) GetPaymentsRetained() float32 {
+func (o *PFEndorsementResponseItemQuote) GetPaymentsRetained() int32 {
 	if o == nil || IsNil(o.PaymentsRetained) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.PaymentsRetained
@@ -451,7 +451,7 @@ func (o *PFEndorsementResponseItemQuote) GetPaymentsRetained() float32 {
 
 // GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementResponseItemQuote) GetPaymentsRetainedOk() (*float32, bool) {
+func (o *PFEndorsementResponseItemQuote) GetPaymentsRetainedOk() (*int32, bool) {
 	if o == nil || IsNil(o.PaymentsRetained) {
 		return nil, false
 	}
@@ -467,8 +467,8 @@ func (o *PFEndorsementResponseItemQuote) HasPaymentsRetained() bool {
 	return false
 }
 
-// SetPaymentsRetained gets a reference to the given float32 and assigns it to the PaymentsRetained field.
-func (o *PFEndorsementResponseItemQuote) SetPaymentsRetained(v float32) {
+// SetPaymentsRetained gets a reference to the given int32 and assigns it to the PaymentsRetained field.
+func (o *PFEndorsementResponseItemQuote) SetPaymentsRetained(v int32) {
 	o.PaymentsRetained = &v
 }
 
@@ -691,10 +691,10 @@ func (o PFEndorsementResponseItemQuote) ToMap() (map[string]interface{}, error) 
 		toSerialize["isDownPaymentRequired"] = o.IsDownPaymentRequired
 	}
 	if !IsNil(o.IsEsignRequired) {
-		toSerialize["IsEsignRequired"] = o.IsEsignRequired
+		toSerialize["isEsignRequired"] = o.IsEsignRequired
 	}
 	if !IsNil(o.IsEndorsement) {
-		toSerialize["IsEndorsement"] = o.IsEndorsement
+		toSerialize["isEndorsement"] = o.IsEndorsement
 	}
 	return toSerialize, nil
 }

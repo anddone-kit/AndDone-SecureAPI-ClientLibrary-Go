@@ -136,34 +136,6 @@ func (a *SecureVendorManagementAPIService) VendorapiSecureMerchantsVendorsDelete
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.secureVendorStatusRequestDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -308,34 +280,6 @@ func (a *SecureVendorManagementAPIService) VendorapiSecureMerchantsVendorsDetail
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.secureVendorRequestDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -489,34 +433,6 @@ func (a *SecureVendorManagementAPIService) VendorapiSecureMerchantsVendorsEditPo
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.secureVendorUpdateRequestDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -670,34 +586,6 @@ func (a *SecureVendorManagementAPIService) VendorapiSecureMerchantsVendorsPostEx
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.vendorRequestDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -750,10 +638,10 @@ type ApiVendorapiSecureMerchantsVendorsSearchPostRequest struct {
 	createdBy *string
 	startDate *string
 	endDate *string
-	pageSize *float32
+	pageSize *int32
 	searchText *string
 	sortField *string
-	startRow *string
+	startRow *int32
 	asc *bool
 }
 
@@ -830,7 +718,7 @@ func (r ApiVendorapiSecureMerchantsVendorsSearchPostRequest) EndDate(endDate str
 }
 
 // Set PageSize
-func (r ApiVendorapiSecureMerchantsVendorsSearchPostRequest) PageSize(pageSize float32) ApiVendorapiSecureMerchantsVendorsSearchPostRequest {
+func (r ApiVendorapiSecureMerchantsVendorsSearchPostRequest) PageSize(pageSize int32) ApiVendorapiSecureMerchantsVendorsSearchPostRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -848,7 +736,7 @@ func (r ApiVendorapiSecureMerchantsVendorsSearchPostRequest) SortField(sortField
 }
 
 // Set StartRow
-func (r ApiVendorapiSecureMerchantsVendorsSearchPostRequest) StartRow(startRow string) ApiVendorapiSecureMerchantsVendorsSearchPostRequest {
+func (r ApiVendorapiSecureMerchantsVendorsSearchPostRequest) StartRow(startRow int32) ApiVendorapiSecureMerchantsVendorsSearchPostRequest {
 	r.startRow = &startRow
 	return r
 }
@@ -969,34 +857,6 @@ func (a *SecureVendorManagementAPIService) VendorapiSecureMerchantsVendorsSearch
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-app-key", r.xAppKey, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-version", r.xVersion, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1148,34 +1008,6 @@ func (a *SecureVendorManagementAPIService) VendorapiSecureMerchantsVendorsSuspen
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.secureVendorStatusRequestDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -1320,34 +1152,6 @@ func (a *SecureVendorManagementAPIService) VendorapiSecureMerchantsVendorsTimeli
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.secureVendorTimelineRequestDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1499,34 +1303,6 @@ func (a *SecureVendorManagementAPIService) VendorapiSecureMerchantsVendorsUnsusp
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.secureVendorStatusRequestDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **PfType** | Pointer to **string** | Type of premium finance | [optional] 
 **IsEndorsement** | Pointer to **bool** | Indicates if it is an endorsement | [optional] 
 **MerchantId** | Pointer to **string** | Identifier of the merchant | [optional] 
-**ProgramId** | Pointer to **float32** | Identifier of the program | [optional] 
+**ProgramId** | Pointer to **int32** | Identifier of the program | [optional] 
 **PaymentLinkId** | Pointer to **string** | Identifier of the payment link | [optional] 
 **AccountNumber** | Pointer to **string** | Account number | [optional] 
 **QuoteStatus** | Pointer to **string** | The status of the quote. | [optional] 
@@ -24,12 +24,13 @@ Name | Type | Description | Notes
 **FinanceCharge** | Pointer to **float32** | Finance charge | [optional] 
 **TotalPayments** | Pointer to **float32** | Total payments | [optional] 
 **PaymentAmount** | Pointer to **float32** | Payment amount | [optional] 
-**DocStamp** | Pointer to **float32** | Document stamp | [optional] 
+**DocStamp** | Pointer to **int32** | Document stamp | [optional] 
 **FirstDueDate** | Pointer to **string** | First due date | [optional] 
 **Apr** | Pointer to **float32** | Annual percentage rate | [optional] 
 **Installments** | Pointer to **int32** | Number of installments | [optional] 
 **BatchId** | Pointer to **string** | Batch identifier | [optional] 
-**PaymentsRetained** | Pointer to **float32** | Number of payments retained | [optional] 
+**AutopayStatus** | Pointer to **string** | Autopayment status | [optional] 
+**PaymentsRetained** | Pointer to **int32** | Number of payments retained | [optional] 
 **PaymentRetainedAmount** | Pointer to **float32** | Amount retained from payments | [optional] 
 **RetailAgentRegisterLoginURL** | Pointer to **string** | URL for retail agent registration/login | [optional] 
 **InsuredName** | Pointer to **string** | Name of the insured | [optional] 
@@ -192,20 +193,20 @@ HasMerchantId returns a boolean if a field has been set.
 
 ### GetProgramId
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramId() float32`
+`func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramId() int32`
 
 GetProgramId returns the ProgramId field if non-nil, zero value otherwise.
 
 ### GetProgramIdOk
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramIdOk() (*float32, bool)`
+`func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramIdOk() (*int32, bool)`
 
 GetProgramIdOk returns a tuple with the ProgramId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgramId
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) SetProgramId(v float32)`
+`func (o *PFLiteQuoteByPaymentLinkResponse) SetProgramId(v int32)`
 
 SetProgramId sets ProgramId field to given value.
 
@@ -567,20 +568,20 @@ HasPaymentAmount returns a boolean if a field has been set.
 
 ### GetDocStamp
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStamp() float32`
+`func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStamp() int32`
 
 GetDocStamp returns the DocStamp field if non-nil, zero value otherwise.
 
 ### GetDocStampOk
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStampOk() (*float32, bool)`
+`func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStampOk() (*int32, bool)`
 
 GetDocStampOk returns a tuple with the DocStamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDocStamp
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) SetDocStamp(v float32)`
+`func (o *PFLiteQuoteByPaymentLinkResponse) SetDocStamp(v int32)`
 
 SetDocStamp sets DocStamp field to given value.
 
@@ -690,22 +691,47 @@ SetBatchId sets BatchId field to given value.
 
 HasBatchId returns a boolean if a field has been set.
 
+### GetAutopayStatus
+
+`func (o *PFLiteQuoteByPaymentLinkResponse) GetAutopayStatus() string`
+
+GetAutopayStatus returns the AutopayStatus field if non-nil, zero value otherwise.
+
+### GetAutopayStatusOk
+
+`func (o *PFLiteQuoteByPaymentLinkResponse) GetAutopayStatusOk() (*string, bool)`
+
+GetAutopayStatusOk returns a tuple with the AutopayStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutopayStatus
+
+`func (o *PFLiteQuoteByPaymentLinkResponse) SetAutopayStatus(v string)`
+
+SetAutopayStatus sets AutopayStatus field to given value.
+
+### HasAutopayStatus
+
+`func (o *PFLiteQuoteByPaymentLinkResponse) HasAutopayStatus() bool`
+
+HasAutopayStatus returns a boolean if a field has been set.
+
 ### GetPaymentsRetained
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetained() float32`
+`func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetained() int32`
 
 GetPaymentsRetained returns the PaymentsRetained field if non-nil, zero value otherwise.
 
 ### GetPaymentsRetainedOk
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetainedOk() (*float32, bool)`
+`func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetainedOk() (*int32, bool)`
 
 GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPaymentsRetained
 
-`func (o *PFLiteQuoteByPaymentLinkResponse) SetPaymentsRetained(v float32)`
+`func (o *PFLiteQuoteByPaymentLinkResponse) SetPaymentsRetained(v int32)`
 
 SetPaymentsRetained sets PaymentsRetained field to given value.
 

@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecurePremiumFinanceLiteAPIService(t *testing.T) {
@@ -22,9 +27,82 @@ func Test_openapi_SecurePremiumFinanceLiteAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecurePremiumFinanceLiteAPIService SecureEpfliteQuotesGeneratePost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
+
+		merchantId := keys.XAppKey
+
+		contactName := "John Doe"
+		contactPhone := "0123456789"
+		emailAddress := "test@gmail.com"
+		isCancellationWarningViaTextEnabled := false
+
+		addres2 := "Broadway Blvd"
+		phone := ""
+
+		progamId := "82262"
+
+		var premium float32 = 20000
+		coverageType := "Fire"
+		policyNumber := "21128675311"
+
+		bestNumnber := "5555551234"
+
+		var request openapiclient.PFLiteSecureQuoteRequest
+		request.MerchantId = merchantId
+		request.Merchant = openapiclient.PFLiteSecureQuoteRequestMerchant{
+			ContactName:  &contactName,
+			ContactPhone: &contactPhone,
+		}
+		request.Insured = openapiclient.PFLiteSecureQuoteRequestInsured{
+			FirstName:                           "Jane",
+			LastName:                            "Smith",
+			EmailAddress:                        emailAddress,
+			IsCancellationWarningViaTextEnabled: &isCancellationWarningViaTextEnabled,
+			Address: openapiclient.PFLiteSecureQuoteRequestInsuredAddress{
+				Address1:    "1055",
+				Address2:    &addres2,
+				City:        "Anchorage",
+				State:       "AK",
+				Zip:         "64105",
+				PhoneNumber: &phone,
+			},
+		}
+		request.Program = openapiclient.PFLiteSecureQuoteRequestProgram{
+			ProgramId: &progamId,
+			LoanType:  "Personal",
+		}
+		request.Policies = []openapiclient.PFLiteSecureQuoteRequestPoliciesInner{{
+			Premium:       premium,
+			EffectiveDate: "09-30-2024 00:00:00",
+			// ExpirationDate: "11-30-2024 00:00:00",
+			CoverageType: coverageType,
+			PolicyNumber: &policyNumber,
+			Carrier: openapiclient.PFLiteSecureQuoteRequestPoliciesInnerCarrier{
+				Name:       "OCCIDENTAL FIRE & CASUALTY CO OF NO",
+				BestNumber: &bestNumnber,
+				UniqueId:   "23248",
+			},
+		}}
+
+		ctx := apiClient.SecurePremiumFinanceLiteAPI.SecureEpfliteQuotesGeneratePost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFLiteSecureQuoteRequest(request)
 
 		resp, httpRes, err := apiClient.SecurePremiumFinanceLiteAPI.SecureEpfliteQuotesGeneratePost(context.Background()).Execute()
 
@@ -36,9 +114,20 @@ func Test_openapi_SecurePremiumFinanceLiteAPIService(t *testing.T) {
 
 	t.Run("Test SecurePremiumFinanceLiteAPIService SecureEpfliteQuotesLinkPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePremiumFinanceLiteAPI.SecureEpfliteQuotesLinkPost(context.Background()).Execute()
+		var request openapiclient.PFLiteGetQuoteRequest
+		request.MerchantToken = keys.XAppKey
+		request.PaymentLinkId = ""
+
+		ctx := apiClient.SecurePremiumFinanceLiteAPI.SecureEpfliteQuotesLinkPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFLiteGetQuoteRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePremiumFinanceLiteAPI.SecureEpfliteQuotesLinkPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -48,9 +137,23 @@ func Test_openapi_SecurePremiumFinanceLiteAPIService(t *testing.T) {
 
 	t.Run("Test SecurePremiumFinanceLiteAPIService SecureEpfliteQuotesPaymentlinksPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePremiumFinanceLiteAPI.SecureEpfliteQuotesPaymentlinksPost(context.Background()).Execute()
+		quoteKey := "27363882"
+		isPayInFull := false
+
+		var request openapiclient.PFLitePaymentLinkRequest
+		request.QuoteKey = quoteKey
+		request.IsPayInFull = &isPayInFull
+
+		ctx := apiClient.SecurePremiumFinanceLiteAPI.SecureEpfliteQuotesPaymentlinksPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFLitePaymentLinkRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePremiumFinanceLiteAPI.SecureEpfliteQuotesPaymentlinksPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

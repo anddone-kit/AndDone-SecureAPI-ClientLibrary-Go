@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **PaymentDescription** | Pointer to **string** |  | [optional] 
 **InvoiceNumber** | Pointer to **string** |  | [optional] 
 **ExpiresOn** | Pointer to **string** |  | [optional] 
-**Intent** | Pointer to [**PaymentIntentRequestIntent**](PaymentIntentRequestIntent.md) |  | [optional] 
+**Intent** | Pointer to [**PaymentIntentResponseIntent**](PaymentIntentResponseIntent.md) |  | [optional] 
 **SaveForFuture** | Pointer to **bool** |  | [optional] 
 **EnablePremiumFinance** | Pointer to **bool** |  | [optional] 
 **Splits** | Pointer to [**[]PaymentIntentRequestSplitsInner**](PaymentIntentRequestSplitsInner.md) |  | [optional] 
@@ -223,20 +223,20 @@ HasExpiresOn returns a boolean if a field has been set.
 
 ### GetIntent
 
-`func (o *PaymentIntentResponse) GetIntent() PaymentIntentRequestIntent`
+`func (o *PaymentIntentResponse) GetIntent() PaymentIntentResponseIntent`
 
 GetIntent returns the Intent field if non-nil, zero value otherwise.
 
 ### GetIntentOk
 
-`func (o *PaymentIntentResponse) GetIntentOk() (*PaymentIntentRequestIntent, bool)`
+`func (o *PaymentIntentResponse) GetIntentOk() (*PaymentIntentResponseIntent, bool)`
 
 GetIntentOk returns a tuple with the Intent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntent
 
-`func (o *PaymentIntentResponse) SetIntent(v PaymentIntentRequestIntent)`
+`func (o *PaymentIntentResponse) SetIntent(v PaymentIntentResponseIntent)`
 
 SetIntent sets Intent field to given value.
 

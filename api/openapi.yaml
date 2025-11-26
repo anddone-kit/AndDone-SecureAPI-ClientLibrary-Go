@@ -116,7 +116,7 @@ paths:
               $ref: '#/components/schemas/PaymentIntentRequest'
         description: Payment Intent Request
       responses:
-        "201":
+        "200":
           content:
             application/json:
               schema:
@@ -340,6 +340,73 @@ paths:
         uri: arn:aws:apigateway:us-east-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-2:aws-account-id:function:APIVersioning/invocations
         httpMethod: POST
         credentials: arn:aws:iam::aws-account-id:role/MyLambdaRole
+  /secure/autopayenrollment:
+    post:
+      parameters:
+      - description: an authorization header
+        explode: false
+        in: header
+        name: x-api-key
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: an authorization header
+        explode: false
+        in: header
+        name: x-app-key
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: x-version
+        explode: false
+        in: header
+        name: x-version
+        required: true
+        schema:
+          type: number
+        style: simple
+      - description: origin
+        explode: false
+        in: header
+        name: origin
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AutoPayEnrollmentRequest'
+        description: Autopay Enrollment Detail
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutoPayEnrollmentResponse'
+          description: Successful operation
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+        "500":
+          description: Server Error
+      security:
+      - x-api-key: []
+        x-app-key: []
+      summary: This API is used for Autopay Enrollment.
+      tags:
+      - Secure AutopayEnrollment
+      x-accesscontrol-secure: secure
+      x-amazon-apigateway-integration:
+        type: aws_proxy
+        uri: arn:aws:apigateway:us-east-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-2:aws-account-id:function:APIVersioning/invocations
+        httpMethod: POST
+        credentials: arn:aws:iam::aws-account-id:role/MyLambdaRole
   /secure/reports/downloads:
     post:
       parameters:
@@ -465,158 +532,6 @@ paths:
         uri: arn:aws:apigateway:us-east-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-2:aws-account-id:function:APIVersioning/invocations
         httpMethod: POST
         credentials: arn:aws:iam::aws-account-id:role/MyLambdaRole
-  /secure/bankaccounts/details:
-    post:
-      parameters:
-      - description: an authorization header
-        explode: false
-        in: header
-        name: x-api-key
-        required: true
-        schema:
-          type: string
-        style: simple
-      - description: an authorization header
-        explode: false
-        in: header
-        name: x-app-key
-        required: true
-        schema:
-          type: string
-        style: simple
-      - description: x-version
-        explode: false
-        in: header
-        name: x-version
-        required: true
-        schema:
-          type: number
-        style: simple
-      - description: origin
-        explode: false
-        in: header
-        name: origin
-        required: true
-        schema:
-          type: string
-        style: simple
-      - description: The Bank Account Entity Id
-        explode: true
-        in: query
-        name: Id
-        required: false
-        schema:
-          type: string
-        style: form
-      - description: Set Type
-        explode: true
-        in: query
-        name: Type
-        required: false
-        schema:
-          enum:
-          - None
-          - Vendor
-          - Merchant
-          type: string
-        style: form
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/VerificationEntityRequest'
-        description: Verification Entity
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/VerifyBankAccountResponse'
-          description: Successful operation
-        "400":
-          description: Bad Request
-        "404":
-          description: Not Found
-        "500":
-          description: Server Error
-      security:
-      - x-api-key: []
-        x-app-key: []
-      summary: This API will request for verified bank account.
-      tags:
-      - Secure Orum
-      x-accesscontrol-secure: secure
-      x-amazon-apigateway-integration:
-        type: aws_proxy
-        uri: arn:aws:apigateway:us-east-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-2:aws-account-id:function:APIVersioning/invocations
-        httpMethod: POST
-        credentials: arn:aws:iam::aws-account-id:role/MyLambdaRole
-  /secure/bankaccounts/verify:
-    post:
-      parameters:
-      - description: an authorization header
-        explode: false
-        in: header
-        name: x-api-key
-        required: true
-        schema:
-          type: string
-        style: simple
-      - description: an authorization header
-        explode: false
-        in: header
-        name: x-app-key
-        required: true
-        schema:
-          type: string
-        style: simple
-      - description: x-version
-        explode: false
-        in: header
-        name: x-version
-        required: true
-        schema:
-          type: number
-        style: simple
-      - description: origin
-        explode: false
-        in: header
-        name: origin
-        required: true
-        schema:
-          type: string
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/VerifyBankAccountRequest'
-        description: Bank Accout detals
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/VerifyBankAccountResponse'
-          description: Successful operation
-        "400":
-          description: Bad Request
-        "404":
-          description: Not Found
-        "500":
-          description: Server Error
-      security:
-      - x-api-key: []
-        x-app-key: []
-      summary: This API will request for account verification.
-      tags:
-      - Secure Orum
-      x-accesscontrol-secure: secure
-      x-amazon-apigateway-integration:
-        type: aws_proxy
-        uri: arn:aws:apigateway:us-east-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-2:aws-account-id:function:APIVersioning/invocations
-        httpMethod: POST
-        credentials: arn:aws:iam::aws-account-id:role/MyLambdaRole
   /vendorapi/secure/outboundpayments:
     post:
       parameters:
@@ -665,13 +580,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentResponseDto'
-          description: PaymentResponseDto
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Merchant not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -878,6 +793,22 @@ paths:
         schema:
           type: string
         style: form
+      - description: sets startRow
+        explode: true
+        in: query
+        name: startRow
+        required: false
+        schema:
+          type: integer
+        style: form
+      - description: sets pageSize
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          type: integer
+        style: form
       - description: sets sortField
         explode: true
         in: query
@@ -886,13 +817,21 @@ paths:
         schema:
           type: string
         style: form
+      - description: Set Asc
+        explode: true
+        in: query
+        name: asc
+        required: false
+        schema:
+          type: boolean
+        style: form
       responses:
         "200":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PagePaymentListResponseDTO'
-          description: OutboundPayments searched successfully
+          description: Successful operation
         "404":
           description: Not Found
         "500":
@@ -1022,17 +961,84 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OutboundPaymentTimelineResponseDTO'
-          description: OutboundPaymentTimelineResponseDTO
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Merchant not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
       summary: This API gets outbound payment timelines
+      tags:
+      - Secure Outbound Payments
+      x-accesscontrol-secure: secure
+      x-amazon-apigateway-integration:
+        type: aws_proxy
+        uri: arn:aws:apigateway:us-east-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-2:aws-account-id:function:APIVersioning/invocations
+        httpMethod: POST
+        credentials: arn:aws:iam::aws-account-id:role/MyLambdaRole
+  /vendorapi/secure/outboundpayments/image:
+    post:
+      parameters:
+      - description: an authorization header
+        explode: false
+        in: header
+        name: x-api-key
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: an authorization header
+        explode: false
+        in: header
+        name: x-app-key
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: x-version
+        explode: false
+        in: header
+        name: x-version
+        required: true
+        schema:
+          type: number
+        style: simple
+      - description: origin
+        explode: false
+        in: header
+        name: origin
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentTimeLineRequestDto'
+        description: OutboundPaymentImageRequestDto
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OutboundPaymentImageResponseDTO'
+          description: Successful operation
+        "400":
+          description: Bad Request
+        "404":
+          description: Not Found
+        "500":
+          description: Internal Server Error
+      security:
+      - x-api-key: []
+        x-app-key: []
+      summary: This API gets outbound payment JPG image in Base64 string format
       tags:
       - Secure Outbound Payments
       x-accesscontrol-secure: secure
@@ -1277,7 +1283,7 @@ paths:
         name: startRow
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: Set PageSize
         explode: true
@@ -1285,7 +1291,7 @@ paths:
         name: pageSize
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: Set SortField
         explode: true
@@ -1713,7 +1719,7 @@ paths:
         description: Payment Link Request
         required: true
       responses:
-        "200":
+        "201":
           content:
             application/json:
               schema:
@@ -2037,7 +2043,7 @@ paths:
         name: sourceId
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: TraceNumbers associated with the transaction
         explode: true
@@ -2163,6 +2169,14 @@ paths:
         schema:
           type: string
         style: form
+      - description: Set whether to return only the transactions count
+        explode: true
+        in: query
+        name: transactionsCount
+        required: false
+        schema:
+          type: boolean
+        style: form
       - description: SortField
         explode: true
         in: query
@@ -2185,7 +2199,7 @@ paths:
         name: pageSize
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: Set Asc
         explode: true
@@ -2453,7 +2467,7 @@ paths:
         name: sourceId
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: TraceNumbers associated with the transaction
         explode: true
@@ -2601,7 +2615,7 @@ paths:
         name: pageSize
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: Set Asc
         explode: true
@@ -2614,7 +2628,11 @@ paths:
       responses:
         "200":
           content:
-            text/csv: {}
+            text/csv:
+              example: |
+                ShopperName,PaymentMethod,AccountNumber,MerchantReference,RefID,RefValue,TransactionId,Date,Status,ShopperCompanyName,SubTotal,TechnologyFee,TotalAmount
+                "TestAlly1",CCD,****6789,"QAT-COD-111124-4113787",,,"005d85d9-feae-411f-b5ca-69023fa0bd0a",7/14/2025 5:37:06 AM,Success,"",50.29,5,55.29
+                "TestAlly1",CCD,****6789,"QAT-COD-111124-4113787",,,"ee6ea049-f979-496d-9376-1c1453bc7217",7/14/2025 6:13:06 AM,Success,"",50.29,5,55.29
           description: Successful operation - SSE stream initiated
         "400":
           description: Bad Request
@@ -2937,7 +2955,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PFQuoteBookingRequest'
+              $ref: '#/components/schemas/SecurePFQuoteBookingRequest'
         description: PFQuoteBooking Request details
         required: true
       responses:
@@ -3853,7 +3871,7 @@ paths:
         name: startRow
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: Set PageSize
         explode: true
@@ -3861,7 +3879,7 @@ paths:
         name: pageSize
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: Set SortField
         explode: true
@@ -4078,13 +4096,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SecureVendorResponseDTO'
-          description: SecureVendorResponseDTO
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Vendor not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -4141,13 +4159,13 @@ paths:
         required: true
       responses:
         "200":
-          description: Vendor suspended successfully
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Vendor not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -4204,13 +4222,13 @@ paths:
         required: true
       responses:
         "200":
-          description: Vendor unsuspended successfully
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Vendor not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -4267,13 +4285,13 @@ paths:
         required: true
       responses:
         "200":
-          description: Vendor deleted successfully
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Vendor not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -4334,13 +4352,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SecureVendorResponseDTO'
-          description: Vendor updated successfully
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Vendor not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -4401,13 +4419,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/VendorResponseDTO'
-          description: Vendor details fetched successfully
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Vendor not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -4468,13 +4486,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/VendorTimelineResponseList'
-          description: Vendor timeline fetched successfully
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Vendor not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -4594,7 +4612,7 @@ paths:
         name: pageSize
         required: false
         schema:
-          type: number
+          type: integer
         style: form
       - description: search Text
         explode: true
@@ -4618,7 +4636,7 @@ paths:
         name: startRow
         required: false
         schema:
-          type: string
+          type: integer
         style: form
       - description: Set Asc
         explode: true
@@ -4634,13 +4652,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PageVendorResponseDTO'
-          description: Vendor searched successfully
+          description: Successful operation
         "400":
-          description: Bad request or validation error
+          description: Bad Request
         "404":
-          description: Vendor not found
+          description: Not Found
         "500":
-          description: Internal server error
+          description: Internal Server Error
       security:
       - x-api-key: []
         x-app-key: []
@@ -4910,7 +4928,7 @@ components:
         title: TitleName
         amount: 700
         invoiceNumber: null
-        expiresIn: 3000
+        expiresIn: "3000"
         shortDescription: shortDescription
         paymentDescription: paymentDescription
         merchantToken: null
@@ -5098,7 +5116,7 @@ components:
         expiresOn:
           type: string
         intent:
-          $ref: '#/components/schemas/PaymentIntentRequest_intent'
+          $ref: '#/components/schemas/PaymentIntentResponse_intent'
         saveForFuture:
           type: boolean
         enablePremiumFinance:
@@ -5205,6 +5223,19 @@ components:
             bestNumber: "3245"
             uniqueId: "32424"
           expirationDate: 01-01-2024 00:00:00
+        offerAutoPay: false
+        agent:
+          uniqueID: AGT456
+          email: agent@example.com
+          careOf: Mr. Agent
+          address:
+            name: Agent Name
+            address1: 202 South St
+            address2: Floor 2
+            city: Los Angeles
+            state: CA
+            zip: "90012"
+            phone: 555-333-4444
       properties:
         merchantId:
           type: string
@@ -5220,6 +5251,10 @@ components:
           items:
             $ref: '#/components/schemas/PFLiteSecureQuoteRequest_policies_inner'
           type: array
+        offerAutoPay:
+          type: boolean
+        agent:
+          $ref: '#/components/schemas/PFLiteSecureQuoteRequest_agent'
       required:
       - insured
       - merchant
@@ -5284,6 +5319,7 @@ components:
         apr: 5
         installments: 10
         batchId: BATCH123
+        autopayStatus: Offered
         paymentsRetained: 2
         paymentRetainedAmount: 20
         retailAgentRegisterLoginURL: https://example.com/register
@@ -5318,7 +5354,7 @@ components:
           type: string
         programId:
           description: Identifier of the program
-          type: number
+          type: integer
         paymentLinkId:
           description: Identifier of the payment link
           type: string
@@ -5377,7 +5413,7 @@ components:
           type: number
         docStamp:
           description: Document stamp
-          type: number
+          type: integer
         firstDueDate:
           description: First due date
           type: string
@@ -5390,9 +5426,12 @@ components:
         batchId:
           description: Batch identifier
           type: string
+        autopayStatus:
+          description: Autopayment status
+          type: string
         paymentsRetained:
           description: Number of payments retained
-          type: number
+          type: integer
         paymentRetainedAmount:
           description: Amount retained from payments
           type: number
@@ -5470,6 +5509,7 @@ components:
           notifyViaSMS: false
           notifyViaEmail: true
           createdOn: 07-08-2021 06:57:47
+          companyName: ExampleCompany
           accounts: null
           address:
             addressLine1: 7438 Airport Drive
@@ -5562,7 +5602,7 @@ components:
             $ref: '#/components/schemas/PaymentLinkResponse_payments_inner'
           type: array
         noOfPaymentMade:
-          type: number
+          type: integer
         totalPaidAmount:
           type: number
         linkStatus:
@@ -5686,6 +5726,7 @@ components:
           errors: ""
           pfa: PFA document content here
           electronicSignatureURL: https://example.com/eSign
+          offerAutoPay: false
       properties:
         isSuccess:
           type: boolean
@@ -5695,6 +5736,80 @@ components:
           type: string
         item:
           $ref: '#/components/schemas/PFLiteGenerateQuoteResponse_item'
+      type: object
+    AutoPayEnrollmentRequest:
+      example:
+        merchantId: pgxVJKxj
+        quoteKey: "29649521"
+        paymentIntentId: Z8go5OG8
+        emailAddress: emailtest@example.com
+        processMethod: CardNotPresent
+        creditCardToken: tok_1Gq1v8K7dJ2s3d
+        channelType: CreditCard
+        cardholderName: John Doe
+        adyenPSP: PSP_12345
+        accountOwnerName: John Doe
+        bankRoutingNumber: "123456789"
+        bankAccountNumber: "9876543210"
+        accountType: checking
+      properties:
+        merchantId:
+          type: string
+        Quote Key:
+          type: string
+        paymentIntentId:
+          type: string
+        emailAddress:
+          type: string
+        processMethod:
+          enum:
+          - NotDefined
+          - ACH
+          - CardNotPresent
+          type: string
+        creditCardToken:
+          type: string
+        channelType:
+          enum:
+          - NotDefined
+          - ACH
+          - CreditCard
+          - DebitCard
+          - RTP
+          type: string
+        cardholderName:
+          type: string
+        adyenPSP:
+          type: string
+        accountOwnerName:
+          type: string
+        bankRoutingNumber:
+          type: string
+        bankAccountNumber:
+          type: string
+        accountType:
+          enum:
+          - checking
+          - savings
+          type: string
+      required:
+      - Quote Key
+      - emailAddress
+      - paymentIntentId
+      - processMethod
+      type: object
+    AutoPayEnrollmentResponse:
+      example:
+        message: successful
+        isSuccess: true
+        integrationID: ndDBAZxO
+      properties:
+        message:
+          type: string
+        isSuccess:
+          type: boolean
+        integrationID:
+          type: string
       type: object
     ReportDownloadRequest:
       example:
@@ -5711,6 +5826,8 @@ components:
           type: boolean
         date:
           type: string
+      required:
+      - reportId
       type: object
     TokenRequest:
       example:
@@ -5721,112 +5838,14 @@ components:
       required:
       - token
       type: object
-    VerificationEntityRequest:
-      example:
-        id: b9a85673-9c47-4554-ac09-b0a2d66cb69a
-      properties:
-        id:
-          type: string
-      required:
-      - id
-      type: object
-    VerifyBankAccountRequest:
-      example:
-        accountNumber: "123456789"
-        routingNumber: "011000138"
-        accountHolderName: John Doe
-        statementDisplayName: Johns Account
-        bankAccountEntity:
-          id: 1
-          type: Vendor
-      properties:
-        accountNumber:
-          type: string
-        routingNumber:
-          type: string
-        accountHolderName:
-          type: string
-        statementDisplayName:
-          type: string
-        bankAccountEntity:
-          $ref: '#/components/schemas/VerifyBankAccountRequest_bankAccountEntity'
-      required:
-      - accountHolderName
-      - accountNumber
-      - routingNumber
-      type: object
-    VerifyBankAccountResponse:
-      example:
-        id: VJd0BZx5
-        verificationEntityId: b9a85673-9c47-4554-ac09-b0a2d66cb69a
-        verifyingEntity: Orum
-        verificationStatus: Valid
-        statusReason: Account verified successfully
-        estimatedVerificationDate: 04-14-2025 00:00:00
-        eventId: 504170e0-406c-4a2f-8935-55233eb942de
-        eventType: VerificationCompleted
-        bankAccountEntityId: 123
-        bankAccountEntityType: Merchant
-        createdOn: 04-14-2025 12:13:00
-        createdBy: admin
-        modifiedOn: 04-14-2025 12:15:00
-        modifiedBy: admin
-        httpResponse:
-          isSuccessStatusCode: true
-          message: Verification successful
-          errorCode: ""
-          statusCode: OK
-      properties:
-        id:
-          type: string
-        verificationEntityId:
-          type: string
-        verifyingEntity:
-          enum:
-          - Other
-          - Orum
-          type: string
-        verificationStatus:
-          enum:
-          - Pending
-          - Valid
-          - Closed
-          - Invalid
-          - Failed
-          type: string
-        statusReason:
-          type: string
-        estimatedVerificationDate:
-          type: string
-        eventId:
-          type: string
-        eventType:
-          type: string
-        bankAccountEntityId:
-          type: number
-        bankAccountEntityType:
-          enum:
-          - None
-          - Vendor
-          - Merchant
-          type: string
-        createdOn:
-          type: string
-        createdBy:
-          type: string
-        modifiedOn:
-          type: string
-        modifiedBy:
-          type: string
-        httpResponse:
-          $ref: '#/components/schemas/VerifyBankAccountResponse_httpResponse'
-      type: object
     HeadingDto:
       properties:
         name:
           type: string
         type:
           type: string
+        isAggregateAmount:
+          type: boolean
       type: object
     RowDto:
       properties:
@@ -5879,10 +5898,13 @@ components:
             headings:
             - name: Item1
               type: Date
+              isAggregateAmount: false
             - name: Amount1
               type: decimal
+              isAggregateAmount: true
             - name: desc
               type: text
+              isAggregateAmount: false
             rows:
             - - name: Item1
                 value: 04-24-2024
@@ -5981,10 +6003,13 @@ components:
             headings:
             - name: Item1
               type: Date
+              isAggregateAmount: false
             - name: Amount1
               type: decimal
+              isAggregateAmount: true
             - name: desc
               type: text
+              isAggregateAmount: false
             rows:
             - - name: Item1
                 value: 04-24-2024
@@ -6055,7 +6080,7 @@ components:
         paymentId:
           type: string
         checkNumber:
-          type: number
+          type: integer
         paymentMethod:
           enum:
           - Check
@@ -6205,13 +6230,20 @@ components:
           amount: "1083"
       properties:
         totalRowCount:
-          type: number
+          type: integer
         totalAmount:
           type: number
         data:
           items:
             $ref: '#/components/schemas/PagePaymentListResponseDTO_data_inner'
           type: array
+      type: object
+    OutboundPaymentImageResponseDTO:
+      example:
+        image: base64EncodedImageString
+      properties:
+        image:
+          type: string
       type: object
     SecurePaymentBatchDetailsRequest:
       example:
@@ -6244,7 +6276,7 @@ components:
           modifiedBy: System
       properties:
         totalRowCount:
-          type: number
+          type: integer
         data:
           items:
             $ref: '#/components/schemas/PaymentBatchResponse_data_inner'
@@ -6307,21 +6339,21 @@ components:
         modifiedBy:
           type: string
         captureCount:
-          type: number
+          type: integer
         captureAmount:
           type: number
         voidedCount:
-          type: number
+          type: integer
         voidedAmount:
           type: number
         totalLiveAmount:
           type: number
         refundedCount:
-          type: number
+          type: integer
         refundedAmount:
           type: number
         chargebackCount:
-          type: number
+          type: integer
         chargebackAmount:
           type: number
         transactionDetails:
@@ -6391,7 +6423,7 @@ components:
         eventStatus:
           type: string
         voidedCount:
-          type: number
+          type: integer
         voidedAmount:
           type: number
         closedOn:
@@ -6499,7 +6531,7 @@ components:
         invoiceNumber:
           type: string
         expireBy:
-          type: number
+          type: integer
         expireIn:
           type: integer
         expireInUnit:
@@ -6560,7 +6592,7 @@ components:
           type: string
         referenceDataList:
           items:
-            $ref: '#/components/schemas/PaymentLinkResponse_referenceDataList_inner'
+            $ref: '#/components/schemas/PaymentLinkRequest_referenceDataList_inner'
           type: array
         enablePremiumFinance:
           type: boolean
@@ -6590,6 +6622,7 @@ components:
       - expireIn
       - expireInUnit
       - merchantId
+      - paymentDescription
       - referenceDataList
       - settings
       - title
@@ -6773,7 +6806,7 @@ components:
         invoiceNumber:
           type: string
         expireBy:
-          type: number
+          type: integer
         expireOn:
           type: string
         lineItems:
@@ -7419,7 +7452,7 @@ components:
           suppressTechnologyFee: "true"
       properties:
         totalRowCount:
-          type: number
+          type: integer
         data:
           items:
             $ref: '#/components/schemas/MerchantTransactionEntityResponse_data_inner'
@@ -7434,6 +7467,7 @@ components:
         macAddress: 12-34-56-78-9A-BC
         captchaToken: rewgwgwehrtehwytrbwbtyjcxcvnt
         actionName: ""
+        isSignAPA: true
       properties:
         merchantToken:
           description: This denotes the merchant token.
@@ -7456,6 +7490,9 @@ components:
         actionName:
           description: This denotes the action name.
           type: string
+        isSignAPA:
+          description: This denotes isSignAPA status.
+          type: boolean
       required:
       - insuredName
       - quoteKey
@@ -7519,8 +7556,8 @@ components:
               insuredURL: null
               eSignOption: 0
             isDownPaymentRequired: false
-            IsEsignRequired: false
-            IsEndorsement: false
+            isEsignRequired: false
+            isEndorsement: false
           paymentIntent:
             paymentToken: rewgwgwehrtehwytrbwbtyjcxcvnt
             title: string
@@ -7580,7 +7617,7 @@ components:
       properties:
         quoteKey:
           description: This denotes the quoteKey.
-          type: integer
+          type: number
       required:
       - quoteKey
       type: object
@@ -7630,51 +7667,51 @@ components:
       example:
         quote:
           accountNumber: ACC123456
-          agreementId: AGR987654
+          agreementId: 987654
           merchantReference: MER456123
-          Insured:
-            AgentCustomerNumber: ACN789
-            Email: insured@example.com
-            CareOf: Mr. Insured
-            UniqueID: INS123
-            MobilePhoneNumber: 555-222-3333
-            IsCancellationWarningEnabled: true
-            FaxNumber: 555-444-5555
-            EmailAddress: alt@example.com
-            PFType: Primary
-            Address:
-              Name: John Insured
-              Address1: 101 North St
-              Address2: ""
-              City: New York
-              State: NY
-              Zip: "10010"
-              Phone: 555-111-2222
-            HasDataChangeAgentCustomerNumber: false
-            HasDataChangeName: false
-            HasDataChangeAddress1: false
-            HasDataChangeAddress2: false
-            HasDataChangeCity: false
-            HasDataChangeState: false
-            HasDataChangeZip: false
-            HasDataChangePhone: false
-            HasDataChangeEmail: false
-            HasDataChangeCareOf: false
-            HasDataChangeInsured: false
+          insured:
+            agentCustomerNumber: ACN789
+            email: insured@example.com
+            careOf: Mr. Insured
+            uniqueID: INS123
+            mobilePhoneNumber: 555-222-3333
+            isCancellationWarningEnabled: true
+            faxNumber: 555-444-5555
+            emailAddress: alt@example.com
+            pfType: Primary
+            address:
+              name: John Insured
+              address1: 101 North St
+              address2: ""
+              city: New York
+              state: NY
+              zip: "10010"
+              phone: 555-111-2222
+            hasDataChangeAgentCustomerNumber: false
+            hasDataChangeName: false
+            hasDataChangeAddress1: false
+            hasDataChangeAddress2: false
+            hasDataChangeCity: false
+            hasDataChangeState: false
+            hasDataChangeZip: false
+            hasDataChangePhone: false
+            hasDataChangeEmail: false
+            hasDataChangeCareOf: false
+            hasDataChangeInsured: false
           agent:
-            UniqueID: AGT456
-            Email: agent@example.com
-            CareOf: Mr. Agent
-            Address:
-              Name: Agent Name
-              Address1: 202 South St
-              Address2: Floor 2
-              City: Los Angeles
-              State: CA
-              Zip: "90012"
-              Phone: 555-333-4444
+            uniqueID: AGT456
+            email: agent@example.com
+            careOf: Mr. Agent
+            address:
+              name: Agent Name
+              address1: 202 South St
+              address2: Floor 2
+              city: Los Angeles
+              state: CA
+              zip: "90012"
+              phone: 555-333-4444
           policies:
-          - policyId: POL001
+          - policyId: 10
             premium: 1000
             down: 200
             downPercent: 20
@@ -7682,100 +7719,100 @@ components:
             tax: 30
             policyNumber: POL-123
             company:
-              BestNumber: BEST123
-              UniqueID: UID123
-              Name: Best Insurance Co
-              CareOf: John Doe
-              Address1: 123 Main St
-              Address2: Suite 100
-              City: Metropolis
-              State: NY
-              Zip: "10001"
+              bestNumber: BEST123
+              uniqueID: UID123
+              name: Best Insurance Co
+              careOf: John Doe
+              address1: 123 Main St
+              address2: Suite 100
+              city: Metropolis
+              state: NY
+              zip: "10001"
               phone: 555-123-4567
             ga:
-              UniqueID: GA001
-              Name: General Agency
-              CareOf: Jane Smith
-              Address1: 456 Elm St
-              Address2: Apt 2B
-              City: Gotham
-              State: CA
-              Zip: "90001"
+              uniqueID: GA001
+              name: General Agency
+              careOf: Jane Smith
+              address1: 456 Elm St
+              address2: Apt 2B
+              city: Gotham
+              state: CA
+              zip: "90001"
               phone: 555-765-4321
             broker:
-              UniqueID: BR001
-              Name: Top Broker
-              CareOf: Bruce Wayne
-              Address1: 789 Oak Ave
-              Address2: ""
-              City: Star City
-              State: TX
-              Zip: "73301"
+              uniqueID: BR001
+              name: Top Broker
+              careOf: Bruce Wayne
+              address1: 789 Oak Ave
+              address2: ""
+              city: Star City
+              state: TX
+              zip: "73301"
               phone: 555-999-9999
             coverage: Full Coverage
             effectiveDate: 2025-04-01
             expirationDate: 2026-04-01
             term: 12
             minimumEarned: 100
-            MinimumEarnedPercent: 10
+            minimumEarnedPercent: 10
             auditable: true
             cancelDays: "30"
             lossPayeeRequested: false
             minimumLiability: 5000
             maximumLiability: 10000
             totalPayFunding:
-            - PayTo: Payee 1
-              PaymentMethod: ACH
-              FundingType: Direct
-              BankRoutingNumber: "123456789"
-              BankAcctNumber: "987654321"
-              IsCheckingAccount: true
-              Amount: 500
-              FundingDate: 2025-04-10
+            - payTo: Payee 1
+              paymentMethod: ACH
+              fundingType: Direct
+              bankRoutingNumber: "123456789"
+              bankAcctNumber: "987654321"
+              isCheckingAccount: true
+              amount: 500
+              fundingDate: 2025-04-10
             policyFee:
             - feeName: Admin Fee
               feeAmount: 25
             invoiceNumber: INV001
           details:
-            Commercial: "Yes"
-            Coupon: DISC10
-            CouponInvoicePrinted: true
-            Crd: 750
-            Interval: Monthly
-            Installments: 12
-            ProgramID: 321
-            BrokerFee: 100
-            ESignOption: DocuSign
-            ProcessDownPayment: true
-            ProcessDownPaymentNoReason: N/A
-            DownPaymentMethod: CreditCard
-            DownPaymentPaidBy: Insured
-            RecurringACH:
-              EnrollRecurringAch: true
-              BankRoutingNumber: "123456789"
-              BankAcctNumber: "987654321"
-              IsCheckingAccount: true
-              AchDisclosure: "Yes"
-            BatchID: BATCH123
-            ReturnPFA: true
-            EqualPayments: "Yes"
-            QuoteExpirationDays: 15
-            BypassCADNB: false
-            AllowZeroAPR: true
-            AssociatedAccountNumber: ACC789456
-            Channel: Online
-            ChannelVersion: "1.0"
+            commercial: "Yes"
+            coupon: DISC10
+            couponInvoicePrinted: true
+            crd: 750
+            interval: Monthly
+            installments: 12
+            programID: 321
+            brokerFee: 100
+            eSignOption: DocuSign
+            processDownPayment: true
+            processDownPaymentNoReason: N/A
+            downPaymentMethod: CreditCard
+            downPaymentPaidBy: Insured
+            recurringACH:
+              enrollRecurringAch: true
+              bankRoutingNumber: "123456789"
+              bankAcctNumber: "987654321"
+              isCheckingAccount: true
+              achDisclosure: "Yes"
+            batchID: BATCH123
+            returnPFA: true
+            equalPayments: "Yes"
+            quoteExpirationDays: 15
+            bypassCADNB: false
+            allowZeroAPR: true
+            associatedAccountNumber: ACC789456
+            channel: Online
+            channelVersion: "1.0"
           communication:
-            InsuredESignCompletionURL: https://esign.com/complete
-            PaymentPortalCancelRedirectURL: https://portal.com/cancel
-            PaymentPortalDeclineOfferRedirectURL: false
-            ReturnInsuredESignURL: true
-            ESignAutoStart: true
-            ESignStartPickOptions: false
-            SuppressInsuredESignEmail: false
-            HasDocumentsToUpload: true
-            SendEmailToRetailAgent: false
-            SendWelcomeLetterEmailToInsured: true
+            insuredESignCompletionURL: https://esign.com/complete
+            paymentPortalCancelRedirectURL: https://portal.com/cancel
+            paymentPortalDeclineOfferRedirectURL: false
+            returnInsuredESignURL: true
+            eSignAutoStart: true
+            eSignStartPickOptions: false
+            suppressInsuredESignEmail: false
+            hasDocumentsToUpload: true
+            sendEmailToRetailAgent: false
+            sendWelcomeLetterEmailToInsured: true
       properties:
         quote:
           $ref: '#/components/schemas/PFEndorsementRequest_quote'
@@ -7802,6 +7839,7 @@ components:
           firstDueDate: 2024-09-01
           apr: 5.5
           installments: 12
+          offerAutoPay: false
           batchId: BATCH123456
           paymentsRetained: 2
           paymentRetainedAmount: 240
@@ -7858,6 +7896,8 @@ components:
         apr: 3.5
         installments: 10
         batchId: batch123
+        autopayStatus: Offered
+        offerAutoPay: "false,"
         paymentsRetained: 2
         paymentRetainedAmount: 164
         retailAgentRegisterLoginURL: https://example.com/login
@@ -7966,6 +8006,9 @@ components:
         batchId:
           description: The batch ID.
           type: string
+        autopayStatus:
+          description: The autopayStatus.
+          type: string
         paymentsRetained:
           description: The number of payments retained.
           type: integer
@@ -7996,6 +8039,9 @@ components:
         isDeleted:
           description: Indicates if the quote is deleted.
           type: boolean
+        offerAutoPay:
+          description: The OfferAutoPay Status.
+          type: boolean
         createdOn:
           description: The date when the quote was created.
           type: string
@@ -8018,6 +8064,7 @@ components:
     QuoteRequest:
       example:
         merchantId: test12
+        offerAutoPay: "false,"
         paymentIntentId: test12
         details:
           couponInvoicePrinted: null
@@ -8122,6 +8169,8 @@ components:
       properties:
         merchantId:
           type: string
+        offerAutoPay:
+          type: boolean
         paymentIntentId:
           type: string
         details:
@@ -8164,13 +8213,22 @@ components:
       type: object
     PFQuoteBookingRequest:
       example:
-        quoteKey: "21563588"
+        quoteKey: 21563588
         merchantToken: afwgetghweth
       properties:
         quoteKey:
           type: integer
         merchantToken:
           type: string
+      required:
+      - quoteKey
+      type: object
+    SecurePFQuoteBookingRequest:
+      example:
+        quoteKey: 21563588
+      properties:
+        quoteKey:
+          type: integer
       required:
       - quoteKey
       type: object
@@ -8538,9 +8596,9 @@ components:
         recurringId:
           type: string
         installmentNumber:
-          type: number
+          type: integer
         installmentCount:
-          type: number
+          type: integer
         allowDuplicates:
           type: boolean
         verificationEnabled:
@@ -8622,7 +8680,7 @@ components:
         transactionResult:
           $ref: '#/components/schemas/TransactionPaymentResponse_transactionResult'
         level:
-          type: number
+          type: integer
         partnerId:
           type: string
         orderId:
@@ -8709,7 +8767,7 @@ components:
           - CallBack
           type: string
         intent:
-          $ref: '#/components/schemas/TokenLinkSecureRequest_intent'
+          $ref: '#/components/schemas/PaymentIntentRequest_intent'
         callbackParameters:
           $ref: '#/components/schemas/PaymentLinkResponse_callbackParameters'
         customers:
@@ -8735,7 +8793,7 @@ components:
         modifiedBy: RohitDev
         tokenLinkStatus: Created
         intent:
-        - paymentTypes:
+          paymentTypes:
           - CreditCard
           - DebitCard
           - ACH
@@ -8820,7 +8878,7 @@ components:
           modifiedBy: RohitDev
           tokenLinkStatus: Created
           intent:
-          - paymentTypes:
+            paymentTypes:
             - CreditCard
             - DebitCard
             - ACH
@@ -8850,7 +8908,7 @@ components:
               timeZone: EASTERN
       properties:
         totalRowCount:
-          type: number
+          type: integer
         data:
           items:
             $ref: '#/components/schemas/TokenLinkResponse_data_inner'
@@ -8887,7 +8945,7 @@ components:
           - NA
           type: string
         intent:
-          $ref: '#/components/schemas/PaymentIntentRequest_intent'
+          $ref: '#/components/schemas/PaymentIntentResponse_intent'
         callBackParameters:
           $ref: '#/components/schemas/PaymentLinkResponse_callbackParameters'
       required:
@@ -8928,7 +8986,7 @@ components:
             postalCode: "12701"
             timeZone: null
         intent:
-        - paymentTypes:
+          paymentTypes:
           - CreditCard
           - DebitCard
           - ACH
@@ -9152,7 +9210,7 @@ components:
           - Reviewing
           - Approved
           - Denied
-          - Suspend
+          - Suspended
           - Deleted
           type: string
         createdBy:
@@ -9362,7 +9420,6 @@ components:
       - paymentMethodType
       - phoneNumber
       - physicalAddress
-      - vendorDbName
       - vendorName
       type: object
     VendorResponseDTO:
@@ -9609,7 +9666,7 @@ components:
           template: null
       properties:
         totalRowCount:
-          type: number
+          type: integer
         data:
           items:
             $ref: '#/components/schemas/PageVendorResponseDTO_data_inner'
@@ -9742,7 +9799,7 @@ components:
           $ref: '#/components/schemas/TransactionPaymentResponse_achTenderInfo_commissionType'
         commissionValue:
           type: number
-        CommissionFixedValue:
+        commissionFixedValue:
           type: number
       type: object
     TransactionPaymentResponse_ccTenderInfo:
@@ -9795,7 +9852,7 @@ components:
           $ref: '#/components/schemas/TransactionPaymentResponse_achTenderInfo_commissionType'
         commissionValue:
           type: number
-        CommissionFixedValue:
+        commissionFixedValue:
           type: number
       type: object
     TransactionPaymentResponse_transactionResult:
@@ -10087,7 +10144,7 @@ components:
     TransactionPaymentResponse_refundTransactions:
       properties:
         totalRowCount:
-          type: number
+          type: integer
         data:
           items:
             $ref: '#/components/schemas/TransactionPaymentResponse_refundTransactions_data_inner'
@@ -10103,6 +10160,8 @@ components:
             - ACH
             type: string
           type: array
+      required:
+      - paymentTypes
       type: object
     PaymentIntentRequest_splits_inner:
       properties:
@@ -10164,6 +10223,17 @@ components:
           type: string
         referenceKey:
           type: string
+      type: object
+    PaymentIntentResponse_intent:
+      properties:
+        paymentTypes:
+          items:
+            enum:
+            - CreditCard
+            - DebitCard
+            - ACH
+            type: string
+          type: array
       type: object
     PaymentIntentResponse_customers_inner:
       properties:
@@ -10291,6 +10361,41 @@ components:
       - premium
       - premiumAmount
       type: object
+    PFLiteSecureQuoteRequest_agent_address:
+      description: This denotes the address of the agent.
+      properties:
+        name:
+          type: string
+        address1:
+          type: string
+        address2:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zip:
+          type: string
+        phone:
+          type: string
+      type: object
+    PFLiteSecureQuoteRequest_agent:
+      properties:
+        uniqueID:
+          description: This denotes the Unique ID.
+          type: string
+        email:
+          description: This denotes the email of the agent.
+          type: string
+        careOf:
+          description: This denotes the CareOf of the agent.
+          type: string
+        address:
+          $ref: '#/components/schemas/PFLiteSecureQuoteRequest_agent_address'
+      required:
+      - Address
+      - Email
+      type: object
     PFLiteQuoteByPaymentLinkResponse_policies_inner_carrier:
       properties:
         name:
@@ -10413,7 +10518,7 @@ components:
         callbackMessage:
           type: string
         redirectionTime:
-          type: number
+          type: integer
       type: object
     PaymentLinkResponse_customers_inner_accounts_inner:
       properties:
@@ -10464,6 +10569,8 @@ components:
         notifyViaEmail:
           type: boolean
         createdOn:
+          type: string
+        companyName:
           type: string
         accounts:
           items:
@@ -10557,12 +10664,12 @@ components:
         insuredUrl:
           type: string
         eSignOption:
-          type: number
+          type: integer
       type: object
     PFLiteGenerateQuoteResponse_item:
       properties:
         quoteKey:
-          type: number
+          type: integer
         premium:
           type: number
         downAmount:
@@ -10586,7 +10693,7 @@ components:
         batchId:
           type: string
         paymentsRetained:
-          type: number
+          type: integer
         paymentRetainedAmount:
           type: number
         unsignedPFAUrl:
@@ -10601,24 +10708,8 @@ components:
           type: string
         electronicSignatureURL:
           type: string
-      type: object
-    VerifyBankAccountRequest_bankAccountEntity:
-      properties:
-        id:
-          type: integer
-        type:
-          type: string
-      type: object
-    VerifyBankAccountResponse_httpResponse:
-      properties:
-        isSuccessStatusCode:
+        offerAutoPay:
           type: boolean
-        message:
-          type: string
-        errorCode:
-          type: string
-        statusCode:
-          type: number
       type: object
     PaymentRequestDto_data_remittanceData:
       properties:
@@ -10747,11 +10838,11 @@ components:
         modifiedBy:
           type: string
         captureCount:
-          type: number
+          type: integer
         captureAmount:
           type: number
         voidedCount:
-          type: number
+          type: integer
         voidedAmount:
           type: number
       type: object
@@ -10810,6 +10901,24 @@ components:
       required:
       - intent
       type: object
+    PaymentLinkRequest_referenceDataList_inner:
+      properties:
+        referenceType:
+          enum:
+          - QuoteId
+          - AccountNumber
+          - PolicyNumber
+          - InvoiceNumber
+          - Other
+          type: string
+        referenceNumber:
+          type: string
+        referenceKey:
+          type: string
+      required:
+      - referenceNumber
+      - referenceType
+      type: object
     PFLitePaymentLinkRequest_referenceDataList_inner:
       properties:
         referenceType:
@@ -10846,7 +10955,7 @@ components:
         transactionId:
           type: string
         redirectionTime:
-          type: number
+          type: integer
       type: object
     PFLitePaymentLinkRequest_customers_inner_address:
       properties:
@@ -10862,7 +10971,7 @@ components:
           type: integer
         postalCode:
           type: string
-        TimeZone:
+        timeZone:
           type: string
       required:
       - addressLine1
@@ -11018,6 +11127,8 @@ components:
           type: boolean
         accountToken:
           type: string
+      required:
+      - amount
       type: object
     TransactionDetailResponse_tenderInfo:
       properties:
@@ -11152,7 +11263,7 @@ components:
         recurringId:
           type: string
         batchId:
-          type: number
+          type: integer
         transactionStatus:
           enum:
           - Created
@@ -11370,14 +11481,14 @@ components:
         insuredURL:
           type: string
         eSignOption:
-          type: number
+          type: integer
       type: object
     PFEndorsementResponse_item_quote:
       properties:
         pfa:
           type: string
         quoteKey:
-          type: number
+          type: integer
         premium:
           type: number
         downAmount:
@@ -11391,7 +11502,7 @@ components:
         paymentAmount:
           type: number
         docStamp:
-          type: number
+          type: integer
         firstDueDate:
           type: string
         apr:
@@ -11399,16 +11510,16 @@ components:
         installments:
           type: integer
         paymentsRetained:
-          type: number
+          type: integer
         paymentRetainedAmount:
           type: number
         eSignResult:
           $ref: '#/components/schemas/PFEndorsementResponse_item_quote_eSignResult'
         isDownPaymentRequired:
           type: boolean
-        IsEsignRequired:
+        isEsignRequired:
           type: boolean
-        IsEndorsement:
+        isEndorsement:
           type: boolean
       type: object
     PFEndorsementResponse_item_paymentIntent_intent:
@@ -11454,7 +11565,7 @@ components:
     PFCheckEndorsementsResponse_item_policies_inner:
       properties:
         policyID:
-          type: number
+          type: integer
         companyName:
           type: string
         policyNumber:
@@ -11466,14 +11577,14 @@ components:
         coverageTypeDescription:
           type: string
         companyTypeID:
-          type: number
+          type: integer
       type: object
     PFCheckEndorsementsResponse_item:
       properties:
         agreementID:
-          type: number
+          type: integer
         clientID:
-          type: number
+          type: integer
         accountNumber:
           type: string
         clientName:
@@ -11487,23 +11598,23 @@ components:
       type: object
     PFEndorsementRequest_quote_policies_inner_company:
       properties:
-        BestNumber:
+        bestNumber:
           type: string
-        UniqueID:
+        uniqueID:
           type: string
-        Name:
+        name:
           type: string
-        CareOf:
+        careOf:
           type: string
-        Address1:
+        address1:
           type: string
-        Address2:
+        address2:
           type: string
-        City:
+        city:
           type: string
-        State:
+        state:
           type: string
-        Zip:
+        zip:
           type: string
         phone:
           type: string
@@ -11512,42 +11623,42 @@ components:
       type: object
     PFEndorsementRequest_quote_policies_inner_ga:
       properties:
-        UniqueID:
+        uniqueID:
           type: string
-        Name:
+        name:
           type: string
-        CareOf:
+        careOf:
           type: string
-        Address1:
+        address1:
           type: string
-        Address2:
+        address2:
           type: string
-        City:
+        city:
           type: string
-        State:
+        state:
           type: string
-        Zip:
+        zip:
           type: string
         phone:
           type: string
       type: object
     PFEndorsementRequest_quote_policies_inner_totalPayFunding_inner:
       properties:
-        PayTo:
+        payTo:
           type: string
-        PaymentMethod:
+        paymentMethod:
           type: string
-        FundingType:
+        fundingType:
           type: string
-        BankRoutingNumber:
+        bankRoutingNumber:
           type: string
-        BankAcctNumber:
+        bankAcctNumber:
           type: string
-        IsCheckingAccount:
+        isCheckingAccount:
           type: boolean
-        Amount:
+        amount:
           type: number
-        FundingDate:
+        fundingDate:
           type: string
       type: object
     PFEndorsementRequest_quote_policies_inner_policyFee_inner:
@@ -11561,7 +11672,7 @@ components:
       properties:
         policyId:
           description: This denotes the policy identifier.
-          type: string
+          type: integer
         premium:
           description: This denotes the premium amount.
           type: number
@@ -11603,7 +11714,7 @@ components:
         minimumEarned:
           description: This denotes the minimum earned amount.
           type: number
-        MinimumEarnedPercent:
+        minimumEarnedPercent:
           description: This denotes the minimum earned percent.
           type: number
         auditable:
@@ -11637,222 +11748,187 @@ components:
       - expirationDate
       - premium
       type: object
-    PFEndorsementRequest_quote_details_RecurringACH:
+    PFEndorsementRequest_quote_details_recurringACH:
       properties:
-        EnrollRecurringAch:
+        enrollRecurringAch:
           type: boolean
-        BankRoutingNumber:
+        bankRoutingNumber:
           type: string
-        BankAcctNumber:
+        bankAcctNumber:
           type: string
-        IsCheckingAccount:
+        isCheckingAccount:
           type: boolean
-        AchDisclosure:
+        achDisclosure:
           type: string
       type: object
     PFEndorsementRequest_quote_details:
       properties:
-        Commercial:
+        commercial:
           description: This denotes the Commercial.
           type: string
-        Coupon:
+        coupon:
           description: This denotes the Coupon.
           type: string
-        CouponInvoicePrinted:
+        couponInvoicePrinted:
           description: This denotes the flag if invoice printed or not.
           type: boolean
-        Crd:
+        crd:
           description: This denotes the Crd.
-          type: number
-        Interval:
+          type: integer
+        interval:
           description: This denotes the Interval.
           type: string
-        Installments:
+        installments:
           description: This denotes the number of installments.
           type: integer
-        ProgramID:
+        programID:
           description: This denotes the program ID.
-          type: number
-        BrokerFee:
+          type: integer
+        brokerFee:
           description: This denotes the broker fees.
-          type: number
-        ESignOption:
+          type: integer
+        eSignOption:
           description: This denotes the eSign Option.
           type: string
-        ProcessDownPayment:
+        processDownPayment:
           description: This denotes the flag that down payment is processed or not.
           type: boolean
-        ProcessDownPaymentNoReason:
+        processDownPaymentNoReason:
           description: This denotes the Process Down Payment No Reason.
           type: string
-        DownPaymentMethod:
+        downPaymentMethod:
           description: This denotes the Down Payment Method.
           type: string
-        DownPaymentPaidBy:
+        downPaymentPaidBy:
           description: This denotes the Down Payment Paid by.
           type: string
-        RecurringACH:
-          $ref: '#/components/schemas/PFEndorsementRequest_quote_details_RecurringACH'
-        BatchID:
+        recurringACH:
+          $ref: '#/components/schemas/PFEndorsementRequest_quote_details_recurringACH'
+        batchID:
           description: This denotes the batch ID.
           type: string
-        ReturnPFA:
+        returnPFA:
           description: This denotes the flag whether to return PFA or not.
           type: boolean
-        EqualPayments:
+        equalPayments:
           description: This denotes the equal payments.
           type: string
-        QuoteExpirationDays:
+        quoteExpirationDays:
           description: This denotes the number of days to expire.
-          type: number
-        BypassCADNB:
+          type: integer
+        bypassCADNB:
           description: This denotes the flag whether to bypass CADNB.
           type: boolean
-        AllowZeroAPR:
+        allowZeroAPR:
           description: This denotes the Allow Zero APR.
           type: boolean
-        AssociatedAccountNumber:
+        associatedAccountNumber:
           description: This denotes the associated account number.
           type: string
-        Channel:
+        channel:
           description: This denotes the channel.
           type: string
-        ChannelVersion:
+        channelVersion:
           description: This denotes the channel version.
           type: string
       type: object
-    PFEndorsementRequest_quote_Insured_Address:
+    PFEndorsementRequest_quote_insured_address:
       description: This denotes the address of the insured.
       properties:
-        Name:
+        name:
           type: string
-        Address1:
+        address1:
           type: string
-        Address2:
+        address2:
           type: string
-        City:
+        city:
           type: string
-        State:
+        state:
           type: string
-        Zip:
+        zip:
           type: string
-        Phone:
+        phone:
           type: string
       type: object
-    PFEndorsementRequest_quote_Insured:
+    PFEndorsementRequest_quote_insured:
       properties:
-        AgentCustomerNumber:
+        agentCustomerNumber:
           description: This denotes the Agent Customer Number.
           type: string
-        Email:
+        email:
           description: This denotes the email.
           type: string
-        CareOf:
+        careOf:
           description: This denotes the care of.
           type: string
-        UniqueID:
+        uniqueID:
           description: This denotes a unique identifier for the insured.
           type: string
-        MobilePhoneNumber:
+        mobilePhoneNumber:
           description: This denotes the mobile phone number.
           type: string
-        IsCancellationWarningEnabled:
+        isCancellationWarningEnabled:
           description: Indicates if cancellation warnings are enabled.
           type: boolean
-        FaxNumber:
+        faxNumber:
           description: This denotes the fax number.
           type: string
-        EmailAddress:
+        emailAddress:
           description: This denotes an alternate email address.
           type: string
-        PFType:
+        pfType:
           description: This denotes the PFType (enum or string depending on your definition).
           enum:
           - None
           - EPF
           - PFLite
           type: string
-        Address:
-          $ref: '#/components/schemas/PFEndorsementRequest_quote_Insured_Address'
-        HasDataChangeAgentCustomerNumber:
+        address:
+          $ref: '#/components/schemas/PFEndorsementRequest_quote_insured_address'
+        hasDataChangeAgentCustomerNumber:
           type: boolean
-        HasDataChangeName:
+        hasDataChangeName:
           type: boolean
-        HasDataChangeAddress1:
+        hasDataChangeAddress1:
           type: boolean
-        HasDataChangeAddress2:
+        hasDataChangeAddress2:
           type: boolean
-        HasDataChangeCity:
+        hasDataChangeCity:
           type: boolean
-        HasDataChangeState:
+        hasDataChangeState:
           type: boolean
-        HasDataChangeZip:
+        hasDataChangeZip:
           type: boolean
-        HasDataChangePhone:
+        hasDataChangePhone:
           type: boolean
-        HasDataChangeEmail:
+        hasDataChangeEmail:
           type: boolean
-        HasDataChangeCareOf:
+        hasDataChangeCareOf:
           type: boolean
-        HasDataChangeInsured:
+        hasDataChangeInsured:
           type: boolean
-      type: object
-    PFEndorsementRequest_quote_Agent_Address:
-      description: This denotes the address of the agent.
-      properties:
-        Name:
-          type: string
-        Address1:
-          type: string
-        Address2:
-          type: string
-        City:
-          type: string
-        State:
-          type: string
-        Zip:
-          type: string
-        Phone:
-          type: string
-      type: object
-    PFEndorsementRequest_quote_Agent:
-      properties:
-        UniqueID:
-          description: This denotes the Unique ID.
-          type: string
-        Email:
-          description: This denotes the email of the agent.
-          type: string
-        CareOf:
-          description: This denotes the CareOf of the agent.
-          type: string
-        Address:
-          $ref: '#/components/schemas/PFEndorsementRequest_quote_Agent_Address'
-      required:
-      - Address
-      - Email
       type: object
     PFEndorsementRequest_quote_communication:
       properties:
-        InsuredESignCompletionURL:
+        insuredESignCompletionURL:
           type: string
-        PaymentPortalCancelRedirectURL:
+        paymentPortalCancelRedirectURL:
           type: string
-        PaymentPortalDeclineOfferRedirectURL:
+        paymentPortalDeclineOfferRedirectURL:
           type: boolean
-        ReturnInsuredESignURL:
+        returnInsuredESignURL:
           type: boolean
-        ESignAutoStart:
+        eSignAutoStart:
           type: boolean
-        ESignStartPickOptions:
+        eSignStartPickOptions:
           type: boolean
-        SuppressInsuredESignEmail:
+        suppressInsuredESignEmail:
           type: boolean
-        HasDocumentsToUpload:
+        hasDocumentsToUpload:
           type: boolean
-        SendEmailToRetailAgent:
+        sendEmailToRetailAgent:
           type: boolean
-        SendWelcomeLetterEmailToInsured:
+        sendWelcomeLetterEmailToInsured:
           type: boolean
       type: object
     PFEndorsementRequest_quote:
@@ -11862,7 +11938,7 @@ components:
         agreementId:
           description: This denotes the agreementId received in check endorsement
             API.
-          type: string
+          type: integer
         merchantReference:
           type: string
         policies:
@@ -11871,10 +11947,10 @@ components:
           type: array
         details:
           $ref: '#/components/schemas/PFEndorsementRequest_quote_details'
-        Insured:
-          $ref: '#/components/schemas/PFEndorsementRequest_quote_Insured'
-        Agent:
-          $ref: '#/components/schemas/PFEndorsementRequest_quote_Agent'
+        insured:
+          $ref: '#/components/schemas/PFEndorsementRequest_quote_insured'
+        agent:
+          $ref: '#/components/schemas/PFLiteSecureQuoteRequest_agent'
         communication:
           $ref: '#/components/schemas/PFEndorsementRequest_quote_communication'
       required:
@@ -11901,13 +11977,13 @@ components:
           type: string
         eSignOption:
           description: The option chosen for eSign.
-          type: number
+          type: integer
       type: object
     PFGenerateQuoteResponse_item:
       properties:
         quoteKey:
           description: The key associated with the quote.
-          type: number
+          type: integer
         premium:
           description: The premium amount.
           type: number
@@ -11938,12 +12014,15 @@ components:
         installments:
           description: The number of installments.
           type: integer
+        offerAutoPay:
+          description: The offerAutoPay status.
+          type: boolean
         batchId:
           description: The batch ID.
           type: string
         paymentsRetained:
           description: The number of payments retained.
-          type: number
+          type: integer
         paymentRetainedAmount:
           description: The amount retained from the payment.
           type: number
@@ -12037,10 +12116,7 @@ components:
           type: string
       required:
       - address1
-      - city
       - name
-      - state
-      - zip
       type: object
     QuoteRequest_insured:
       properties:
@@ -12077,28 +12153,7 @@ components:
         hasDataChangeInsured:
           type: boolean
       required:
-      - address
       - email
-      type: object
-    QuoteRequest_agent_address:
-      properties:
-        name:
-          type: string
-        address1:
-          type: string
-        address2:
-          type: string
-        city:
-          type: string
-        state:
-          type: string
-        zip:
-          type: string
-        phone:
-          type: string
-      required:
-      - address1
-      - name
       type: object
     QuoteRequest_agent:
       properties:
@@ -12107,7 +12162,7 @@ components:
         email:
           type: string
         address:
-          $ref: '#/components/schemas/QuoteRequest_agent_address'
+          $ref: '#/components/schemas/QuoteRequest_insured_address'
       type: object
     QuoteRequest_policies_inner_company:
       properties:
@@ -12300,19 +12355,6 @@ components:
           type: number
         commissionFixedValue:
           type: number
-      type: object
-    TokenLinkSecureRequest_intent:
-      properties:
-        paymentTypes:
-          items:
-            enum:
-            - CreditCard
-            - DebitCard
-            - ACH
-            type: string
-          type: array
-      required:
-      - paymentTypes
       type: object
     TokenLinkSecureRequest_customers_inner:
       properties:
@@ -12727,9 +12769,7 @@ components:
         remittanceAddress:
           $ref: '#/components/schemas/VendorResponseDTO_remittanceAddress'
         verificationResults:
-          items:
-            $ref: '#/components/schemas/VendorResponseDTO_verificationResults_inner'
-          type: array
+          $ref: '#/components/schemas/VendorResponseDTO_verificationResults_inner'
         createdBy:
           type: string
         modifiedBy:
@@ -12767,12 +12807,12 @@ components:
           type: string
       type: object
   securitySchemes:
-    x-api-key:
+    api-key:
       in: header
       name: x-api-key
       type: apiKey
       x-amazon-apigateway-api-key-source: HEADER
-    x-app-key:
+    app-key:
       in: header
       name: x-app-key
       type: apiKey

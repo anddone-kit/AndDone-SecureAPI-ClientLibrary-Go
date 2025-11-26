@@ -138,34 +138,6 @@ func (a *SecureEmbeddedPremiumFinanceEndorsementsAPIService) SecureEpfEndorsemen
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.pFCheckEndorsementsRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -210,7 +182,7 @@ type ApiSecureEpfQuoteEndorsementBookingPutRequest struct {
 	xAppKey *string
 	xVersion *float32
 	origin *string
-	pFQuoteBookingRequest *PFQuoteBookingRequest
+	securePFQuoteBookingRequest *SecurePFQuoteBookingRequest
 }
 
 // an authorization header
@@ -238,8 +210,8 @@ func (r ApiSecureEpfQuoteEndorsementBookingPutRequest) Origin(origin string) Api
 }
 
 // PFQuoteBooking Request details
-func (r ApiSecureEpfQuoteEndorsementBookingPutRequest) PFQuoteBookingRequest(pFQuoteBookingRequest PFQuoteBookingRequest) ApiSecureEpfQuoteEndorsementBookingPutRequest {
-	r.pFQuoteBookingRequest = &pFQuoteBookingRequest
+func (r ApiSecureEpfQuoteEndorsementBookingPutRequest) SecurePFQuoteBookingRequest(securePFQuoteBookingRequest SecurePFQuoteBookingRequest) ApiSecureEpfQuoteEndorsementBookingPutRequest {
+	r.securePFQuoteBookingRequest = &securePFQuoteBookingRequest
 	return r
 }
 
@@ -292,8 +264,8 @@ func (a *SecureEmbeddedPremiumFinanceEndorsementsAPIService) SecureEpfQuoteEndor
 	if r.origin == nil {
 		return localVarReturnValue, nil, reportError("origin is required and must be specified")
 	}
-	if r.pFQuoteBookingRequest == nil {
-		return localVarReturnValue, nil, reportError("pFQuoteBookingRequest is required and must be specified")
+	if r.securePFQuoteBookingRequest == nil {
+		return localVarReturnValue, nil, reportError("securePFQuoteBookingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -318,35 +290,7 @@ func (a *SecureEmbeddedPremiumFinanceEndorsementsAPIService) SecureEpfQuoteEndor
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-version", r.xVersion, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
-	localVarPostBody = r.pFQuoteBookingRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
+	localVarPostBody = r.securePFQuoteBookingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -500,34 +444,6 @@ func (a *SecureEmbeddedPremiumFinanceEndorsementsAPIService) SecureEpfQuoteEndor
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.pFEndorsementRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

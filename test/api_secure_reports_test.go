@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecureReportsAPIService(t *testing.T) {
@@ -22,11 +27,36 @@ func Test_openapi_SecureReportsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecureReportsAPIService SecureReportsDownloadsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecureReportsAPI.SecureReportsDownloadsPost(context.Background()).Execute()
+		reportId := "report_payment_settlement_2024_10_02"
+		date := "10-02-2024"
+
+		var request openapiclient.ReportDownloadRequest
+		request.ReportId = &reportId
+		request.Date = &date
+
+		ctx := apiClient.SecureReportsAPI.SecureReportsDownloadsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.ReportDownloadRequest(request)
+
+		httpRes, err := apiClient.SecureReportsAPI.SecureReportsDownloadsPostExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)

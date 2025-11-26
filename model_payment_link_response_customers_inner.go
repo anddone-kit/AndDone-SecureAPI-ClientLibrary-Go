@@ -26,6 +26,7 @@ type PaymentLinkResponseCustomersInner struct {
 	NotifyViaSMS *bool `json:"notifyViaSMS,omitempty"`
 	NotifyViaEmail *bool `json:"notifyViaEmail,omitempty"`
 	CreatedOn *string `json:"createdOn,omitempty"`
+	CompanyName *string `json:"companyName,omitempty"`
 	Accounts []PaymentLinkResponseCustomersInnerAccountsInner `json:"accounts,omitempty"`
 	Address *TransactionPaymentResponseBillingContactAddress `json:"address,omitempty"`
 }
@@ -271,6 +272,38 @@ func (o *PaymentLinkResponseCustomersInner) SetCreatedOn(v string) {
 	o.CreatedOn = &v
 }
 
+// GetCompanyName returns the CompanyName field value if set, zero value otherwise.
+func (o *PaymentLinkResponseCustomersInner) GetCompanyName() string {
+	if o == nil || IsNil(o.CompanyName) {
+		var ret string
+		return ret
+	}
+	return *o.CompanyName
+}
+
+// GetCompanyNameOk returns a tuple with the CompanyName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PaymentLinkResponseCustomersInner) GetCompanyNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CompanyName) {
+		return nil, false
+	}
+	return o.CompanyName, true
+}
+
+// HasCompanyName returns a boolean if a field has been set.
+func (o *PaymentLinkResponseCustomersInner) HasCompanyName() bool {
+	if o != nil && !IsNil(o.CompanyName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCompanyName gets a reference to the given string and assigns it to the CompanyName field.
+func (o *PaymentLinkResponseCustomersInner) SetCompanyName(v string) {
+	o.CompanyName = &v
+}
+
 // GetAccounts returns the Accounts field value if set, zero value otherwise.
 func (o *PaymentLinkResponseCustomersInner) GetAccounts() []PaymentLinkResponseCustomersInnerAccountsInner {
 	if o == nil || IsNil(o.Accounts) {
@@ -365,6 +398,9 @@ func (o PaymentLinkResponseCustomersInner) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.CreatedOn) {
 		toSerialize["createdOn"] = o.CreatedOn
+	}
+	if !IsNil(o.CompanyName) {
+		toSerialize["companyName"] = o.CompanyName
 	}
 	if !IsNil(o.Accounts) {
 		toSerialize["accounts"] = o.Accounts

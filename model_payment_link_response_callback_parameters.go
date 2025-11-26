@@ -28,7 +28,7 @@ type PaymentLinkResponseCallbackParameters struct {
 	TransactionId *string `json:"transactionId,omitempty"`
 	CallbackApiUrl *string `json:"callbackApiUrl,omitempty"`
 	CallbackMessage *string `json:"callbackMessage,omitempty"`
-	RedirectionTime *float32 `json:"redirectionTime,omitempty"`
+	RedirectionTime *int32 `json:"redirectionTime,omitempty"`
 }
 
 // NewPaymentLinkResponseCallbackParameters instantiates a new PaymentLinkResponseCallbackParameters object
@@ -337,9 +337,9 @@ func (o *PaymentLinkResponseCallbackParameters) SetCallbackMessage(v string) {
 }
 
 // GetRedirectionTime returns the RedirectionTime field value if set, zero value otherwise.
-func (o *PaymentLinkResponseCallbackParameters) GetRedirectionTime() float32 {
+func (o *PaymentLinkResponseCallbackParameters) GetRedirectionTime() int32 {
 	if o == nil || IsNil(o.RedirectionTime) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.RedirectionTime
@@ -347,7 +347,7 @@ func (o *PaymentLinkResponseCallbackParameters) GetRedirectionTime() float32 {
 
 // GetRedirectionTimeOk returns a tuple with the RedirectionTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentLinkResponseCallbackParameters) GetRedirectionTimeOk() (*float32, bool) {
+func (o *PaymentLinkResponseCallbackParameters) GetRedirectionTimeOk() (*int32, bool) {
 	if o == nil || IsNil(o.RedirectionTime) {
 		return nil, false
 	}
@@ -363,8 +363,8 @@ func (o *PaymentLinkResponseCallbackParameters) HasRedirectionTime() bool {
 	return false
 }
 
-// SetRedirectionTime gets a reference to the given float32 and assigns it to the RedirectionTime field.
-func (o *PaymentLinkResponseCallbackParameters) SetRedirectionTime(v float32) {
+// SetRedirectionTime gets a reference to the given int32 and assigns it to the RedirectionTime field.
+func (o *PaymentLinkResponseCallbackParameters) SetRedirectionTime(v int32) {
 	o.RedirectionTime = &v
 }
 

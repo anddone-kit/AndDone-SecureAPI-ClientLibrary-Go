@@ -19,13 +19,13 @@ var _ MappedNullable = &PFCheckEndorsementsResponseItemPoliciesInner{}
 
 // PFCheckEndorsementsResponseItemPoliciesInner struct for PFCheckEndorsementsResponseItemPoliciesInner
 type PFCheckEndorsementsResponseItemPoliciesInner struct {
-	PolicyID *float32 `json:"policyID,omitempty"`
+	PolicyID *int32 `json:"policyID,omitempty"`
 	CompanyName *string `json:"companyName,omitempty"`
 	PolicyNumber *string `json:"policyNumber,omitempty"`
 	Premium *float32 `json:"premium,omitempty"`
 	CoverageType *string `json:"coverageType,omitempty"`
 	CoverageTypeDescription *string `json:"coverageTypeDescription,omitempty"`
-	CompanyTypeID *float32 `json:"companyTypeID,omitempty"`
+	CompanyTypeID *int32 `json:"companyTypeID,omitempty"`
 }
 
 // NewPFCheckEndorsementsResponseItemPoliciesInner instantiates a new PFCheckEndorsementsResponseItemPoliciesInner object
@@ -46,9 +46,9 @@ func NewPFCheckEndorsementsResponseItemPoliciesInnerWithDefaults() *PFCheckEndor
 }
 
 // GetPolicyID returns the PolicyID field value if set, zero value otherwise.
-func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyID() float32 {
+func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyID() int32 {
 	if o == nil || IsNil(o.PolicyID) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.PolicyID
@@ -56,7 +56,7 @@ func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyID() float32 {
 
 // GetPolicyIDOk returns a tuple with the PolicyID field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyIDOk() (*float32, bool) {
+func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetPolicyIDOk() (*int32, bool) {
 	if o == nil || IsNil(o.PolicyID) {
 		return nil, false
 	}
@@ -72,8 +72,8 @@ func (o *PFCheckEndorsementsResponseItemPoliciesInner) HasPolicyID() bool {
 	return false
 }
 
-// SetPolicyID gets a reference to the given float32 and assigns it to the PolicyID field.
-func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetPolicyID(v float32) {
+// SetPolicyID gets a reference to the given int32 and assigns it to the PolicyID field.
+func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetPolicyID(v int32) {
 	o.PolicyID = &v
 }
 
@@ -238,9 +238,9 @@ func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetCoverageTypeDescriptio
 }
 
 // GetCompanyTypeID returns the CompanyTypeID field value if set, zero value otherwise.
-func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeID() float32 {
+func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeID() int32 {
 	if o == nil || IsNil(o.CompanyTypeID) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.CompanyTypeID
@@ -248,7 +248,7 @@ func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeID() float3
 
 // GetCompanyTypeIDOk returns a tuple with the CompanyTypeID field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeIDOk() (*float32, bool) {
+func (o *PFCheckEndorsementsResponseItemPoliciesInner) GetCompanyTypeIDOk() (*int32, bool) {
 	if o == nil || IsNil(o.CompanyTypeID) {
 		return nil, false
 	}
@@ -264,8 +264,8 @@ func (o *PFCheckEndorsementsResponseItemPoliciesInner) HasCompanyTypeID() bool {
 	return false
 }
 
-// SetCompanyTypeID gets a reference to the given float32 and assigns it to the CompanyTypeID field.
-func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetCompanyTypeID(v float32) {
+// SetCompanyTypeID gets a reference to the given int32 and assigns it to the CompanyTypeID field.
+func (o *PFCheckEndorsementsResponseItemPoliciesInner) SetCompanyTypeID(v int32) {
 	o.CompanyTypeID = &v
 }
 

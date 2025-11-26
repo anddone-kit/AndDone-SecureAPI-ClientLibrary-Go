@@ -22,7 +22,7 @@ var _ MappedNullable = &PFEndorsementRequestQuotePoliciesInner{}
 // PFEndorsementRequestQuotePoliciesInner struct for PFEndorsementRequestQuotePoliciesInner
 type PFEndorsementRequestQuotePoliciesInner struct {
 	// This denotes the policy identifier.
-	PolicyId *string `json:"policyId,omitempty"`
+	PolicyId *int32 `json:"policyId,omitempty"`
 	// This denotes the premium amount.
 	Premium float32 `json:"premium"`
 	// This denotes the down amount.
@@ -49,7 +49,7 @@ type PFEndorsementRequestQuotePoliciesInner struct {
 	// This denotes the minimum earned amount.
 	MinimumEarned *float32 `json:"minimumEarned,omitempty"`
 	// This denotes the minimum earned percent.
-	MinimumEarnedPercent *float32 `json:"MinimumEarnedPercent,omitempty"`
+	MinimumEarnedPercent *float32 `json:"minimumEarnedPercent,omitempty"`
 	// This denotes the flag if it is auditable or not.
 	Auditable *bool `json:"auditable,omitempty"`
 	// This denotes the cancel days.
@@ -89,9 +89,9 @@ func NewPFEndorsementRequestQuotePoliciesInnerWithDefaults() *PFEndorsementReque
 }
 
 // GetPolicyId returns the PolicyId field value if set, zero value otherwise.
-func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyId() string {
+func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyId() int32 {
 	if o == nil || IsNil(o.PolicyId) {
-		var ret string
+		var ret int32
 		return ret
 	}
 	return *o.PolicyId
@@ -99,7 +99,7 @@ func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyId() string {
 
 // GetPolicyIdOk returns a tuple with the PolicyId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyIdOk() (*string, bool) {
+func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.PolicyId) {
 		return nil, false
 	}
@@ -115,8 +115,8 @@ func (o *PFEndorsementRequestQuotePoliciesInner) HasPolicyId() bool {
 	return false
 }
 
-// SetPolicyId gets a reference to the given string and assigns it to the PolicyId field.
-func (o *PFEndorsementRequestQuotePoliciesInner) SetPolicyId(v string) {
+// SetPolicyId gets a reference to the given int32 and assigns it to the PolicyId field.
+func (o *PFEndorsementRequestQuotePoliciesInner) SetPolicyId(v int32) {
 	o.PolicyId = &v
 }
 
@@ -882,7 +882,7 @@ func (o PFEndorsementRequestQuotePoliciesInner) ToMap() (map[string]interface{},
 		toSerialize["minimumEarned"] = o.MinimumEarned
 	}
 	if !IsNil(o.MinimumEarnedPercent) {
-		toSerialize["MinimumEarnedPercent"] = o.MinimumEarnedPercent
+		toSerialize["minimumEarnedPercent"] = o.MinimumEarnedPercent
 	}
 	if !IsNil(o.Auditable) {
 		toSerialize["auditable"] = o.Auditable

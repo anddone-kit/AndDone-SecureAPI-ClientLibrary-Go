@@ -20,50 +20,50 @@ var _ MappedNullable = &PFEndorsementRequestQuoteDetails{}
 // PFEndorsementRequestQuoteDetails struct for PFEndorsementRequestQuoteDetails
 type PFEndorsementRequestQuoteDetails struct {
 	// This denotes the Commercial.
-	Commercial *string `json:"Commercial,omitempty"`
+	Commercial *string `json:"commercial,omitempty"`
 	// This denotes the Coupon.
-	Coupon *string `json:"Coupon,omitempty"`
+	Coupon *string `json:"coupon,omitempty"`
 	// This denotes the flag if invoice printed or not.
-	CouponInvoicePrinted *bool `json:"CouponInvoicePrinted,omitempty"`
+	CouponInvoicePrinted *bool `json:"couponInvoicePrinted,omitempty"`
 	// This denotes the Crd.
-	Crd *float32 `json:"Crd,omitempty"`
+	Crd *int32 `json:"crd,omitempty"`
 	// This denotes the Interval.
-	Interval *string `json:"Interval,omitempty"`
+	Interval *string `json:"interval,omitempty"`
 	// This denotes the number of installments.
-	Installments *int32 `json:"Installments,omitempty"`
+	Installments *int32 `json:"installments,omitempty"`
 	// This denotes the program ID.
-	ProgramID *float32 `json:"ProgramID,omitempty"`
+	ProgramID *int32 `json:"programID,omitempty"`
 	// This denotes the broker fees.
-	BrokerFee *float32 `json:"BrokerFee,omitempty"`
+	BrokerFee *int32 `json:"brokerFee,omitempty"`
 	// This denotes the eSign Option.
-	ESignOption *string `json:"ESignOption,omitempty"`
+	ESignOption *string `json:"eSignOption,omitempty"`
 	// This denotes the flag that down payment is processed or not.
-	ProcessDownPayment *bool `json:"ProcessDownPayment,omitempty"`
+	ProcessDownPayment *bool `json:"processDownPayment,omitempty"`
 	// This denotes the Process Down Payment No Reason.
-	ProcessDownPaymentNoReason *string `json:"ProcessDownPaymentNoReason,omitempty"`
+	ProcessDownPaymentNoReason *string `json:"processDownPaymentNoReason,omitempty"`
 	// This denotes the Down Payment Method.
-	DownPaymentMethod *string `json:"DownPaymentMethod,omitempty"`
+	DownPaymentMethod *string `json:"downPaymentMethod,omitempty"`
 	// This denotes the Down Payment Paid by.
-	DownPaymentPaidBy *string `json:"DownPaymentPaidBy,omitempty"`
-	RecurringACH *PFEndorsementRequestQuoteDetailsRecurringACH `json:"RecurringACH,omitempty"`
+	DownPaymentPaidBy *string `json:"downPaymentPaidBy,omitempty"`
+	RecurringACH *PFEndorsementRequestQuoteDetailsRecurringACH `json:"recurringACH,omitempty"`
 	// This denotes the batch ID.
-	BatchID *string `json:"BatchID,omitempty"`
+	BatchID *string `json:"batchID,omitempty"`
 	// This denotes the flag whether to return PFA or not.
-	ReturnPFA *bool `json:"ReturnPFA,omitempty"`
+	ReturnPFA *bool `json:"returnPFA,omitempty"`
 	// This denotes the equal payments.
-	EqualPayments *string `json:"EqualPayments,omitempty"`
+	EqualPayments *string `json:"equalPayments,omitempty"`
 	// This denotes the number of days to expire.
-	QuoteExpirationDays *float32 `json:"QuoteExpirationDays,omitempty"`
+	QuoteExpirationDays *int32 `json:"quoteExpirationDays,omitempty"`
 	// This denotes the flag whether to bypass CADNB.
-	BypassCADNB *bool `json:"BypassCADNB,omitempty"`
+	BypassCADNB *bool `json:"bypassCADNB,omitempty"`
 	// This denotes the Allow Zero APR.
-	AllowZeroAPR *bool `json:"AllowZeroAPR,omitempty"`
+	AllowZeroAPR *bool `json:"allowZeroAPR,omitempty"`
 	// This denotes the associated account number.
-	AssociatedAccountNumber *string `json:"AssociatedAccountNumber,omitempty"`
+	AssociatedAccountNumber *string `json:"associatedAccountNumber,omitempty"`
 	// This denotes the channel.
-	Channel *string `json:"Channel,omitempty"`
+	Channel *string `json:"channel,omitempty"`
 	// This denotes the channel version.
-	ChannelVersion *string `json:"ChannelVersion,omitempty"`
+	ChannelVersion *string `json:"channelVersion,omitempty"`
 }
 
 // NewPFEndorsementRequestQuoteDetails instantiates a new PFEndorsementRequestQuoteDetails object
@@ -180,9 +180,9 @@ func (o *PFEndorsementRequestQuoteDetails) SetCouponInvoicePrinted(v bool) {
 }
 
 // GetCrd returns the Crd field value if set, zero value otherwise.
-func (o *PFEndorsementRequestQuoteDetails) GetCrd() float32 {
+func (o *PFEndorsementRequestQuoteDetails) GetCrd() int32 {
 	if o == nil || IsNil(o.Crd) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.Crd
@@ -190,7 +190,7 @@ func (o *PFEndorsementRequestQuoteDetails) GetCrd() float32 {
 
 // GetCrdOk returns a tuple with the Crd field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuoteDetails) GetCrdOk() (*float32, bool) {
+func (o *PFEndorsementRequestQuoteDetails) GetCrdOk() (*int32, bool) {
 	if o == nil || IsNil(o.Crd) {
 		return nil, false
 	}
@@ -206,8 +206,8 @@ func (o *PFEndorsementRequestQuoteDetails) HasCrd() bool {
 	return false
 }
 
-// SetCrd gets a reference to the given float32 and assigns it to the Crd field.
-func (o *PFEndorsementRequestQuoteDetails) SetCrd(v float32) {
+// SetCrd gets a reference to the given int32 and assigns it to the Crd field.
+func (o *PFEndorsementRequestQuoteDetails) SetCrd(v int32) {
 	o.Crd = &v
 }
 
@@ -276,9 +276,9 @@ func (o *PFEndorsementRequestQuoteDetails) SetInstallments(v int32) {
 }
 
 // GetProgramID returns the ProgramID field value if set, zero value otherwise.
-func (o *PFEndorsementRequestQuoteDetails) GetProgramID() float32 {
+func (o *PFEndorsementRequestQuoteDetails) GetProgramID() int32 {
 	if o == nil || IsNil(o.ProgramID) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.ProgramID
@@ -286,7 +286,7 @@ func (o *PFEndorsementRequestQuoteDetails) GetProgramID() float32 {
 
 // GetProgramIDOk returns a tuple with the ProgramID field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuoteDetails) GetProgramIDOk() (*float32, bool) {
+func (o *PFEndorsementRequestQuoteDetails) GetProgramIDOk() (*int32, bool) {
 	if o == nil || IsNil(o.ProgramID) {
 		return nil, false
 	}
@@ -302,15 +302,15 @@ func (o *PFEndorsementRequestQuoteDetails) HasProgramID() bool {
 	return false
 }
 
-// SetProgramID gets a reference to the given float32 and assigns it to the ProgramID field.
-func (o *PFEndorsementRequestQuoteDetails) SetProgramID(v float32) {
+// SetProgramID gets a reference to the given int32 and assigns it to the ProgramID field.
+func (o *PFEndorsementRequestQuoteDetails) SetProgramID(v int32) {
 	o.ProgramID = &v
 }
 
 // GetBrokerFee returns the BrokerFee field value if set, zero value otherwise.
-func (o *PFEndorsementRequestQuoteDetails) GetBrokerFee() float32 {
+func (o *PFEndorsementRequestQuoteDetails) GetBrokerFee() int32 {
 	if o == nil || IsNil(o.BrokerFee) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.BrokerFee
@@ -318,7 +318,7 @@ func (o *PFEndorsementRequestQuoteDetails) GetBrokerFee() float32 {
 
 // GetBrokerFeeOk returns a tuple with the BrokerFee field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuoteDetails) GetBrokerFeeOk() (*float32, bool) {
+func (o *PFEndorsementRequestQuoteDetails) GetBrokerFeeOk() (*int32, bool) {
 	if o == nil || IsNil(o.BrokerFee) {
 		return nil, false
 	}
@@ -334,8 +334,8 @@ func (o *PFEndorsementRequestQuoteDetails) HasBrokerFee() bool {
 	return false
 }
 
-// SetBrokerFee gets a reference to the given float32 and assigns it to the BrokerFee field.
-func (o *PFEndorsementRequestQuoteDetails) SetBrokerFee(v float32) {
+// SetBrokerFee gets a reference to the given int32 and assigns it to the BrokerFee field.
+func (o *PFEndorsementRequestQuoteDetails) SetBrokerFee(v int32) {
 	o.BrokerFee = &v
 }
 
@@ -628,9 +628,9 @@ func (o *PFEndorsementRequestQuoteDetails) SetEqualPayments(v string) {
 }
 
 // GetQuoteExpirationDays returns the QuoteExpirationDays field value if set, zero value otherwise.
-func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDays() float32 {
+func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDays() int32 {
 	if o == nil || IsNil(o.QuoteExpirationDays) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.QuoteExpirationDays
@@ -638,7 +638,7 @@ func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDays() float32 {
 
 // GetQuoteExpirationDaysOk returns a tuple with the QuoteExpirationDays field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDaysOk() (*float32, bool) {
+func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDaysOk() (*int32, bool) {
 	if o == nil || IsNil(o.QuoteExpirationDays) {
 		return nil, false
 	}
@@ -654,8 +654,8 @@ func (o *PFEndorsementRequestQuoteDetails) HasQuoteExpirationDays() bool {
 	return false
 }
 
-// SetQuoteExpirationDays gets a reference to the given float32 and assigns it to the QuoteExpirationDays field.
-func (o *PFEndorsementRequestQuoteDetails) SetQuoteExpirationDays(v float32) {
+// SetQuoteExpirationDays gets a reference to the given int32 and assigns it to the QuoteExpirationDays field.
+func (o *PFEndorsementRequestQuoteDetails) SetQuoteExpirationDays(v int32) {
 	o.QuoteExpirationDays = &v
 }
 
@@ -830,73 +830,73 @@ func (o PFEndorsementRequestQuoteDetails) MarshalJSON() ([]byte, error) {
 func (o PFEndorsementRequestQuoteDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Commercial) {
-		toSerialize["Commercial"] = o.Commercial
+		toSerialize["commercial"] = o.Commercial
 	}
 	if !IsNil(o.Coupon) {
-		toSerialize["Coupon"] = o.Coupon
+		toSerialize["coupon"] = o.Coupon
 	}
 	if !IsNil(o.CouponInvoicePrinted) {
-		toSerialize["CouponInvoicePrinted"] = o.CouponInvoicePrinted
+		toSerialize["couponInvoicePrinted"] = o.CouponInvoicePrinted
 	}
 	if !IsNil(o.Crd) {
-		toSerialize["Crd"] = o.Crd
+		toSerialize["crd"] = o.Crd
 	}
 	if !IsNil(o.Interval) {
-		toSerialize["Interval"] = o.Interval
+		toSerialize["interval"] = o.Interval
 	}
 	if !IsNil(o.Installments) {
-		toSerialize["Installments"] = o.Installments
+		toSerialize["installments"] = o.Installments
 	}
 	if !IsNil(o.ProgramID) {
-		toSerialize["ProgramID"] = o.ProgramID
+		toSerialize["programID"] = o.ProgramID
 	}
 	if !IsNil(o.BrokerFee) {
-		toSerialize["BrokerFee"] = o.BrokerFee
+		toSerialize["brokerFee"] = o.BrokerFee
 	}
 	if !IsNil(o.ESignOption) {
-		toSerialize["ESignOption"] = o.ESignOption
+		toSerialize["eSignOption"] = o.ESignOption
 	}
 	if !IsNil(o.ProcessDownPayment) {
-		toSerialize["ProcessDownPayment"] = o.ProcessDownPayment
+		toSerialize["processDownPayment"] = o.ProcessDownPayment
 	}
 	if !IsNil(o.ProcessDownPaymentNoReason) {
-		toSerialize["ProcessDownPaymentNoReason"] = o.ProcessDownPaymentNoReason
+		toSerialize["processDownPaymentNoReason"] = o.ProcessDownPaymentNoReason
 	}
 	if !IsNil(o.DownPaymentMethod) {
-		toSerialize["DownPaymentMethod"] = o.DownPaymentMethod
+		toSerialize["downPaymentMethod"] = o.DownPaymentMethod
 	}
 	if !IsNil(o.DownPaymentPaidBy) {
-		toSerialize["DownPaymentPaidBy"] = o.DownPaymentPaidBy
+		toSerialize["downPaymentPaidBy"] = o.DownPaymentPaidBy
 	}
 	if !IsNil(o.RecurringACH) {
-		toSerialize["RecurringACH"] = o.RecurringACH
+		toSerialize["recurringACH"] = o.RecurringACH
 	}
 	if !IsNil(o.BatchID) {
-		toSerialize["BatchID"] = o.BatchID
+		toSerialize["batchID"] = o.BatchID
 	}
 	if !IsNil(o.ReturnPFA) {
-		toSerialize["ReturnPFA"] = o.ReturnPFA
+		toSerialize["returnPFA"] = o.ReturnPFA
 	}
 	if !IsNil(o.EqualPayments) {
-		toSerialize["EqualPayments"] = o.EqualPayments
+		toSerialize["equalPayments"] = o.EqualPayments
 	}
 	if !IsNil(o.QuoteExpirationDays) {
-		toSerialize["QuoteExpirationDays"] = o.QuoteExpirationDays
+		toSerialize["quoteExpirationDays"] = o.QuoteExpirationDays
 	}
 	if !IsNil(o.BypassCADNB) {
-		toSerialize["BypassCADNB"] = o.BypassCADNB
+		toSerialize["bypassCADNB"] = o.BypassCADNB
 	}
 	if !IsNil(o.AllowZeroAPR) {
-		toSerialize["AllowZeroAPR"] = o.AllowZeroAPR
+		toSerialize["allowZeroAPR"] = o.AllowZeroAPR
 	}
 	if !IsNil(o.AssociatedAccountNumber) {
-		toSerialize["AssociatedAccountNumber"] = o.AssociatedAccountNumber
+		toSerialize["associatedAccountNumber"] = o.AssociatedAccountNumber
 	}
 	if !IsNil(o.Channel) {
-		toSerialize["Channel"] = o.Channel
+		toSerialize["channel"] = o.Channel
 	}
 	if !IsNil(o.ChannelVersion) {
-		toSerialize["ChannelVersion"] = o.ChannelVersion
+		toSerialize["channelVersion"] = o.ChannelVersion
 	}
 	return toSerialize, nil
 }

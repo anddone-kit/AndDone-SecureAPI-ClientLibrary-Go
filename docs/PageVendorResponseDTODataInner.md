@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **UseSameAsPhysicalAddress** | Pointer to **bool** |  | [optional] 
 **PhysicalAddress** | Pointer to [**VendorResponseDTORemittanceAddress**](VendorResponseDTORemittanceAddress.md) |  | [optional] 
 **RemittanceAddress** | Pointer to [**VendorResponseDTORemittanceAddress**](VendorResponseDTORemittanceAddress.md) |  | [optional] 
-**VerificationResults** | Pointer to [**[]VendorResponseDTOVerificationResultsInner**](VendorResponseDTOVerificationResultsInner.md) |  | [optional] 
+**VerificationResults** | Pointer to [**VendorResponseDTOVerificationResultsInner**](VendorResponseDTOVerificationResultsInner.md) |  | [optional] 
 **CreatedBy** | Pointer to **string** |  | [optional] 
 **ModifiedBy** | Pointer to **string** |  | [optional] 
 **CreatedOn** | Pointer to **string** |  | [optional] 
@@ -501,20 +501,20 @@ HasRemittanceAddress returns a boolean if a field has been set.
 
 ### GetVerificationResults
 
-`func (o *PageVendorResponseDTODataInner) GetVerificationResults() []VendorResponseDTOVerificationResultsInner`
+`func (o *PageVendorResponseDTODataInner) GetVerificationResults() VendorResponseDTOVerificationResultsInner`
 
 GetVerificationResults returns the VerificationResults field if non-nil, zero value otherwise.
 
 ### GetVerificationResultsOk
 
-`func (o *PageVendorResponseDTODataInner) GetVerificationResultsOk() (*[]VendorResponseDTOVerificationResultsInner, bool)`
+`func (o *PageVendorResponseDTODataInner) GetVerificationResultsOk() (*VendorResponseDTOVerificationResultsInner, bool)`
 
 GetVerificationResultsOk returns a tuple with the VerificationResults field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVerificationResults
 
-`func (o *PageVendorResponseDTODataInner) SetVerificationResults(v []VendorResponseDTOVerificationResultsInner)`
+`func (o *PageVendorResponseDTODataInner) SetVerificationResults(v VendorResponseDTOVerificationResultsInner)`
 
 SetVerificationResults sets VerificationResults field to given value.
 

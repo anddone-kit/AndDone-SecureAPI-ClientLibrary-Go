@@ -7,16 +7,16 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Address1** | **string** |  | 
 **Address2** | Pointer to **string** |  | [optional] 
-**City** | **string** |  | 
-**State** | **string** |  | 
-**Zip** | **string** |  | 
+**City** | Pointer to **string** |  | [optional] 
+**State** | Pointer to **string** |  | [optional] 
+**Zip** | Pointer to **string** |  | [optional] 
 **Phone** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
 ### NewQuoteRequestInsuredAddress
 
-`func NewQuoteRequestInsuredAddress(name string, address1 string, city string, state string, zip string, ) *QuoteRequestInsuredAddress`
+`func NewQuoteRequestInsuredAddress(name string, address1 string, ) *QuoteRequestInsuredAddress`
 
 NewQuoteRequestInsuredAddress instantiates a new QuoteRequestInsuredAddress object
 This constructor will assign default values to properties that have it defined,
@@ -115,6 +115,11 @@ and a boolean to check if the value has been set.
 
 SetCity sets City field to given value.
 
+### HasCity
+
+`func (o *QuoteRequestInsuredAddress) HasCity() bool`
+
+HasCity returns a boolean if a field has been set.
 
 ### GetState
 
@@ -135,6 +140,11 @@ and a boolean to check if the value has been set.
 
 SetState sets State field to given value.
 
+### HasState
+
+`func (o *QuoteRequestInsuredAddress) HasState() bool`
+
+HasState returns a boolean if a field has been set.
 
 ### GetZip
 
@@ -155,6 +165,11 @@ and a boolean to check if the value has been set.
 
 SetZip sets Zip field to given value.
 
+### HasZip
+
+`func (o *QuoteRequestInsuredAddress) HasZip() bool`
+
+HasZip returns a boolean if a field has been set.
 
 ### GetPhone
 

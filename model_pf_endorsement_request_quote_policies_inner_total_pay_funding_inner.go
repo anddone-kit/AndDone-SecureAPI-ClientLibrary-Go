@@ -19,14 +19,14 @@ var _ MappedNullable = &PFEndorsementRequestQuotePoliciesInnerTotalPayFundingInn
 
 // PFEndorsementRequestQuotePoliciesInnerTotalPayFundingInner struct for PFEndorsementRequestQuotePoliciesInnerTotalPayFundingInner
 type PFEndorsementRequestQuotePoliciesInnerTotalPayFundingInner struct {
-	PayTo *string `json:"PayTo,omitempty"`
-	PaymentMethod *string `json:"PaymentMethod,omitempty"`
-	FundingType *string `json:"FundingType,omitempty"`
-	BankRoutingNumber *string `json:"BankRoutingNumber,omitempty"`
-	BankAcctNumber *string `json:"BankAcctNumber,omitempty"`
-	IsCheckingAccount *bool `json:"IsCheckingAccount,omitempty"`
-	Amount *float32 `json:"Amount,omitempty"`
-	FundingDate *string `json:"FundingDate,omitempty"`
+	PayTo *string `json:"payTo,omitempty"`
+	PaymentMethod *string `json:"paymentMethod,omitempty"`
+	FundingType *string `json:"fundingType,omitempty"`
+	BankRoutingNumber *string `json:"bankRoutingNumber,omitempty"`
+	BankAcctNumber *string `json:"bankAcctNumber,omitempty"`
+	IsCheckingAccount *bool `json:"isCheckingAccount,omitempty"`
+	Amount *float32 `json:"amount,omitempty"`
+	FundingDate *string `json:"fundingDate,omitempty"`
 }
 
 // NewPFEndorsementRequestQuotePoliciesInnerTotalPayFundingInner instantiates a new PFEndorsementRequestQuotePoliciesInnerTotalPayFundingInner object
@@ -313,28 +313,28 @@ func (o PFEndorsementRequestQuotePoliciesInnerTotalPayFundingInner) MarshalJSON(
 func (o PFEndorsementRequestQuotePoliciesInnerTotalPayFundingInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.PayTo) {
-		toSerialize["PayTo"] = o.PayTo
+		toSerialize["payTo"] = o.PayTo
 	}
 	if !IsNil(o.PaymentMethod) {
-		toSerialize["PaymentMethod"] = o.PaymentMethod
+		toSerialize["paymentMethod"] = o.PaymentMethod
 	}
 	if !IsNil(o.FundingType) {
-		toSerialize["FundingType"] = o.FundingType
+		toSerialize["fundingType"] = o.FundingType
 	}
 	if !IsNil(o.BankRoutingNumber) {
-		toSerialize["BankRoutingNumber"] = o.BankRoutingNumber
+		toSerialize["bankRoutingNumber"] = o.BankRoutingNumber
 	}
 	if !IsNil(o.BankAcctNumber) {
-		toSerialize["BankAcctNumber"] = o.BankAcctNumber
+		toSerialize["bankAcctNumber"] = o.BankAcctNumber
 	}
 	if !IsNil(o.IsCheckingAccount) {
-		toSerialize["IsCheckingAccount"] = o.IsCheckingAccount
+		toSerialize["isCheckingAccount"] = o.IsCheckingAccount
 	}
 	if !IsNil(o.Amount) {
-		toSerialize["Amount"] = o.Amount
+		toSerialize["amount"] = o.Amount
 	}
 	if !IsNil(o.FundingDate) {
-		toSerialize["FundingDate"] = o.FundingDate
+		toSerialize["fundingDate"] = o.FundingDate
 	}
 	return toSerialize, nil
 }

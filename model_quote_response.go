@@ -70,6 +70,8 @@ type QuoteResponse struct {
 	Installments *int32 `json:"installments,omitempty"`
 	// The batch ID.
 	BatchId *string `json:"batchId,omitempty"`
+	// The autopayStatus.
+	AutopayStatus *string `json:"autopayStatus,omitempty"`
 	// The number of payments retained.
 	PaymentsRetained *int32 `json:"paymentsRetained,omitempty"`
 	// The amount retained from the payment.
@@ -90,6 +92,8 @@ type QuoteResponse struct {
 	IsEsignRequired *bool `json:"isEsignRequired,omitempty"`
 	// Indicates if the quote is deleted.
 	IsDeleted *bool `json:"isDeleted,omitempty"`
+	// The OfferAutoPay Status.
+	OfferAutoPay *bool `json:"offerAutoPay,omitempty"`
 	// The date when the quote was created.
 	CreatedOn *string `json:"createdOn,omitempty"`
 	// The user who created the quote.
@@ -957,6 +961,38 @@ func (o *QuoteResponse) SetBatchId(v string) {
 	o.BatchId = &v
 }
 
+// GetAutopayStatus returns the AutopayStatus field value if set, zero value otherwise.
+func (o *QuoteResponse) GetAutopayStatus() string {
+	if o == nil || IsNil(o.AutopayStatus) {
+		var ret string
+		return ret
+	}
+	return *o.AutopayStatus
+}
+
+// GetAutopayStatusOk returns a tuple with the AutopayStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuoteResponse) GetAutopayStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.AutopayStatus) {
+		return nil, false
+	}
+	return o.AutopayStatus, true
+}
+
+// HasAutopayStatus returns a boolean if a field has been set.
+func (o *QuoteResponse) HasAutopayStatus() bool {
+	if o != nil && !IsNil(o.AutopayStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutopayStatus gets a reference to the given string and assigns it to the AutopayStatus field.
+func (o *QuoteResponse) SetAutopayStatus(v string) {
+	o.AutopayStatus = &v
+}
+
 // GetPaymentsRetained returns the PaymentsRetained field value if set, zero value otherwise.
 func (o *QuoteResponse) GetPaymentsRetained() int32 {
 	if o == nil || IsNil(o.PaymentsRetained) {
@@ -1277,6 +1313,38 @@ func (o *QuoteResponse) SetIsDeleted(v bool) {
 	o.IsDeleted = &v
 }
 
+// GetOfferAutoPay returns the OfferAutoPay field value if set, zero value otherwise.
+func (o *QuoteResponse) GetOfferAutoPay() bool {
+	if o == nil || IsNil(o.OfferAutoPay) {
+		var ret bool
+		return ret
+	}
+	return *o.OfferAutoPay
+}
+
+// GetOfferAutoPayOk returns a tuple with the OfferAutoPay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuoteResponse) GetOfferAutoPayOk() (*bool, bool) {
+	if o == nil || IsNil(o.OfferAutoPay) {
+		return nil, false
+	}
+	return o.OfferAutoPay, true
+}
+
+// HasOfferAutoPay returns a boolean if a field has been set.
+func (o *QuoteResponse) HasOfferAutoPay() bool {
+	if o != nil && !IsNil(o.OfferAutoPay) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferAutoPay gets a reference to the given bool and assigns it to the OfferAutoPay field.
+func (o *QuoteResponse) SetOfferAutoPay(v bool) {
+	o.OfferAutoPay = &v
+}
+
 // GetCreatedOn returns the CreatedOn field value if set, zero value otherwise.
 func (o *QuoteResponse) GetCreatedOn() string {
 	if o == nil || IsNil(o.CreatedOn) {
@@ -1557,6 +1625,9 @@ func (o QuoteResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BatchId) {
 		toSerialize["batchId"] = o.BatchId
 	}
+	if !IsNil(o.AutopayStatus) {
+		toSerialize["autopayStatus"] = o.AutopayStatus
+	}
 	if !IsNil(o.PaymentsRetained) {
 		toSerialize["paymentsRetained"] = o.PaymentsRetained
 	}
@@ -1586,6 +1657,9 @@ func (o QuoteResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IsDeleted) {
 		toSerialize["isDeleted"] = o.IsDeleted
+	}
+	if !IsNil(o.OfferAutoPay) {
+		toSerialize["offerAutoPay"] = o.OfferAutoPay
 	}
 	if !IsNil(o.CreatedOn) {
 		toSerialize["createdOn"] = o.CreatedOn

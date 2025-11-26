@@ -19,16 +19,16 @@ var _ MappedNullable = &PFEndorsementRequestQuoteCommunication{}
 
 // PFEndorsementRequestQuoteCommunication struct for PFEndorsementRequestQuoteCommunication
 type PFEndorsementRequestQuoteCommunication struct {
-	InsuredESignCompletionURL *string `json:"InsuredESignCompletionURL,omitempty"`
-	PaymentPortalCancelRedirectURL *string `json:"PaymentPortalCancelRedirectURL,omitempty"`
-	PaymentPortalDeclineOfferRedirectURL *bool `json:"PaymentPortalDeclineOfferRedirectURL,omitempty"`
-	ReturnInsuredESignURL *bool `json:"ReturnInsuredESignURL,omitempty"`
-	ESignAutoStart *bool `json:"ESignAutoStart,omitempty"`
-	ESignStartPickOptions *bool `json:"ESignStartPickOptions,omitempty"`
-	SuppressInsuredESignEmail *bool `json:"SuppressInsuredESignEmail,omitempty"`
-	HasDocumentsToUpload *bool `json:"HasDocumentsToUpload,omitempty"`
-	SendEmailToRetailAgent *bool `json:"SendEmailToRetailAgent,omitempty"`
-	SendWelcomeLetterEmailToInsured *bool `json:"SendWelcomeLetterEmailToInsured,omitempty"`
+	InsuredESignCompletionURL *string `json:"insuredESignCompletionURL,omitempty"`
+	PaymentPortalCancelRedirectURL *string `json:"paymentPortalCancelRedirectURL,omitempty"`
+	PaymentPortalDeclineOfferRedirectURL *bool `json:"paymentPortalDeclineOfferRedirectURL,omitempty"`
+	ReturnInsuredESignURL *bool `json:"returnInsuredESignURL,omitempty"`
+	ESignAutoStart *bool `json:"eSignAutoStart,omitempty"`
+	ESignStartPickOptions *bool `json:"eSignStartPickOptions,omitempty"`
+	SuppressInsuredESignEmail *bool `json:"suppressInsuredESignEmail,omitempty"`
+	HasDocumentsToUpload *bool `json:"hasDocumentsToUpload,omitempty"`
+	SendEmailToRetailAgent *bool `json:"sendEmailToRetailAgent,omitempty"`
+	SendWelcomeLetterEmailToInsured *bool `json:"sendWelcomeLetterEmailToInsured,omitempty"`
 }
 
 // NewPFEndorsementRequestQuoteCommunication instantiates a new PFEndorsementRequestQuoteCommunication object
@@ -379,34 +379,34 @@ func (o PFEndorsementRequestQuoteCommunication) MarshalJSON() ([]byte, error) {
 func (o PFEndorsementRequestQuoteCommunication) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.InsuredESignCompletionURL) {
-		toSerialize["InsuredESignCompletionURL"] = o.InsuredESignCompletionURL
+		toSerialize["insuredESignCompletionURL"] = o.InsuredESignCompletionURL
 	}
 	if !IsNil(o.PaymentPortalCancelRedirectURL) {
-		toSerialize["PaymentPortalCancelRedirectURL"] = o.PaymentPortalCancelRedirectURL
+		toSerialize["paymentPortalCancelRedirectURL"] = o.PaymentPortalCancelRedirectURL
 	}
 	if !IsNil(o.PaymentPortalDeclineOfferRedirectURL) {
-		toSerialize["PaymentPortalDeclineOfferRedirectURL"] = o.PaymentPortalDeclineOfferRedirectURL
+		toSerialize["paymentPortalDeclineOfferRedirectURL"] = o.PaymentPortalDeclineOfferRedirectURL
 	}
 	if !IsNil(o.ReturnInsuredESignURL) {
-		toSerialize["ReturnInsuredESignURL"] = o.ReturnInsuredESignURL
+		toSerialize["returnInsuredESignURL"] = o.ReturnInsuredESignURL
 	}
 	if !IsNil(o.ESignAutoStart) {
-		toSerialize["ESignAutoStart"] = o.ESignAutoStart
+		toSerialize["eSignAutoStart"] = o.ESignAutoStart
 	}
 	if !IsNil(o.ESignStartPickOptions) {
-		toSerialize["ESignStartPickOptions"] = o.ESignStartPickOptions
+		toSerialize["eSignStartPickOptions"] = o.ESignStartPickOptions
 	}
 	if !IsNil(o.SuppressInsuredESignEmail) {
-		toSerialize["SuppressInsuredESignEmail"] = o.SuppressInsuredESignEmail
+		toSerialize["suppressInsuredESignEmail"] = o.SuppressInsuredESignEmail
 	}
 	if !IsNil(o.HasDocumentsToUpload) {
-		toSerialize["HasDocumentsToUpload"] = o.HasDocumentsToUpload
+		toSerialize["hasDocumentsToUpload"] = o.HasDocumentsToUpload
 	}
 	if !IsNil(o.SendEmailToRetailAgent) {
-		toSerialize["SendEmailToRetailAgent"] = o.SendEmailToRetailAgent
+		toSerialize["sendEmailToRetailAgent"] = o.SendEmailToRetailAgent
 	}
 	if !IsNil(o.SendWelcomeLetterEmailToInsured) {
-		toSerialize["SendWelcomeLetterEmailToInsured"] = o.SendWelcomeLetterEmailToInsured
+		toSerialize["sendWelcomeLetterEmailToInsured"] = o.SendWelcomeLetterEmailToInsured
 	}
 	return toSerialize, nil
 }

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
 **Type** | Pointer to **string** |  | [optional] 
+**IsAggregateAmount** | Pointer to **bool** |  | [optional] 
 
 ## Methods
 
@@ -75,6 +76,31 @@ SetType sets Type field to given value.
 `func (o *HeadingDto) HasType() bool`
 
 HasType returns a boolean if a field has been set.
+
+### GetIsAggregateAmount
+
+`func (o *HeadingDto) GetIsAggregateAmount() bool`
+
+GetIsAggregateAmount returns the IsAggregateAmount field if non-nil, zero value otherwise.
+
+### GetIsAggregateAmountOk
+
+`func (o *HeadingDto) GetIsAggregateAmountOk() (*bool, bool)`
+
+GetIsAggregateAmountOk returns a tuple with the IsAggregateAmount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsAggregateAmount
+
+`func (o *HeadingDto) SetIsAggregateAmount(v bool)`
+
+SetIsAggregateAmount sets IsAggregateAmount field to given value.
+
+### HasIsAggregateAmount
+
+`func (o *HeadingDto) HasIsAggregateAmount() bool`
+
+HasIsAggregateAmount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -25,7 +25,7 @@ type QuoteRequestInsured struct {
 	Email string `json:"email"`
 	CareOf *string `json:"careOf,omitempty"`
 	UniqueId *string `json:"uniqueId,omitempty"`
-	Address QuoteRequestInsuredAddress `json:"address"`
+	Address *QuoteRequestInsuredAddress `json:"address,omitempty"`
 	HasDataChangeAgentCustomerNumber *bool `json:"hasDataChangeAgentCustomerNumber,omitempty"`
 	HasDataChangeName *bool `json:"hasDataChangeName,omitempty"`
 	HasDataChangeAddress1 *bool `json:"hasDataChangeAddress1,omitempty"`
@@ -45,10 +45,9 @@ type _QuoteRequestInsured QuoteRequestInsured
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewQuoteRequestInsured(email string, address QuoteRequestInsuredAddress) *QuoteRequestInsured {
+func NewQuoteRequestInsured(email string) *QuoteRequestInsured {
 	this := QuoteRequestInsured{}
 	this.Email = email
-	this.Address = address
 	return &this
 }
 
@@ -180,28 +179,36 @@ func (o *QuoteRequestInsured) SetUniqueId(v string) {
 	o.UniqueId = &v
 }
 
-// GetAddress returns the Address field value
+// GetAddress returns the Address field value if set, zero value otherwise.
 func (o *QuoteRequestInsured) GetAddress() QuoteRequestInsuredAddress {
-	if o == nil {
+	if o == nil || IsNil(o.Address) {
 		var ret QuoteRequestInsuredAddress
 		return ret
 	}
-
-	return o.Address
+	return *o.Address
 }
 
-// GetAddressOk returns a tuple with the Address field value
+// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *QuoteRequestInsured) GetAddressOk() (*QuoteRequestInsuredAddress, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Address) {
 		return nil, false
 	}
-	return &o.Address, true
+	return o.Address, true
 }
 
-// SetAddress sets field value
+// HasAddress returns a boolean if a field has been set.
+func (o *QuoteRequestInsured) HasAddress() bool {
+	if o != nil && !IsNil(o.Address) {
+		return true
+	}
+
+	return false
+}
+
+// SetAddress gets a reference to the given QuoteRequestInsuredAddress and assigns it to the Address field.
 func (o *QuoteRequestInsured) SetAddress(v QuoteRequestInsuredAddress) {
-	o.Address = v
+	o.Address = &v
 }
 
 // GetHasDataChangeAgentCustomerNumber returns the HasDataChangeAgentCustomerNumber field value if set, zero value otherwise.
@@ -576,7 +583,9 @@ func (o QuoteRequestInsured) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UniqueId) {
 		toSerialize["uniqueId"] = o.UniqueId
 	}
-	toSerialize["address"] = o.Address
+	if !IsNil(o.Address) {
+		toSerialize["address"] = o.Address
+	}
 	if !IsNil(o.HasDataChangeAgentCustomerNumber) {
 		toSerialize["hasDataChangeAgentCustomerNumber"] = o.HasDataChangeAgentCustomerNumber
 	}
@@ -619,7 +628,6 @@ func (o *QuoteRequestInsured) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"email",
-		"address",
 	}
 
 	allProperties := make(map[string]interface{})

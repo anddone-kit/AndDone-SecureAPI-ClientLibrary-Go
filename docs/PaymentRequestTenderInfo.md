@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **TrackData** | Pointer to **string** |  | [optional] 
 **RemoveDiscounting** | Pointer to **bool** |  | [optional] 
 **SuppressCommission** | Pointer to **bool** |  | [optional] 
-**Amount** | Pointer to **float32** |  | [optional] 
+**Amount** | **float32** |  | 
 **ConvenienceAmount** | Pointer to **float32** |  | [optional] 
 **PreAuthCode** | Pointer to **string** |  | [optional] 
 **CreateAccountToken** | Pointer to **bool** |  | [optional] 
@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewPaymentRequestTenderInfo
 
-`func NewPaymentRequestTenderInfo() *PaymentRequestTenderInfo`
+`func NewPaymentRequestTenderInfo(amount float32, ) *PaymentRequestTenderInfo`
 
 NewPaymentRequestTenderInfo instantiates a new PaymentRequestTenderInfo object
 This constructor will assign default values to properties that have it defined,
@@ -490,11 +490,6 @@ and a boolean to check if the value has been set.
 
 SetAmount sets Amount field to given value.
 
-### HasAmount
-
-`func (o *PaymentRequestTenderInfo) HasAmount() bool`
-
-HasAmount returns a boolean if a field has been set.
 
 ### GetConvenienceAmount
 

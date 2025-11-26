@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MerchantId** | Pointer to **string** |  | [optional] 
+**OfferAutoPay** | Pointer to **bool** |  | [optional] 
 **PaymentIntentId** | **string** |  | 
 **Details** | [**QuoteRequestDetails**](QuoteRequestDetails.md) |  | 
 **Insured** | [**QuoteRequestInsured**](QuoteRequestInsured.md) |  | 
@@ -54,6 +55,31 @@ SetMerchantId sets MerchantId field to given value.
 `func (o *QuoteRequest) HasMerchantId() bool`
 
 HasMerchantId returns a boolean if a field has been set.
+
+### GetOfferAutoPay
+
+`func (o *QuoteRequest) GetOfferAutoPay() bool`
+
+GetOfferAutoPay returns the OfferAutoPay field if non-nil, zero value otherwise.
+
+### GetOfferAutoPayOk
+
+`func (o *QuoteRequest) GetOfferAutoPayOk() (*bool, bool)`
+
+GetOfferAutoPayOk returns a tuple with the OfferAutoPay field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOfferAutoPay
+
+`func (o *QuoteRequest) SetOfferAutoPay(v bool)`
+
+SetOfferAutoPay sets OfferAutoPay field to given value.
+
+### HasOfferAutoPay
+
+`func (o *QuoteRequest) HasOfferAutoPay() bool`
+
+HasOfferAutoPay returns a boolean if a field has been set.
 
 ### GetPaymentIntentId
 

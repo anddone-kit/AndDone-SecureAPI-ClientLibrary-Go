@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **ExpireIn** | **int32** |  | 
 **ResponseType** | Pointer to **string** |  | [optional] 
 **ExpireInUnit** | **string** |  | 
-**Intent** | [**PaymentIntentRequestIntent**](PaymentIntentRequestIntent.md) |  | 
+**Intent** | [**PaymentIntentResponseIntent**](PaymentIntentResponseIntent.md) |  | 
 **CallBackParameters** | Pointer to [**PaymentLinkResponseCallbackParameters**](PaymentLinkResponseCallbackParameters.md) |  | [optional] 
 
 ## Methods
 
 ### NewSecureTokenLinkUpdateRequest
 
-`func NewSecureTokenLinkUpdateRequest(tokenLinkId string, expireIn int32, expireInUnit string, intent PaymentIntentRequestIntent, ) *SecureTokenLinkUpdateRequest`
+`func NewSecureTokenLinkUpdateRequest(tokenLinkId string, expireIn int32, expireInUnit string, intent PaymentIntentResponseIntent, ) *SecureTokenLinkUpdateRequest`
 
 NewSecureTokenLinkUpdateRequest instantiates a new SecureTokenLinkUpdateRequest object
 This constructor will assign default values to properties that have it defined,
@@ -117,20 +117,20 @@ SetExpireInUnit sets ExpireInUnit field to given value.
 
 ### GetIntent
 
-`func (o *SecureTokenLinkUpdateRequest) GetIntent() PaymentIntentRequestIntent`
+`func (o *SecureTokenLinkUpdateRequest) GetIntent() PaymentIntentResponseIntent`
 
 GetIntent returns the Intent field if non-nil, zero value otherwise.
 
 ### GetIntentOk
 
-`func (o *SecureTokenLinkUpdateRequest) GetIntentOk() (*PaymentIntentRequestIntent, bool)`
+`func (o *SecureTokenLinkUpdateRequest) GetIntentOk() (*PaymentIntentResponseIntent, bool)`
 
 GetIntentOk returns a tuple with the Intent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntent
 
-`func (o *SecureTokenLinkUpdateRequest) SetIntent(v PaymentIntentRequestIntent)`
+`func (o *SecureTokenLinkUpdateRequest) SetIntent(v PaymentIntentResponseIntent)`
 
 SetIntent sets Intent field to given value.
 

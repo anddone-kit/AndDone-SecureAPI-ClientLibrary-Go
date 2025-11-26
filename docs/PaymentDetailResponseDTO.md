@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **VendorName** | Pointer to **string** |  | [optional] 
 **MerchantDBAName** | Pointer to **string** |  | [optional] 
 **PaymentId** | Pointer to **string** |  | [optional] 
-**CheckNumber** | Pointer to **float32** |  | [optional] 
+**CheckNumber** | Pointer to **int32** |  | [optional] 
 **PaymentMethod** | Pointer to **string** |  | [optional] 
 **Amount** | Pointer to **float32** |  | [optional] 
 **BankName** | Pointer to **string** |  | [optional] 
@@ -164,20 +164,20 @@ HasPaymentId returns a boolean if a field has been set.
 
 ### GetCheckNumber
 
-`func (o *PaymentDetailResponseDTO) GetCheckNumber() float32`
+`func (o *PaymentDetailResponseDTO) GetCheckNumber() int32`
 
 GetCheckNumber returns the CheckNumber field if non-nil, zero value otherwise.
 
 ### GetCheckNumberOk
 
-`func (o *PaymentDetailResponseDTO) GetCheckNumberOk() (*float32, bool)`
+`func (o *PaymentDetailResponseDTO) GetCheckNumberOk() (*int32, bool)`
 
 GetCheckNumberOk returns a tuple with the CheckNumber field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCheckNumber
 
-`func (o *PaymentDetailResponseDTO) SetCheckNumber(v float32)`
+`func (o *PaymentDetailResponseDTO) SetCheckNumber(v int32)`
 
 SetCheckNumber sets CheckNumber field to given value.
 

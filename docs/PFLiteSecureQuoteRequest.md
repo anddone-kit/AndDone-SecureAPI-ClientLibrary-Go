@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **Insured** | [**PFLiteSecureQuoteRequestInsured**](PFLiteSecureQuoteRequestInsured.md) |  | 
 **Program** | [**PFLiteSecureQuoteRequestProgram**](PFLiteSecureQuoteRequestProgram.md) |  | 
 **Policies** | [**[]PFLiteSecureQuoteRequestPoliciesInner**](PFLiteSecureQuoteRequestPoliciesInner.md) |  | 
+**OfferAutoPay** | Pointer to **bool** |  | [optional] 
+**Agent** | Pointer to [**PFLiteSecureQuoteRequestAgent**](PFLiteSecureQuoteRequestAgent.md) |  | [optional] 
 
 ## Methods
 
@@ -154,6 +156,56 @@ and a boolean to check if the value has been set.
 
 SetPolicies sets Policies field to given value.
 
+
+### GetOfferAutoPay
+
+`func (o *PFLiteSecureQuoteRequest) GetOfferAutoPay() bool`
+
+GetOfferAutoPay returns the OfferAutoPay field if non-nil, zero value otherwise.
+
+### GetOfferAutoPayOk
+
+`func (o *PFLiteSecureQuoteRequest) GetOfferAutoPayOk() (*bool, bool)`
+
+GetOfferAutoPayOk returns a tuple with the OfferAutoPay field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOfferAutoPay
+
+`func (o *PFLiteSecureQuoteRequest) SetOfferAutoPay(v bool)`
+
+SetOfferAutoPay sets OfferAutoPay field to given value.
+
+### HasOfferAutoPay
+
+`func (o *PFLiteSecureQuoteRequest) HasOfferAutoPay() bool`
+
+HasOfferAutoPay returns a boolean if a field has been set.
+
+### GetAgent
+
+`func (o *PFLiteSecureQuoteRequest) GetAgent() PFLiteSecureQuoteRequestAgent`
+
+GetAgent returns the Agent field if non-nil, zero value otherwise.
+
+### GetAgentOk
+
+`func (o *PFLiteSecureQuoteRequest) GetAgentOk() (*PFLiteSecureQuoteRequestAgent, bool)`
+
+GetAgentOk returns a tuple with the Agent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAgent
+
+`func (o *PFLiteSecureQuoteRequest) SetAgent(v PFLiteSecureQuoteRequestAgent)`
+
+SetAgent sets Agent field to given value.
+
+### HasAgent
+
+`func (o *PFLiteSecureQuoteRequest) HasAgent() bool`
+
+HasAgent returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

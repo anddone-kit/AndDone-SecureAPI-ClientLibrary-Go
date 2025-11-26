@@ -49,11 +49,11 @@ type APIClient struct {
 
 	// API Services
 
+	SecureAutopayEnrollmentAPI *SecureAutopayEnrollmentAPIService
+
 	SecureEmbeddedPremiumFinanceAPI *SecureEmbeddedPremiumFinanceAPIService
 
 	SecureEmbeddedPremiumFinanceEndorsementsAPI *SecureEmbeddedPremiumFinanceEndorsementsAPIService
-
-	SecureOrumAPI *SecureOrumAPIService
 
 	SecureOutboundPaymentsAPI *SecureOutboundPaymentsAPIService
 
@@ -96,9 +96,9 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
+	c.SecureAutopayEnrollmentAPI = (*SecureAutopayEnrollmentAPIService)(&c.common)
 	c.SecureEmbeddedPremiumFinanceAPI = (*SecureEmbeddedPremiumFinanceAPIService)(&c.common)
 	c.SecureEmbeddedPremiumFinanceEndorsementsAPI = (*SecureEmbeddedPremiumFinanceEndorsementsAPIService)(&c.common)
-	c.SecureOrumAPI = (*SecureOrumAPIService)(&c.common)
 	c.SecureOutboundPaymentsAPI = (*SecureOutboundPaymentsAPIService)(&c.common)
 	c.SecurePaymentBatchingAPI = (*SecurePaymentBatchingAPIService)(&c.common)
 	c.SecurePaymentIntentAPI = (*SecurePaymentIntentAPIService)(&c.common)

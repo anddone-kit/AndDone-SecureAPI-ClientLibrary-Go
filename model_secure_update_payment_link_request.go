@@ -24,7 +24,7 @@ type SecureUpdatePaymentLinkRequest struct {
 	PaymentDescription *string `json:"paymentDescription,omitempty"`
 	Customers []PaymentLinkResponseCustomersInner `json:"customers,omitempty"`
 	InvoiceNumber *string `json:"invoiceNumber,omitempty"`
-	ExpireBy *float32 `json:"expireBy,omitempty"`
+	ExpireBy *int32 `json:"expireBy,omitempty"`
 	ExpireOn *string `json:"expireOn,omitempty"`
 	LineItems []PaymentLinkResponseLineItemsInner `json:"lineItems,omitempty"`
 	ShortDescription *string `json:"shortDescription,omitempty"`
@@ -231,9 +231,9 @@ func (o *SecureUpdatePaymentLinkRequest) SetInvoiceNumber(v string) {
 }
 
 // GetExpireBy returns the ExpireBy field value if set, zero value otherwise.
-func (o *SecureUpdatePaymentLinkRequest) GetExpireBy() float32 {
+func (o *SecureUpdatePaymentLinkRequest) GetExpireBy() int32 {
 	if o == nil || IsNil(o.ExpireBy) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.ExpireBy
@@ -241,7 +241,7 @@ func (o *SecureUpdatePaymentLinkRequest) GetExpireBy() float32 {
 
 // GetExpireByOk returns a tuple with the ExpireBy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SecureUpdatePaymentLinkRequest) GetExpireByOk() (*float32, bool) {
+func (o *SecureUpdatePaymentLinkRequest) GetExpireByOk() (*int32, bool) {
 	if o == nil || IsNil(o.ExpireBy) {
 		return nil, false
 	}
@@ -257,8 +257,8 @@ func (o *SecureUpdatePaymentLinkRequest) HasExpireBy() bool {
 	return false
 }
 
-// SetExpireBy gets a reference to the given float32 and assigns it to the ExpireBy field.
-func (o *SecureUpdatePaymentLinkRequest) SetExpireBy(v float32) {
+// SetExpireBy gets a reference to the given int32 and assigns it to the ExpireBy field.
+func (o *SecureUpdatePaymentLinkRequest) SetExpireBy(v int32) {
 	o.ExpireBy = &v
 }
 

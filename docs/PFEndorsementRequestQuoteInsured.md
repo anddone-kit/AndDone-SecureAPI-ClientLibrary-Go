@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **IsCancellationWarningEnabled** | Pointer to **bool** | Indicates if cancellation warnings are enabled. | [optional] 
 **FaxNumber** | Pointer to **string** | This denotes the fax number. | [optional] 
 **EmailAddress** | Pointer to **string** | This denotes an alternate email address. | [optional] 
-**PFType** | Pointer to **string** | This denotes the PFType (enum or string depending on your definition). | [optional] 
+**PfType** | Pointer to **string** | This denotes the PFType (enum or string depending on your definition). | [optional] 
 **Address** | Pointer to [**PFEndorsementRequestQuoteInsuredAddress**](PFEndorsementRequestQuoteInsuredAddress.md) |  | [optional] 
 **HasDataChangeAgentCustomerNumber** | Pointer to **bool** |  | [optional] 
 **HasDataChangeName** | Pointer to **bool** |  | [optional] 
@@ -245,30 +245,30 @@ SetEmailAddress sets EmailAddress field to given value.
 
 HasEmailAddress returns a boolean if a field has been set.
 
-### GetPFType
+### GetPfType
 
-`func (o *PFEndorsementRequestQuoteInsured) GetPFType() string`
+`func (o *PFEndorsementRequestQuoteInsured) GetPfType() string`
 
-GetPFType returns the PFType field if non-nil, zero value otherwise.
+GetPfType returns the PfType field if non-nil, zero value otherwise.
 
-### GetPFTypeOk
+### GetPfTypeOk
 
-`func (o *PFEndorsementRequestQuoteInsured) GetPFTypeOk() (*string, bool)`
+`func (o *PFEndorsementRequestQuoteInsured) GetPfTypeOk() (*string, bool)`
 
-GetPFTypeOk returns a tuple with the PFType field if it's non-nil, zero value otherwise
+GetPfTypeOk returns a tuple with the PfType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetPFType
+### SetPfType
 
-`func (o *PFEndorsementRequestQuoteInsured) SetPFType(v string)`
+`func (o *PFEndorsementRequestQuoteInsured) SetPfType(v string)`
 
-SetPFType sets PFType field to given value.
+SetPfType sets PfType field to given value.
 
-### HasPFType
+### HasPfType
 
-`func (o *PFEndorsementRequestQuoteInsured) HasPFType() bool`
+`func (o *PFEndorsementRequestQuoteInsured) HasPfType() bool`
 
-HasPFType returns a boolean if a field has been set.
+HasPfType returns a boolean if a field has been set.
 
 ### GetAddress
 

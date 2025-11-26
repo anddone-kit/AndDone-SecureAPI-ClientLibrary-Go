@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **ExpireIn** | **int32** |  | 
 **ExpireInUnit** | **string** |  | 
 **ResponseType** | Pointer to **string** |  | [optional] 
-**Intent** | [**TokenLinkSecureRequestIntent**](TokenLinkSecureRequestIntent.md) |  | 
+**Intent** | [**PaymentIntentRequestIntent**](PaymentIntentRequestIntent.md) |  | 
 **CallbackParameters** | Pointer to [**PaymentLinkResponseCallbackParameters**](PaymentLinkResponseCallbackParameters.md) |  | [optional] 
 **Customers** | Pointer to [**[]TokenLinkSecureRequestCustomersInner**](TokenLinkSecureRequestCustomersInner.md) |  | [optional] 
 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewTokenLinkSecureRequest
 
-`func NewTokenLinkSecureRequest(title string, expireIn int32, expireInUnit string, intent TokenLinkSecureRequestIntent, ) *TokenLinkSecureRequest`
+`func NewTokenLinkSecureRequest(title string, expireIn int32, expireInUnit string, intent PaymentIntentRequestIntent, ) *TokenLinkSecureRequest`
 
 NewTokenLinkSecureRequest instantiates a new TokenLinkSecureRequest object
 This constructor will assign default values to properties that have it defined,
@@ -144,20 +144,20 @@ HasResponseType returns a boolean if a field has been set.
 
 ### GetIntent
 
-`func (o *TokenLinkSecureRequest) GetIntent() TokenLinkSecureRequestIntent`
+`func (o *TokenLinkSecureRequest) GetIntent() PaymentIntentRequestIntent`
 
 GetIntent returns the Intent field if non-nil, zero value otherwise.
 
 ### GetIntentOk
 
-`func (o *TokenLinkSecureRequest) GetIntentOk() (*TokenLinkSecureRequestIntent, bool)`
+`func (o *TokenLinkSecureRequest) GetIntentOk() (*PaymentIntentRequestIntent, bool)`
 
 GetIntentOk returns a tuple with the Intent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIntent
 
-`func (o *TokenLinkSecureRequest) SetIntent(v TokenLinkSecureRequestIntent)`
+`func (o *TokenLinkSecureRequest) SetIntent(v PaymentIntentRequestIntent)`
 
 SetIntent sets Intent field to given value.
 

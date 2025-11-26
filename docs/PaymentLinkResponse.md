@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **ExpireInUnit** | Pointer to **string** |  | [optional] 
 **ExpireOn** | Pointer to **string** |  | [optional] 
 **Payments** | Pointer to [**[]PaymentLinkResponsePaymentsInner**](PaymentLinkResponsePaymentsInner.md) |  | [optional] 
-**NoOfPaymentMade** | Pointer to **float32** |  | [optional] 
+**NoOfPaymentMade** | Pointer to **int32** |  | [optional] 
 **TotalPaidAmount** | Pointer to **float32** |  | [optional] 
 **LinkStatus** | Pointer to **string** |  | [optional] 
 **InvoiceNumber** | Pointer to **string** |  | [optional] 
@@ -342,20 +342,20 @@ HasPayments returns a boolean if a field has been set.
 
 ### GetNoOfPaymentMade
 
-`func (o *PaymentLinkResponse) GetNoOfPaymentMade() float32`
+`func (o *PaymentLinkResponse) GetNoOfPaymentMade() int32`
 
 GetNoOfPaymentMade returns the NoOfPaymentMade field if non-nil, zero value otherwise.
 
 ### GetNoOfPaymentMadeOk
 
-`func (o *PaymentLinkResponse) GetNoOfPaymentMadeOk() (*float32, bool)`
+`func (o *PaymentLinkResponse) GetNoOfPaymentMadeOk() (*int32, bool)`
 
 GetNoOfPaymentMadeOk returns a tuple with the NoOfPaymentMade field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNoOfPaymentMade
 
-`func (o *PaymentLinkResponse) SetNoOfPaymentMade(v float32)`
+`func (o *PaymentLinkResponse) SetNoOfPaymentMade(v int32)`
 
 SetNoOfPaymentMade sets NoOfPaymentMade field to given value.
 

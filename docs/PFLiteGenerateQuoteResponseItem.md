@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**QuoteKey** | Pointer to **float32** |  | [optional] 
+**QuoteKey** | Pointer to **int32** |  | [optional] 
 **Premium** | Pointer to **float32** |  | [optional] 
 **DownAmount** | Pointer to **float32** |  | [optional] 
 **AmountFinanced** | Pointer to **float32** |  | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **Apr** | Pointer to **float32** |  | [optional] 
 **Installments** | Pointer to **int32** |  | [optional] 
 **BatchId** | Pointer to **string** |  | [optional] 
-**PaymentsRetained** | Pointer to **float32** |  | [optional] 
+**PaymentsRetained** | Pointer to **int32** |  | [optional] 
 **PaymentRetainedAmount** | Pointer to **float32** |  | [optional] 
 **UnsignedPFAUrl** | Pointer to **string** |  | [optional] 
 **RetailAgentRegisterLoginURL** | Pointer to **string** |  | [optional] 
@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **Errors** | Pointer to **string** |  | [optional] 
 **Pfa** | Pointer to **string** |  | [optional] 
 **ElectronicSignatureURL** | Pointer to **string** |  | [optional] 
+**OfferAutoPay** | Pointer to **bool** |  | [optional] 
 
 ## Methods
 
@@ -46,20 +47,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetQuoteKey
 
-`func (o *PFLiteGenerateQuoteResponseItem) GetQuoteKey() float32`
+`func (o *PFLiteGenerateQuoteResponseItem) GetQuoteKey() int32`
 
 GetQuoteKey returns the QuoteKey field if non-nil, zero value otherwise.
 
 ### GetQuoteKeyOk
 
-`func (o *PFLiteGenerateQuoteResponseItem) GetQuoteKeyOk() (*float32, bool)`
+`func (o *PFLiteGenerateQuoteResponseItem) GetQuoteKeyOk() (*int32, bool)`
 
 GetQuoteKeyOk returns a tuple with the QuoteKey field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuoteKey
 
-`func (o *PFLiteGenerateQuoteResponseItem) SetQuoteKey(v float32)`
+`func (o *PFLiteGenerateQuoteResponseItem) SetQuoteKey(v int32)`
 
 SetQuoteKey sets QuoteKey field to given value.
 
@@ -346,20 +347,20 @@ HasBatchId returns a boolean if a field has been set.
 
 ### GetPaymentsRetained
 
-`func (o *PFLiteGenerateQuoteResponseItem) GetPaymentsRetained() float32`
+`func (o *PFLiteGenerateQuoteResponseItem) GetPaymentsRetained() int32`
 
 GetPaymentsRetained returns the PaymentsRetained field if non-nil, zero value otherwise.
 
 ### GetPaymentsRetainedOk
 
-`func (o *PFLiteGenerateQuoteResponseItem) GetPaymentsRetainedOk() (*float32, bool)`
+`func (o *PFLiteGenerateQuoteResponseItem) GetPaymentsRetainedOk() (*int32, bool)`
 
 GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPaymentsRetained
 
-`func (o *PFLiteGenerateQuoteResponseItem) SetPaymentsRetained(v float32)`
+`func (o *PFLiteGenerateQuoteResponseItem) SetPaymentsRetained(v int32)`
 
 SetPaymentsRetained sets PaymentsRetained field to given value.
 
@@ -543,6 +544,31 @@ SetElectronicSignatureURL sets ElectronicSignatureURL field to given value.
 `func (o *PFLiteGenerateQuoteResponseItem) HasElectronicSignatureURL() bool`
 
 HasElectronicSignatureURL returns a boolean if a field has been set.
+
+### GetOfferAutoPay
+
+`func (o *PFLiteGenerateQuoteResponseItem) GetOfferAutoPay() bool`
+
+GetOfferAutoPay returns the OfferAutoPay field if non-nil, zero value otherwise.
+
+### GetOfferAutoPayOk
+
+`func (o *PFLiteGenerateQuoteResponseItem) GetOfferAutoPayOk() (*bool, bool)`
+
+GetOfferAutoPayOk returns a tuple with the OfferAutoPay field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOfferAutoPay
+
+`func (o *PFLiteGenerateQuoteResponseItem) SetOfferAutoPay(v bool)`
+
+SetOfferAutoPay sets OfferAutoPay field to given value.
+
+### HasOfferAutoPay
+
+`func (o *PFLiteGenerateQuoteResponseItem) HasOfferAutoPay() bool`
+
+HasOfferAutoPay returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

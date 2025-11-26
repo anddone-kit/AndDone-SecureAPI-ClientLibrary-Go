@@ -20,35 +20,35 @@ var _ MappedNullable = &PFEndorsementRequestQuoteInsured{}
 // PFEndorsementRequestQuoteInsured struct for PFEndorsementRequestQuoteInsured
 type PFEndorsementRequestQuoteInsured struct {
 	// This denotes the Agent Customer Number.
-	AgentCustomerNumber *string `json:"AgentCustomerNumber,omitempty"`
+	AgentCustomerNumber *string `json:"agentCustomerNumber,omitempty"`
 	// This denotes the email.
-	Email *string `json:"Email,omitempty"`
+	Email *string `json:"email,omitempty"`
 	// This denotes the care of.
-	CareOf *string `json:"CareOf,omitempty"`
+	CareOf *string `json:"careOf,omitempty"`
 	// This denotes a unique identifier for the insured.
-	UniqueID *string `json:"UniqueID,omitempty"`
+	UniqueID *string `json:"uniqueID,omitempty"`
 	// This denotes the mobile phone number.
-	MobilePhoneNumber *string `json:"MobilePhoneNumber,omitempty"`
+	MobilePhoneNumber *string `json:"mobilePhoneNumber,omitempty"`
 	// Indicates if cancellation warnings are enabled.
-	IsCancellationWarningEnabled *bool `json:"IsCancellationWarningEnabled,omitempty"`
+	IsCancellationWarningEnabled *bool `json:"isCancellationWarningEnabled,omitempty"`
 	// This denotes the fax number.
-	FaxNumber *string `json:"FaxNumber,omitempty"`
+	FaxNumber *string `json:"faxNumber,omitempty"`
 	// This denotes an alternate email address.
-	EmailAddress *string `json:"EmailAddress,omitempty"`
+	EmailAddress *string `json:"emailAddress,omitempty"`
 	// This denotes the PFType (enum or string depending on your definition).
-	PFType *string `json:"PFType,omitempty"`
-	Address *PFEndorsementRequestQuoteInsuredAddress `json:"Address,omitempty"`
-	HasDataChangeAgentCustomerNumber *bool `json:"HasDataChangeAgentCustomerNumber,omitempty"`
-	HasDataChangeName *bool `json:"HasDataChangeName,omitempty"`
-	HasDataChangeAddress1 *bool `json:"HasDataChangeAddress1,omitempty"`
-	HasDataChangeAddress2 *bool `json:"HasDataChangeAddress2,omitempty"`
-	HasDataChangeCity *bool `json:"HasDataChangeCity,omitempty"`
-	HasDataChangeState *bool `json:"HasDataChangeState,omitempty"`
-	HasDataChangeZip *bool `json:"HasDataChangeZip,omitempty"`
-	HasDataChangePhone *bool `json:"HasDataChangePhone,omitempty"`
-	HasDataChangeEmail *bool `json:"HasDataChangeEmail,omitempty"`
-	HasDataChangeCareOf *bool `json:"HasDataChangeCareOf,omitempty"`
-	HasDataChangeInsured *bool `json:"HasDataChangeInsured,omitempty"`
+	PfType *string `json:"pfType,omitempty"`
+	Address *PFEndorsementRequestQuoteInsuredAddress `json:"address,omitempty"`
+	HasDataChangeAgentCustomerNumber *bool `json:"hasDataChangeAgentCustomerNumber,omitempty"`
+	HasDataChangeName *bool `json:"hasDataChangeName,omitempty"`
+	HasDataChangeAddress1 *bool `json:"hasDataChangeAddress1,omitempty"`
+	HasDataChangeAddress2 *bool `json:"hasDataChangeAddress2,omitempty"`
+	HasDataChangeCity *bool `json:"hasDataChangeCity,omitempty"`
+	HasDataChangeState *bool `json:"hasDataChangeState,omitempty"`
+	HasDataChangeZip *bool `json:"hasDataChangeZip,omitempty"`
+	HasDataChangePhone *bool `json:"hasDataChangePhone,omitempty"`
+	HasDataChangeEmail *bool `json:"hasDataChangeEmail,omitempty"`
+	HasDataChangeCareOf *bool `json:"hasDataChangeCareOf,omitempty"`
+	HasDataChangeInsured *bool `json:"hasDataChangeInsured,omitempty"`
 }
 
 // NewPFEndorsementRequestQuoteInsured instantiates a new PFEndorsementRequestQuoteInsured object
@@ -324,36 +324,36 @@ func (o *PFEndorsementRequestQuoteInsured) SetEmailAddress(v string) {
 	o.EmailAddress = &v
 }
 
-// GetPFType returns the PFType field value if set, zero value otherwise.
-func (o *PFEndorsementRequestQuoteInsured) GetPFType() string {
-	if o == nil || IsNil(o.PFType) {
+// GetPfType returns the PfType field value if set, zero value otherwise.
+func (o *PFEndorsementRequestQuoteInsured) GetPfType() string {
+	if o == nil || IsNil(o.PfType) {
 		var ret string
 		return ret
 	}
-	return *o.PFType
+	return *o.PfType
 }
 
-// GetPFTypeOk returns a tuple with the PFType field value if set, nil otherwise
+// GetPfTypeOk returns a tuple with the PfType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuoteInsured) GetPFTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.PFType) {
+func (o *PFEndorsementRequestQuoteInsured) GetPfTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.PfType) {
 		return nil, false
 	}
-	return o.PFType, true
+	return o.PfType, true
 }
 
-// HasPFType returns a boolean if a field has been set.
-func (o *PFEndorsementRequestQuoteInsured) HasPFType() bool {
-	if o != nil && !IsNil(o.PFType) {
+// HasPfType returns a boolean if a field has been set.
+func (o *PFEndorsementRequestQuoteInsured) HasPfType() bool {
+	if o != nil && !IsNil(o.PfType) {
 		return true
 	}
 
 	return false
 }
 
-// SetPFType gets a reference to the given string and assigns it to the PFType field.
-func (o *PFEndorsementRequestQuoteInsured) SetPFType(v string) {
-	o.PFType = &v
+// SetPfType gets a reference to the given string and assigns it to the PfType field.
+func (o *PFEndorsementRequestQuoteInsured) SetPfType(v string) {
+	o.PfType = &v
 }
 
 // GetAddress returns the Address field value if set, zero value otherwise.
@@ -751,67 +751,67 @@ func (o PFEndorsementRequestQuoteInsured) MarshalJSON() ([]byte, error) {
 func (o PFEndorsementRequestQuoteInsured) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AgentCustomerNumber) {
-		toSerialize["AgentCustomerNumber"] = o.AgentCustomerNumber
+		toSerialize["agentCustomerNumber"] = o.AgentCustomerNumber
 	}
 	if !IsNil(o.Email) {
-		toSerialize["Email"] = o.Email
+		toSerialize["email"] = o.Email
 	}
 	if !IsNil(o.CareOf) {
-		toSerialize["CareOf"] = o.CareOf
+		toSerialize["careOf"] = o.CareOf
 	}
 	if !IsNil(o.UniqueID) {
-		toSerialize["UniqueID"] = o.UniqueID
+		toSerialize["uniqueID"] = o.UniqueID
 	}
 	if !IsNil(o.MobilePhoneNumber) {
-		toSerialize["MobilePhoneNumber"] = o.MobilePhoneNumber
+		toSerialize["mobilePhoneNumber"] = o.MobilePhoneNumber
 	}
 	if !IsNil(o.IsCancellationWarningEnabled) {
-		toSerialize["IsCancellationWarningEnabled"] = o.IsCancellationWarningEnabled
+		toSerialize["isCancellationWarningEnabled"] = o.IsCancellationWarningEnabled
 	}
 	if !IsNil(o.FaxNumber) {
-		toSerialize["FaxNumber"] = o.FaxNumber
+		toSerialize["faxNumber"] = o.FaxNumber
 	}
 	if !IsNil(o.EmailAddress) {
-		toSerialize["EmailAddress"] = o.EmailAddress
+		toSerialize["emailAddress"] = o.EmailAddress
 	}
-	if !IsNil(o.PFType) {
-		toSerialize["PFType"] = o.PFType
+	if !IsNil(o.PfType) {
+		toSerialize["pfType"] = o.PfType
 	}
 	if !IsNil(o.Address) {
-		toSerialize["Address"] = o.Address
+		toSerialize["address"] = o.Address
 	}
 	if !IsNil(o.HasDataChangeAgentCustomerNumber) {
-		toSerialize["HasDataChangeAgentCustomerNumber"] = o.HasDataChangeAgentCustomerNumber
+		toSerialize["hasDataChangeAgentCustomerNumber"] = o.HasDataChangeAgentCustomerNumber
 	}
 	if !IsNil(o.HasDataChangeName) {
-		toSerialize["HasDataChangeName"] = o.HasDataChangeName
+		toSerialize["hasDataChangeName"] = o.HasDataChangeName
 	}
 	if !IsNil(o.HasDataChangeAddress1) {
-		toSerialize["HasDataChangeAddress1"] = o.HasDataChangeAddress1
+		toSerialize["hasDataChangeAddress1"] = o.HasDataChangeAddress1
 	}
 	if !IsNil(o.HasDataChangeAddress2) {
-		toSerialize["HasDataChangeAddress2"] = o.HasDataChangeAddress2
+		toSerialize["hasDataChangeAddress2"] = o.HasDataChangeAddress2
 	}
 	if !IsNil(o.HasDataChangeCity) {
-		toSerialize["HasDataChangeCity"] = o.HasDataChangeCity
+		toSerialize["hasDataChangeCity"] = o.HasDataChangeCity
 	}
 	if !IsNil(o.HasDataChangeState) {
-		toSerialize["HasDataChangeState"] = o.HasDataChangeState
+		toSerialize["hasDataChangeState"] = o.HasDataChangeState
 	}
 	if !IsNil(o.HasDataChangeZip) {
-		toSerialize["HasDataChangeZip"] = o.HasDataChangeZip
+		toSerialize["hasDataChangeZip"] = o.HasDataChangeZip
 	}
 	if !IsNil(o.HasDataChangePhone) {
-		toSerialize["HasDataChangePhone"] = o.HasDataChangePhone
+		toSerialize["hasDataChangePhone"] = o.HasDataChangePhone
 	}
 	if !IsNil(o.HasDataChangeEmail) {
-		toSerialize["HasDataChangeEmail"] = o.HasDataChangeEmail
+		toSerialize["hasDataChangeEmail"] = o.HasDataChangeEmail
 	}
 	if !IsNil(o.HasDataChangeCareOf) {
-		toSerialize["HasDataChangeCareOf"] = o.HasDataChangeCareOf
+		toSerialize["hasDataChangeCareOf"] = o.HasDataChangeCareOf
 	}
 	if !IsNil(o.HasDataChangeInsured) {
-		toSerialize["HasDataChangeInsured"] = o.HasDataChangeInsured
+		toSerialize["hasDataChangeInsured"] = o.HasDataChangeInsured
 	}
 	return toSerialize, nil
 }

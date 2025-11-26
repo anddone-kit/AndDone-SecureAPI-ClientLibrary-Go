@@ -138,34 +138,6 @@ func (a *SecurePaymentBatchingAPIService) SecureBatchesDetailsPostExecute(r ApiS
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.securePaymentBatchDetailsRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -317,34 +289,6 @@ func (a *SecurePaymentBatchingAPIService) SecureBatchesExecutePostExecute(r ApiS
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.secureBatchExecuteRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -380,8 +324,8 @@ type ApiSecureBatchesPostRequest struct {
 	xAppKey *string
 	xVersion *float32
 	origin *string
-	startRow *float32
-	pageSize *float32
+	startRow *int32
+	pageSize *int32
 	sortField *string
 	asc *bool
 }
@@ -411,13 +355,13 @@ func (r ApiSecureBatchesPostRequest) Origin(origin string) ApiSecureBatchesPostR
 }
 
 // Set StartRow
-func (r ApiSecureBatchesPostRequest) StartRow(startRow float32) ApiSecureBatchesPostRequest {
+func (r ApiSecureBatchesPostRequest) StartRow(startRow int32) ApiSecureBatchesPostRequest {
 	r.startRow = &startRow
 	return r
 }
 
 // Set PageSize
-func (r ApiSecureBatchesPostRequest) PageSize(pageSize float32) ApiSecureBatchesPostRequest {
+func (r ApiSecureBatchesPostRequest) PageSize(pageSize int32) ApiSecureBatchesPostRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -517,34 +461,6 @@ func (a *SecurePaymentBatchingAPIService) SecureBatchesPostExecute(r ApiSecureBa
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-app-key", r.xAppKey, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-version", r.xVersion, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -698,34 +614,6 @@ func (a *SecurePaymentBatchingAPIService) SecureBatchesTimelinesPostExecute(r Ap
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.securePaymentBatchDetailsRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -877,34 +765,6 @@ func (a *SecurePaymentBatchingAPIService) SecureBatchesTransactionsCancelPostExe
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.paymentBatchCancellationRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err

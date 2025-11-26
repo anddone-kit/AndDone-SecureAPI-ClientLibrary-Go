@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TotalRowCount** | Pointer to **float32** |  | [optional] 
+**TotalRowCount** | Pointer to **int32** |  | [optional] 
 **Data** | Pointer to [**[]TransactionPaymentResponseRefundTransactionsDataInner**](TransactionPaymentResponseRefundTransactionsDataInner.md) |  | [optional] 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetTotalRowCount
 
-`func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCount() float32`
+`func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCount() int32`
 
 GetTotalRowCount returns the TotalRowCount field if non-nil, zero value otherwise.
 
 ### GetTotalRowCountOk
 
-`func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCountOk() (*float32, bool)`
+`func (o *TransactionPaymentResponseRefundTransactions) GetTotalRowCountOk() (*int32, bool)`
 
 GetTotalRowCountOk returns a tuple with the TotalRowCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalRowCount
 
-`func (o *TransactionPaymentResponseRefundTransactions) SetTotalRowCount(v float32)`
+`func (o *TransactionPaymentResponseRefundTransactions) SetTotalRowCount(v int32)`
 
 SetTotalRowCount sets TotalRowCount field to given value.
 

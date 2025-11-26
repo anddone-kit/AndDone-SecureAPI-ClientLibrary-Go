@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **PaymentDescription** | Pointer to **string** |  | [optional] 
 **Customers** | Pointer to [**[]PaymentLinkResponseCustomersInner**](PaymentLinkResponseCustomersInner.md) |  | [optional] 
 **InvoiceNumber** | Pointer to **string** |  | [optional] 
-**ExpireBy** | Pointer to **float32** |  | [optional] 
+**ExpireBy** | Pointer to **int32** |  | [optional] 
 **ExpireOn** | Pointer to **string** |  | [optional] 
 **LineItems** | Pointer to [**[]PaymentLinkResponseLineItemsInner**](PaymentLinkResponseLineItemsInner.md) |  | [optional] 
 **ShortDescription** | Pointer to **string** |  | [optional] 
@@ -183,20 +183,20 @@ HasInvoiceNumber returns a boolean if a field has been set.
 
 ### GetExpireBy
 
-`func (o *SecureUpdatePaymentLinkRequest) GetExpireBy() float32`
+`func (o *SecureUpdatePaymentLinkRequest) GetExpireBy() int32`
 
 GetExpireBy returns the ExpireBy field if non-nil, zero value otherwise.
 
 ### GetExpireByOk
 
-`func (o *SecureUpdatePaymentLinkRequest) GetExpireByOk() (*float32, bool)`
+`func (o *SecureUpdatePaymentLinkRequest) GetExpireByOk() (*int32, bool)`
 
 GetExpireByOk returns a tuple with the ExpireBy field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExpireBy
 
-`func (o *SecureUpdatePaymentLinkRequest) SetExpireBy(v float32)`
+`func (o *SecureUpdatePaymentLinkRequest) SetExpireBy(v int32)`
 
 SetExpireBy sets ExpireBy field to given value.
 

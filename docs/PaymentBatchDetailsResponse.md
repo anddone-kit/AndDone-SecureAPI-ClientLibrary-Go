@@ -17,14 +17,14 @@ Name | Type | Description | Notes
 **CreatedBy** | Pointer to **string** |  | [optional] 
 **ModifiedOn** | Pointer to **string** |  | [optional] 
 **ModifiedBy** | Pointer to **string** |  | [optional] 
-**CaptureCount** | Pointer to **float32** |  | [optional] 
+**CaptureCount** | Pointer to **int32** |  | [optional] 
 **CaptureAmount** | Pointer to **float32** |  | [optional] 
-**VoidedCount** | Pointer to **float32** |  | [optional] 
+**VoidedCount** | Pointer to **int32** |  | [optional] 
 **VoidedAmount** | Pointer to **float32** |  | [optional] 
 **TotalLiveAmount** | Pointer to **float32** |  | [optional] 
-**RefundedCount** | Pointer to **float32** |  | [optional] 
+**RefundedCount** | Pointer to **int32** |  | [optional] 
 **RefundedAmount** | Pointer to **float32** |  | [optional] 
-**ChargebackCount** | Pointer to **float32** |  | [optional] 
+**ChargebackCount** | Pointer to **int32** |  | [optional] 
 **ChargebackAmount** | Pointer to **float32** |  | [optional] 
 **TransactionDetails** | Pointer to [**[]PaymentBatchDetailsResponseTransactionDetailsInner**](PaymentBatchDetailsResponseTransactionDetailsInner.md) |  | [optional] 
 
@@ -374,20 +374,20 @@ HasModifiedBy returns a boolean if a field has been set.
 
 ### GetCaptureCount
 
-`func (o *PaymentBatchDetailsResponse) GetCaptureCount() float32`
+`func (o *PaymentBatchDetailsResponse) GetCaptureCount() int32`
 
 GetCaptureCount returns the CaptureCount field if non-nil, zero value otherwise.
 
 ### GetCaptureCountOk
 
-`func (o *PaymentBatchDetailsResponse) GetCaptureCountOk() (*float32, bool)`
+`func (o *PaymentBatchDetailsResponse) GetCaptureCountOk() (*int32, bool)`
 
 GetCaptureCountOk returns a tuple with the CaptureCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCaptureCount
 
-`func (o *PaymentBatchDetailsResponse) SetCaptureCount(v float32)`
+`func (o *PaymentBatchDetailsResponse) SetCaptureCount(v int32)`
 
 SetCaptureCount sets CaptureCount field to given value.
 
@@ -424,20 +424,20 @@ HasCaptureAmount returns a boolean if a field has been set.
 
 ### GetVoidedCount
 
-`func (o *PaymentBatchDetailsResponse) GetVoidedCount() float32`
+`func (o *PaymentBatchDetailsResponse) GetVoidedCount() int32`
 
 GetVoidedCount returns the VoidedCount field if non-nil, zero value otherwise.
 
 ### GetVoidedCountOk
 
-`func (o *PaymentBatchDetailsResponse) GetVoidedCountOk() (*float32, bool)`
+`func (o *PaymentBatchDetailsResponse) GetVoidedCountOk() (*int32, bool)`
 
 GetVoidedCountOk returns a tuple with the VoidedCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVoidedCount
 
-`func (o *PaymentBatchDetailsResponse) SetVoidedCount(v float32)`
+`func (o *PaymentBatchDetailsResponse) SetVoidedCount(v int32)`
 
 SetVoidedCount sets VoidedCount field to given value.
 
@@ -499,20 +499,20 @@ HasTotalLiveAmount returns a boolean if a field has been set.
 
 ### GetRefundedCount
 
-`func (o *PaymentBatchDetailsResponse) GetRefundedCount() float32`
+`func (o *PaymentBatchDetailsResponse) GetRefundedCount() int32`
 
 GetRefundedCount returns the RefundedCount field if non-nil, zero value otherwise.
 
 ### GetRefundedCountOk
 
-`func (o *PaymentBatchDetailsResponse) GetRefundedCountOk() (*float32, bool)`
+`func (o *PaymentBatchDetailsResponse) GetRefundedCountOk() (*int32, bool)`
 
 GetRefundedCountOk returns a tuple with the RefundedCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRefundedCount
 
-`func (o *PaymentBatchDetailsResponse) SetRefundedCount(v float32)`
+`func (o *PaymentBatchDetailsResponse) SetRefundedCount(v int32)`
 
 SetRefundedCount sets RefundedCount field to given value.
 
@@ -549,20 +549,20 @@ HasRefundedAmount returns a boolean if a field has been set.
 
 ### GetChargebackCount
 
-`func (o *PaymentBatchDetailsResponse) GetChargebackCount() float32`
+`func (o *PaymentBatchDetailsResponse) GetChargebackCount() int32`
 
 GetChargebackCount returns the ChargebackCount field if non-nil, zero value otherwise.
 
 ### GetChargebackCountOk
 
-`func (o *PaymentBatchDetailsResponse) GetChargebackCountOk() (*float32, bool)`
+`func (o *PaymentBatchDetailsResponse) GetChargebackCountOk() (*int32, bool)`
 
 GetChargebackCountOk returns a tuple with the ChargebackCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetChargebackCount
 
-`func (o *PaymentBatchDetailsResponse) SetChargebackCount(v float32)`
+`func (o *PaymentBatchDetailsResponse) SetChargebackCount(v int32)`
 
 SetChargebackCount sets ChargebackCount field to given value.
 

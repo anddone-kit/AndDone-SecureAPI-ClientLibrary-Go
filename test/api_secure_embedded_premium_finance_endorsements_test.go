@@ -11,22 +11,58 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
+
+type Key struct {
+	XApiKey  string  `json:"xApiKey"`
+	XAppKey  string  `json:"xAppKey"`
+	XVersion float32 `json:"xVersion"`
+	Origin   string  `json:"origin"`
+}
 
 func Test_openapi_SecureEmbeddedPremiumFinanceEndorsementsAPIService(t *testing.T) {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecureEmbeddedPremiumFinanceEndorsementsAPIService SecureEpfEndorsementsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfEndorsementsPost(context.Background()).Execute()
+		isCommercial := true
+
+		var request openapiclient.PFCheckEndorsementsRequest
+		request.AccountNumber = "240856"
+		request.IsCommercial = &isCommercial
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfEndorsementsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFCheckEndorsementsRequest(request)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfEndorsementsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,9 +72,23 @@ func Test_openapi_SecureEmbeddedPremiumFinanceEndorsementsAPIService(t *testing.
 
 	t.Run("Test SecureEmbeddedPremiumFinanceEndorsementsAPIService SecureEpfQuoteEndorsementBookingPut", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementBookingPut(context.Background()).Execute()
+		var quoteKey int32 = 28283514
+		merchantToken := keys.XAppKey
+
+		var request openapiclient.PFQuoteBookingRequest
+		request.QuoteKey = quoteKey
+		request.MerchantToken = &merchantToken
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementBookingPut(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFQuoteBookingRequest(request)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementBookingPutExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -48,9 +98,69 @@ func Test_openapi_SecureEmbeddedPremiumFinanceEndorsementsAPIService(t *testing.
 
 	t.Run("Test SecureEmbeddedPremiumFinanceEndorsementsAPIService SecureEpfQuoteEndorsementPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementPost(context.Background()).Execute()
+		merchantReference := "Go Test 1"
+		accountNumber := "240820"
+
+		policyId := "11419680"
+		coverage := "FIRE"
+
+		uniqueId := "1733"
+		address := "string"
+
+		agentCustomerNumber := "Suyash"
+		name := "Sam"
+		address1 := "1055 Broadway"
+		city := "Kansas City"
+		state := "MO"
+		zip := "64105"
+
+		email := "dylan.smith@fmkagency.com"
+
+		var request openapiclient.PFEndorsementRequest
+		request.Quote = openapiclient.PFEndorsementRequestQuote{
+			MerchantReference: merchantReference,
+			AccountNumber:     &accountNumber,
+			AgreementId:       "7819615",
+			Policies: []openapiclient.PFEndorsementRequestQuotePoliciesInner{
+				{
+					PolicyId:       &policyId,
+					Premium:        40000.0,
+					EffectiveDate:  "2024-10-30T05:39:43.181Z",
+					ExpirationDate: "2025-10-30T05:39:43.181Z",
+					Coverage:       &coverage,
+					Company: &openapiclient.PFEndorsementRequestQuotePoliciesInnerCompany{
+						UniqueID: &uniqueId,
+						Name:     "Bankers Standard Insurance Co",
+						Address1: &address,
+						City:     &address,
+						State:    &address,
+						Zip:      &address,
+					},
+				},
+			},
+			Insured: &openapiclient.PFEndorsementRequestQuoteInsured{
+				AgentCustomerNumber: &agentCustomerNumber,
+				Email:               &email,
+				Address: &openapiclient.PFEndorsementRequestQuoteInsuredAddress{
+					Name:     &name,
+					Address1: &address1,
+					City:     &city,
+					State:    &state,
+					Zip:      &zip,
+				},
+			},
+		}
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFEndorsementRequest(request)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

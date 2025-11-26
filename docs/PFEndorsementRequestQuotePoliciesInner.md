@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PolicyId** | Pointer to **string** | This denotes the policy identifier. | [optional] 
+**PolicyId** | Pointer to **int32** | This denotes the policy identifier. | [optional] 
 **Premium** | **float32** | This denotes the premium amount. | 
 **Down** | Pointer to **float32** | This denotes the down amount. | [optional] 
 **DownPercent** | Pointer to **float32** | This denotes the down percentage. | [optional] 
@@ -50,20 +50,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetPolicyId
 
-`func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyId() string`
+`func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyId() int32`
 
 GetPolicyId returns the PolicyId field if non-nil, zero value otherwise.
 
 ### GetPolicyIdOk
 
-`func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyIdOk() (*string, bool)`
+`func (o *PFEndorsementRequestQuotePoliciesInner) GetPolicyIdOk() (*int32, bool)`
 
 GetPolicyIdOk returns a tuple with the PolicyId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPolicyId
 
-`func (o *PFEndorsementRequestQuotePoliciesInner) SetPolicyId(v string)`
+`func (o *PFEndorsementRequestQuotePoliciesInner) SetPolicyId(v int32)`
 
 SetPolicyId sets PolicyId field to given value.
 

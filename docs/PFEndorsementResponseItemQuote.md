@@ -5,18 +5,18 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Pfa** | Pointer to **string** |  | [optional] 
-**QuoteKey** | Pointer to **float32** |  | [optional] 
+**QuoteKey** | Pointer to **int32** |  | [optional] 
 **Premium** | Pointer to **float32** |  | [optional] 
 **DownAmount** | Pointer to **float32** |  | [optional] 
 **AmountFinanced** | Pointer to **float32** |  | [optional] 
 **FinanceCharge** | Pointer to **float32** |  | [optional] 
 **TotalPayments** | Pointer to **float32** |  | [optional] 
 **PaymentAmount** | Pointer to **float32** |  | [optional] 
-**DocStamp** | Pointer to **float32** |  | [optional] 
+**DocStamp** | Pointer to **int32** |  | [optional] 
 **FirstDueDate** | Pointer to **string** |  | [optional] 
 **Apr** | Pointer to **float32** |  | [optional] 
 **Installments** | Pointer to **int32** |  | [optional] 
-**PaymentsRetained** | Pointer to **float32** |  | [optional] 
+**PaymentsRetained** | Pointer to **int32** |  | [optional] 
 **PaymentRetainedAmount** | Pointer to **float32** |  | [optional] 
 **ESignResult** | Pointer to [**PFEndorsementResponseItemQuoteESignResult**](PFEndorsementResponseItemQuoteESignResult.md) |  | [optional] 
 **IsDownPaymentRequired** | Pointer to **bool** |  | [optional] 
@@ -69,20 +69,20 @@ HasPfa returns a boolean if a field has been set.
 
 ### GetQuoteKey
 
-`func (o *PFEndorsementResponseItemQuote) GetQuoteKey() float32`
+`func (o *PFEndorsementResponseItemQuote) GetQuoteKey() int32`
 
 GetQuoteKey returns the QuoteKey field if non-nil, zero value otherwise.
 
 ### GetQuoteKeyOk
 
-`func (o *PFEndorsementResponseItemQuote) GetQuoteKeyOk() (*float32, bool)`
+`func (o *PFEndorsementResponseItemQuote) GetQuoteKeyOk() (*int32, bool)`
 
 GetQuoteKeyOk returns a tuple with the QuoteKey field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuoteKey
 
-`func (o *PFEndorsementResponseItemQuote) SetQuoteKey(v float32)`
+`func (o *PFEndorsementResponseItemQuote) SetQuoteKey(v int32)`
 
 SetQuoteKey sets QuoteKey field to given value.
 
@@ -244,20 +244,20 @@ HasPaymentAmount returns a boolean if a field has been set.
 
 ### GetDocStamp
 
-`func (o *PFEndorsementResponseItemQuote) GetDocStamp() float32`
+`func (o *PFEndorsementResponseItemQuote) GetDocStamp() int32`
 
 GetDocStamp returns the DocStamp field if non-nil, zero value otherwise.
 
 ### GetDocStampOk
 
-`func (o *PFEndorsementResponseItemQuote) GetDocStampOk() (*float32, bool)`
+`func (o *PFEndorsementResponseItemQuote) GetDocStampOk() (*int32, bool)`
 
 GetDocStampOk returns a tuple with the DocStamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDocStamp
 
-`func (o *PFEndorsementResponseItemQuote) SetDocStamp(v float32)`
+`func (o *PFEndorsementResponseItemQuote) SetDocStamp(v int32)`
 
 SetDocStamp sets DocStamp field to given value.
 
@@ -344,20 +344,20 @@ HasInstallments returns a boolean if a field has been set.
 
 ### GetPaymentsRetained
 
-`func (o *PFEndorsementResponseItemQuote) GetPaymentsRetained() float32`
+`func (o *PFEndorsementResponseItemQuote) GetPaymentsRetained() int32`
 
 GetPaymentsRetained returns the PaymentsRetained field if non-nil, zero value otherwise.
 
 ### GetPaymentsRetainedOk
 
-`func (o *PFEndorsementResponseItemQuote) GetPaymentsRetainedOk() (*float32, bool)`
+`func (o *PFEndorsementResponseItemQuote) GetPaymentsRetainedOk() (*int32, bool)`
 
 GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPaymentsRetained
 
-`func (o *PFEndorsementResponseItemQuote) SetPaymentsRetained(v float32)`
+`func (o *PFEndorsementResponseItemQuote) SetPaymentsRetained(v int32)`
 
 SetPaymentsRetained sets PaymentsRetained field to given value.
 

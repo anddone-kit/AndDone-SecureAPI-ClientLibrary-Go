@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecureRefundsAPIService(t *testing.T) {
@@ -22,11 +27,34 @@ func Test_openapi_SecureRefundsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecureRefundsAPIService SecureRefundsEligibilityPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureRefundsAPI.SecureRefundsEligibilityPost(context.Background()).Execute()
+		transactionId := "c5ffedc0-d42e-439e-9efa-526528937e98"
+
+		var request openapiclient.TransactionRefundEligibilityRequest
+		request.TransactionId = transactionId
+
+		ctx := apiClient.SecureRefundsAPI.SecureRefundsEligibilityPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.TransactionRefundEligibilityRequest(request)
+
+		resp, httpRes, err := apiClient.SecureRefundsAPI.SecureRefundsEligibilityPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,9 +64,29 @@ func Test_openapi_SecureRefundsAPIService(t *testing.T) {
 
 	t.Run("Test SecureRefundsAPIService SecureRefundsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureRefundsAPI.SecureRefundsPost(context.Background()).Execute()
+		transactionId := "c5ffedc0-d42e-439e-9efa-526528937e98"
+		var refundAmount float32 = 92.78
+		refundType := "1"
+		refundDetail := "Refund down payment amount."
+		refundReason := "Incorrect amount charged."
+
+		var request openapiclient.SecureTransactionRefundRequest
+		request.TransactionId = transactionId
+		request.RefundAmount = refundAmount
+		request.RefundType = refundType
+		request.RefundDetail = refundDetail
+		request.RefundReason = refundReason
+
+		ctx := apiClient.SecureRefundsAPI.SecureRefundsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureTransactionRefundRequest(request)
+
+		resp, httpRes, err := apiClient.SecureRefundsAPI.SecureRefundsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

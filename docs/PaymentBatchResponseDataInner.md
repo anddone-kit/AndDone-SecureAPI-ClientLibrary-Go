@@ -17,9 +17,9 @@ Name | Type | Description | Notes
 **CreatedBy** | Pointer to **string** |  | [optional] 
 **ModifiedOn** | Pointer to **string** |  | [optional] 
 **ModifiedBy** | Pointer to **string** |  | [optional] 
-**CaptureCount** | Pointer to **float32** |  | [optional] 
+**CaptureCount** | Pointer to **int32** |  | [optional] 
 **CaptureAmount** | Pointer to **float32** |  | [optional] 
-**VoidedCount** | Pointer to **float32** |  | [optional] 
+**VoidedCount** | Pointer to **int32** |  | [optional] 
 **VoidedAmount** | Pointer to **float32** |  | [optional] 
 
 ## Methods
@@ -368,20 +368,20 @@ HasModifiedBy returns a boolean if a field has been set.
 
 ### GetCaptureCount
 
-`func (o *PaymentBatchResponseDataInner) GetCaptureCount() float32`
+`func (o *PaymentBatchResponseDataInner) GetCaptureCount() int32`
 
 GetCaptureCount returns the CaptureCount field if non-nil, zero value otherwise.
 
 ### GetCaptureCountOk
 
-`func (o *PaymentBatchResponseDataInner) GetCaptureCountOk() (*float32, bool)`
+`func (o *PaymentBatchResponseDataInner) GetCaptureCountOk() (*int32, bool)`
 
 GetCaptureCountOk returns a tuple with the CaptureCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCaptureCount
 
-`func (o *PaymentBatchResponseDataInner) SetCaptureCount(v float32)`
+`func (o *PaymentBatchResponseDataInner) SetCaptureCount(v int32)`
 
 SetCaptureCount sets CaptureCount field to given value.
 
@@ -418,20 +418,20 @@ HasCaptureAmount returns a boolean if a field has been set.
 
 ### GetVoidedCount
 
-`func (o *PaymentBatchResponseDataInner) GetVoidedCount() float32`
+`func (o *PaymentBatchResponseDataInner) GetVoidedCount() int32`
 
 GetVoidedCount returns the VoidedCount field if non-nil, zero value otherwise.
 
 ### GetVoidedCountOk
 
-`func (o *PaymentBatchResponseDataInner) GetVoidedCountOk() (*float32, bool)`
+`func (o *PaymentBatchResponseDataInner) GetVoidedCountOk() (*int32, bool)`
 
 GetVoidedCountOk returns a tuple with the VoidedCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVoidedCount
 
-`func (o *PaymentBatchResponseDataInner) SetVoidedCount(v float32)`
+`func (o *PaymentBatchResponseDataInner) SetVoidedCount(v int32)`
 
 SetVoidedCount sets VoidedCount field to given value.
 

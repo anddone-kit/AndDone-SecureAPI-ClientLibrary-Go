@@ -27,6 +27,8 @@ type PFLiteSecureQuoteRequest struct {
 	Insured PFLiteSecureQuoteRequestInsured `json:"insured"`
 	Program PFLiteSecureQuoteRequestProgram `json:"program"`
 	Policies []PFLiteSecureQuoteRequestPoliciesInner `json:"policies"`
+	OfferAutoPay *bool `json:"offerAutoPay,omitempty"`
+	Agent *PFLiteSecureQuoteRequestAgent `json:"agent,omitempty"`
 }
 
 type _PFLiteSecureQuoteRequest PFLiteSecureQuoteRequest
@@ -205,6 +207,70 @@ func (o *PFLiteSecureQuoteRequest) SetPolicies(v []PFLiteSecureQuoteRequestPolic
 	o.Policies = v
 }
 
+// GetOfferAutoPay returns the OfferAutoPay field value if set, zero value otherwise.
+func (o *PFLiteSecureQuoteRequest) GetOfferAutoPay() bool {
+	if o == nil || IsNil(o.OfferAutoPay) {
+		var ret bool
+		return ret
+	}
+	return *o.OfferAutoPay
+}
+
+// GetOfferAutoPayOk returns a tuple with the OfferAutoPay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PFLiteSecureQuoteRequest) GetOfferAutoPayOk() (*bool, bool) {
+	if o == nil || IsNil(o.OfferAutoPay) {
+		return nil, false
+	}
+	return o.OfferAutoPay, true
+}
+
+// HasOfferAutoPay returns a boolean if a field has been set.
+func (o *PFLiteSecureQuoteRequest) HasOfferAutoPay() bool {
+	if o != nil && !IsNil(o.OfferAutoPay) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferAutoPay gets a reference to the given bool and assigns it to the OfferAutoPay field.
+func (o *PFLiteSecureQuoteRequest) SetOfferAutoPay(v bool) {
+	o.OfferAutoPay = &v
+}
+
+// GetAgent returns the Agent field value if set, zero value otherwise.
+func (o *PFLiteSecureQuoteRequest) GetAgent() PFLiteSecureQuoteRequestAgent {
+	if o == nil || IsNil(o.Agent) {
+		var ret PFLiteSecureQuoteRequestAgent
+		return ret
+	}
+	return *o.Agent
+}
+
+// GetAgentOk returns a tuple with the Agent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PFLiteSecureQuoteRequest) GetAgentOk() (*PFLiteSecureQuoteRequestAgent, bool) {
+	if o == nil || IsNil(o.Agent) {
+		return nil, false
+	}
+	return o.Agent, true
+}
+
+// HasAgent returns a boolean if a field has been set.
+func (o *PFLiteSecureQuoteRequest) HasAgent() bool {
+	if o != nil && !IsNil(o.Agent) {
+		return true
+	}
+
+	return false
+}
+
+// SetAgent gets a reference to the given PFLiteSecureQuoteRequestAgent and assigns it to the Agent field.
+func (o *PFLiteSecureQuoteRequest) SetAgent(v PFLiteSecureQuoteRequestAgent) {
+	o.Agent = &v
+}
+
 func (o PFLiteSecureQuoteRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -223,6 +289,12 @@ func (o PFLiteSecureQuoteRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["insured"] = o.Insured
 	toSerialize["program"] = o.Program
 	toSerialize["policies"] = o.Policies
+	if !IsNil(o.OfferAutoPay) {
+		toSerialize["offerAutoPay"] = o.OfferAutoPay
+	}
+	if !IsNil(o.Agent) {
+		toSerialize["agent"] = o.Agent
+	}
 	return toSerialize, nil
 }
 

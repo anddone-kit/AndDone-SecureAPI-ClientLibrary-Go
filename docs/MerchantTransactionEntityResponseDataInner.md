@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **ReferenceTransactionId** | Pointer to **string** |  | [optional] 
 **ReferenceCustomerId** | Pointer to **string** |  | [optional] 
 **RecurringId** | Pointer to **string** |  | [optional] 
-**BatchId** | Pointer to **float32** |  | [optional] 
+**BatchId** | Pointer to **int32** |  | [optional] 
 **TransactionStatus** | Pointer to **string** |  | [optional] 
 **SettlementDate** | Pointer to **string** |  | [optional] 
 **AuthCode** | Pointer to **string** |  | [optional] 
@@ -365,20 +365,20 @@ HasRecurringId returns a boolean if a field has been set.
 
 ### GetBatchId
 
-`func (o *MerchantTransactionEntityResponseDataInner) GetBatchId() float32`
+`func (o *MerchantTransactionEntityResponseDataInner) GetBatchId() int32`
 
 GetBatchId returns the BatchId field if non-nil, zero value otherwise.
 
 ### GetBatchIdOk
 
-`func (o *MerchantTransactionEntityResponseDataInner) GetBatchIdOk() (*float32, bool)`
+`func (o *MerchantTransactionEntityResponseDataInner) GetBatchIdOk() (*int32, bool)`
 
 GetBatchIdOk returns a tuple with the BatchId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBatchId
 
-`func (o *MerchantTransactionEntityResponseDataInner) SetBatchId(v float32)`
+`func (o *MerchantTransactionEntityResponseDataInner) SetBatchId(v int32)`
 
 SetBatchId sets BatchId field to given value.
 

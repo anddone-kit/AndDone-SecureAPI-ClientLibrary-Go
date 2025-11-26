@@ -74,7 +74,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -146,7 +146,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -216,7 +216,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -251,7 +251,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	quoteRequest := *openapiclient.NewQuoteRequest("PaymentIntentId_example", *openapiclient.NewQuoteRequestDetails(), *openapiclient.NewQuoteRequestInsured("Email_example", *openapiclient.NewQuoteRequestInsuredAddress("Name_example", "Address1_example", "City_example", "State_example", "Zip_example")), *openapiclient.NewQuoteRequestAgent(), []openapiclient.QuoteRequestPoliciesInner{*openapiclient.NewQuoteRequestPoliciesInner(float32(123), "Coverage_example", "EffectiveDate_example", *openapiclient.NewQuoteRequestPoliciesInnerCompany("Name_example", "UniqueId_example"))}) // QuoteRequest | Quote Request (optional)
+	quoteRequest := *openapiclient.NewQuoteRequest("PaymentIntentId_example", *openapiclient.NewQuoteRequestDetails(), *openapiclient.NewQuoteRequestInsured("Email_example"), *openapiclient.NewQuoteRequestAgent(), []openapiclient.QuoteRequestPoliciesInner{*openapiclient.NewQuoteRequestPoliciesInner(float32(123), "Coverage_example", "EffectiveDate_example", *openapiclient.NewQuoteRequestPoliciesInnerCompany("Name_example", "UniqueId_example"))}) // QuoteRequest | Quote Request (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -288,7 +288,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -432,7 +432,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -504,7 +504,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

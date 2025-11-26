@@ -27,7 +27,7 @@ type PFLitePaymentLinkRequestCustomersInnerAddress struct {
 	State string `json:"state"`
 	Country int32 `json:"country"`
 	PostalCode string `json:"postalCode"`
-	TimeZone *string `json:"TimeZone,omitempty"`
+	TimeZone *string `json:"timeZone,omitempty"`
 }
 
 type _PFLitePaymentLinkRequestCustomersInnerAddress PFLitePaymentLinkRequestCustomersInnerAddress
@@ -257,7 +257,7 @@ func (o PFLitePaymentLinkRequestCustomersInnerAddress) ToMap() (map[string]inter
 	toSerialize["country"] = o.Country
 	toSerialize["postalCode"] = o.PostalCode
 	if !IsNil(o.TimeZone) {
-		toSerialize["TimeZone"] = o.TimeZone
+		toSerialize["timeZone"] = o.TimeZone
 	}
 	return toSerialize, nil
 }

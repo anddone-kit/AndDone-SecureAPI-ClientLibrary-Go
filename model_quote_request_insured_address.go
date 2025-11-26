@@ -24,9 +24,9 @@ type QuoteRequestInsuredAddress struct {
 	Name string `json:"name"`
 	Address1 string `json:"address1"`
 	Address2 *string `json:"address2,omitempty"`
-	City string `json:"city"`
-	State string `json:"state"`
-	Zip string `json:"zip"`
+	City *string `json:"city,omitempty"`
+	State *string `json:"state,omitempty"`
+	Zip *string `json:"zip,omitempty"`
 	Phone *string `json:"phone,omitempty"`
 }
 
@@ -36,13 +36,10 @@ type _QuoteRequestInsuredAddress QuoteRequestInsuredAddress
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewQuoteRequestInsuredAddress(name string, address1 string, city string, state string, zip string) *QuoteRequestInsuredAddress {
+func NewQuoteRequestInsuredAddress(name string, address1 string) *QuoteRequestInsuredAddress {
 	this := QuoteRequestInsuredAddress{}
 	this.Name = name
 	this.Address1 = address1
-	this.City = city
-	this.State = state
-	this.Zip = zip
 	return &this
 }
 
@@ -134,76 +131,100 @@ func (o *QuoteRequestInsuredAddress) SetAddress2(v string) {
 	o.Address2 = &v
 }
 
-// GetCity returns the City field value
+// GetCity returns the City field value if set, zero value otherwise.
 func (o *QuoteRequestInsuredAddress) GetCity() string {
-	if o == nil {
+	if o == nil || IsNil(o.City) {
 		var ret string
 		return ret
 	}
-
-	return o.City
+	return *o.City
 }
 
-// GetCityOk returns a tuple with the City field value
+// GetCityOk returns a tuple with the City field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *QuoteRequestInsuredAddress) GetCityOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.City) {
 		return nil, false
 	}
-	return &o.City, true
+	return o.City, true
 }
 
-// SetCity sets field value
+// HasCity returns a boolean if a field has been set.
+func (o *QuoteRequestInsuredAddress) HasCity() bool {
+	if o != nil && !IsNil(o.City) {
+		return true
+	}
+
+	return false
+}
+
+// SetCity gets a reference to the given string and assigns it to the City field.
 func (o *QuoteRequestInsuredAddress) SetCity(v string) {
-	o.City = v
+	o.City = &v
 }
 
-// GetState returns the State field value
+// GetState returns the State field value if set, zero value otherwise.
 func (o *QuoteRequestInsuredAddress) GetState() string {
-	if o == nil {
+	if o == nil || IsNil(o.State) {
 		var ret string
 		return ret
 	}
-
-	return o.State
+	return *o.State
 }
 
-// GetStateOk returns a tuple with the State field value
+// GetStateOk returns a tuple with the State field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *QuoteRequestInsuredAddress) GetStateOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.State) {
 		return nil, false
 	}
-	return &o.State, true
+	return o.State, true
 }
 
-// SetState sets field value
+// HasState returns a boolean if a field has been set.
+func (o *QuoteRequestInsuredAddress) HasState() bool {
+	if o != nil && !IsNil(o.State) {
+		return true
+	}
+
+	return false
+}
+
+// SetState gets a reference to the given string and assigns it to the State field.
 func (o *QuoteRequestInsuredAddress) SetState(v string) {
-	o.State = v
+	o.State = &v
 }
 
-// GetZip returns the Zip field value
+// GetZip returns the Zip field value if set, zero value otherwise.
 func (o *QuoteRequestInsuredAddress) GetZip() string {
-	if o == nil {
+	if o == nil || IsNil(o.Zip) {
 		var ret string
 		return ret
 	}
-
-	return o.Zip
+	return *o.Zip
 }
 
-// GetZipOk returns a tuple with the Zip field value
+// GetZipOk returns a tuple with the Zip field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *QuoteRequestInsuredAddress) GetZipOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Zip) {
 		return nil, false
 	}
-	return &o.Zip, true
+	return o.Zip, true
 }
 
-// SetZip sets field value
+// HasZip returns a boolean if a field has been set.
+func (o *QuoteRequestInsuredAddress) HasZip() bool {
+	if o != nil && !IsNil(o.Zip) {
+		return true
+	}
+
+	return false
+}
+
+// SetZip gets a reference to the given string and assigns it to the Zip field.
 func (o *QuoteRequestInsuredAddress) SetZip(v string) {
-	o.Zip = v
+	o.Zip = &v
 }
 
 // GetPhone returns the Phone field value if set, zero value otherwise.
@@ -253,9 +274,15 @@ func (o QuoteRequestInsuredAddress) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Address2) {
 		toSerialize["address2"] = o.Address2
 	}
-	toSerialize["city"] = o.City
-	toSerialize["state"] = o.State
-	toSerialize["zip"] = o.Zip
+	if !IsNil(o.City) {
+		toSerialize["city"] = o.City
+	}
+	if !IsNil(o.State) {
+		toSerialize["state"] = o.State
+	}
+	if !IsNil(o.Zip) {
+		toSerialize["zip"] = o.Zip
+	}
 	if !IsNil(o.Phone) {
 		toSerialize["phone"] = o.Phone
 	}
@@ -269,9 +296,6 @@ func (o *QuoteRequestInsuredAddress) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"name",
 		"address1",
-		"city",
-		"state",
-		"zip",
 	}
 
 	allProperties := make(map[string]interface{})

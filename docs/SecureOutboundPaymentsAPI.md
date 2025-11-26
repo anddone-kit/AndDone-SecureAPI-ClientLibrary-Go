@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**VendorapiSecureOutboundPaymentsTimelinesPost**](SecureOutboundPaymentsAPI.md#VendorapiSecureOutboundPaymentsTimelinesPost) | **Post** /vendorapi/secure/outboundPayments/timelines | This API gets outbound payment timelines
 [**VendorapiSecureOutboundpaymentsCancelPost**](SecureOutboundPaymentsAPI.md#VendorapiSecureOutboundpaymentsCancelPost) | **Post** /vendorapi/secure/outboundpayments/cancel | This API cancel outbound payment request
 [**VendorapiSecureOutboundpaymentsDetailPost**](SecureOutboundPaymentsAPI.md#VendorapiSecureOutboundpaymentsDetailPost) | **Post** /vendorapi/secure/outboundpayments/detail | This API fetch outbound payment by paymentId
+[**VendorapiSecureOutboundpaymentsImagePost**](SecureOutboundPaymentsAPI.md#VendorapiSecureOutboundpaymentsImagePost) | **Post** /vendorapi/secure/outboundpayments/image | This API gets outbound payment JPG image in Base64 string format
 [**VendorapiSecureOutboundpaymentsPost**](SecureOutboundPaymentsAPI.md#VendorapiSecureOutboundpaymentsPost) | **Post** /vendorapi/secure/outboundpayments | This API creates outbound payment request
 [**VendorapiSecureOutboundpaymentsSearchPost**](SecureOutboundPaymentsAPI.md#VendorapiSecureOutboundpaymentsSearchPost) | **Post** /vendorapi/secure/outboundpayments/search | This API gets all outbound payment
 
@@ -72,7 +73,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -142,7 +143,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -214,7 +215,79 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## VendorapiSecureOutboundpaymentsImagePost
+
+> OutboundPaymentImageResponseDTO VendorapiSecureOutboundpaymentsImagePost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).PaymentTimeLineRequestDto(paymentTimeLineRequestDto).Execute()
+
+This API gets outbound payment JPG image in Base64 string format
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	xApiKey := "xApiKey_example" // string | an authorization header
+	xAppKey := "xAppKey_example" // string | an authorization header
+	xVersion := float32(8.14) // float32 | x-version
+	origin := "origin_example" // string | origin
+	paymentTimeLineRequestDto := *openapiclient.NewPaymentTimeLineRequestDto("PaymentId_example") // PaymentTimeLineRequestDto | OutboundPaymentImageRequestDto
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsImagePost(context.Background()).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).PaymentTimeLineRequestDto(paymentTimeLineRequestDto).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsImagePost``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `VendorapiSecureOutboundpaymentsImagePost`: OutboundPaymentImageResponseDTO
+	fmt.Fprintf(os.Stdout, "Response from `SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsImagePost`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiVendorapiSecureOutboundpaymentsImagePostRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xApiKey** | **string** | an authorization header | 
+ **xAppKey** | **string** | an authorization header | 
+ **xVersion** | **float32** | x-version | 
+ **origin** | **string** | origin | 
+ **paymentTimeLineRequestDto** | [**PaymentTimeLineRequestDto**](PaymentTimeLineRequestDto.md) | OutboundPaymentImageRequestDto | 
+
+### Return type
+
+[**OutboundPaymentImageResponseDTO**](OutboundPaymentImageResponseDTO.md)
+
+### Authorization
+
+No authorization required
 
 ### HTTP request headers
 
@@ -286,7 +359,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -300,7 +373,7 @@ Name | Type | Description  | Notes
 
 ## VendorapiSecureOutboundpaymentsSearchPost
 
-> PagePaymentListResponseDTO VendorapiSecureOutboundpaymentsSearchPost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).VendorId(vendorId).PaymentBasedId(paymentBasedId).PaymentId(paymentId).VendorName(vendorName).PaymentMethodType(paymentMethodType).PaymentMethodStatus(paymentMethodStatus).Amount(amount).FromAmount(fromAmount).ToAmount(toAmount).StartDate(startDate).EndDate(endDate).SearchText(searchText).SortField(sortField).Execute()
+> PagePaymentListResponseDTO VendorapiSecureOutboundpaymentsSearchPost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).VendorId(vendorId).PaymentBasedId(paymentBasedId).PaymentId(paymentId).VendorName(vendorName).PaymentMethodType(paymentMethodType).PaymentMethodStatus(paymentMethodStatus).Amount(amount).FromAmount(fromAmount).ToAmount(toAmount).StartDate(startDate).EndDate(endDate).SearchText(searchText).StartRow(startRow).PageSize(pageSize).SortField(sortField).Asc(asc).Execute()
 
 This API gets all outbound payment
 
@@ -333,11 +406,14 @@ func main() {
 	startDate := "startDate_example" // string | sets startDate (optional)
 	endDate := "endDate_example" // string | sets endDate (optional)
 	searchText := "searchText_example" // string | sets searchText (optional)
+	startRow := int32(56) // int32 | sets startRow (optional)
+	pageSize := int32(56) // int32 | sets pageSize (optional)
 	sortField := "sortField_example" // string | sets sortField (optional)
+	asc := true // bool | Set Asc (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsSearchPost(context.Background()).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).VendorId(vendorId).PaymentBasedId(paymentBasedId).PaymentId(paymentId).VendorName(vendorName).PaymentMethodType(paymentMethodType).PaymentMethodStatus(paymentMethodStatus).Amount(amount).FromAmount(fromAmount).ToAmount(toAmount).StartDate(startDate).EndDate(endDate).SearchText(searchText).SortField(sortField).Execute()
+	resp, r, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsSearchPost(context.Background()).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).VendorId(vendorId).PaymentBasedId(paymentBasedId).PaymentId(paymentId).VendorName(vendorName).PaymentMethodType(paymentMethodType).PaymentMethodStatus(paymentMethodStatus).Amount(amount).FromAmount(fromAmount).ToAmount(toAmount).StartDate(startDate).EndDate(endDate).SearchText(searchText).StartRow(startRow).PageSize(pageSize).SortField(sortField).Asc(asc).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsSearchPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -374,7 +450,10 @@ Name | Type | Description  | Notes
  **startDate** | **string** | sets startDate | 
  **endDate** | **string** | sets endDate | 
  **searchText** | **string** | sets searchText | 
+ **startRow** | **int32** | sets startRow | 
+ **pageSize** | **int32** | sets pageSize | 
  **sortField** | **string** | sets sortField | 
+ **asc** | **bool** | Set Asc | 
 
 ### Return type
 
@@ -382,7 +461,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

@@ -12,6 +12,8 @@ package openapi
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PaymentRequestTenderInfo type satisfies the MappedNullable interface at compile time
@@ -36,19 +38,22 @@ type PaymentRequestTenderInfo struct {
 	TrackData *string `json:"trackData,omitempty"`
 	RemoveDiscounting *bool `json:"removeDiscounting,omitempty"`
 	SuppressCommission *bool `json:"suppressCommission,omitempty"`
-	Amount *float32 `json:"amount,omitempty"`
+	Amount float32 `json:"amount"`
 	ConvenienceAmount *float32 `json:"convenienceAmount,omitempty"`
 	PreAuthCode *string `json:"preAuthCode,omitempty"`
 	CreateAccountToken *bool `json:"createAccountToken,omitempty"`
 	AccountToken *string `json:"accountToken,omitempty"`
 }
 
+type _PaymentRequestTenderInfo PaymentRequestTenderInfo
+
 // NewPaymentRequestTenderInfo instantiates a new PaymentRequestTenderInfo object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPaymentRequestTenderInfo() *PaymentRequestTenderInfo {
+func NewPaymentRequestTenderInfo(amount float32) *PaymentRequestTenderInfo {
 	this := PaymentRequestTenderInfo{}
+	this.Amount = amount
 	return &this
 }
 
@@ -604,36 +609,28 @@ func (o *PaymentRequestTenderInfo) SetSuppressCommission(v bool) {
 	o.SuppressCommission = &v
 }
 
-// GetAmount returns the Amount field value if set, zero value otherwise.
+// GetAmount returns the Amount field value
 func (o *PaymentRequestTenderInfo) GetAmount() float32 {
-	if o == nil || IsNil(o.Amount) {
+	if o == nil {
 		var ret float32
 		return ret
 	}
-	return *o.Amount
+
+	return o.Amount
 }
 
-// GetAmountOk returns a tuple with the Amount field value if set, nil otherwise
+// GetAmountOk returns a tuple with the Amount field value
 // and a boolean to check if the value has been set.
 func (o *PaymentRequestTenderInfo) GetAmountOk() (*float32, bool) {
-	if o == nil || IsNil(o.Amount) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Amount, true
+	return &o.Amount, true
 }
 
-// HasAmount returns a boolean if a field has been set.
-func (o *PaymentRequestTenderInfo) HasAmount() bool {
-	if o != nil && !IsNil(o.Amount) {
-		return true
-	}
-
-	return false
-}
-
-// SetAmount gets a reference to the given float32 and assigns it to the Amount field.
+// SetAmount sets field value
 func (o *PaymentRequestTenderInfo) SetAmount(v float32) {
-	o.Amount = &v
+	o.Amount = v
 }
 
 // GetConvenienceAmount returns the ConvenienceAmount field value if set, zero value otherwise.
@@ -825,9 +822,7 @@ func (o PaymentRequestTenderInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SuppressCommission) {
 		toSerialize["suppressCommission"] = o.SuppressCommission
 	}
-	if !IsNil(o.Amount) {
-		toSerialize["amount"] = o.Amount
-	}
+	toSerialize["amount"] = o.Amount
 	if !IsNil(o.ConvenienceAmount) {
 		toSerialize["convenienceAmount"] = o.ConvenienceAmount
 	}
@@ -841,6 +836,43 @@ func (o PaymentRequestTenderInfo) ToMap() (map[string]interface{}, error) {
 		toSerialize["accountToken"] = o.AccountToken
 	}
 	return toSerialize, nil
+}
+
+func (o *PaymentRequestTenderInfo) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"amount",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPaymentRequestTenderInfo := _PaymentRequestTenderInfo{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPaymentRequestTenderInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PaymentRequestTenderInfo(varPaymentRequestTenderInfo)
+
+	return err
 }
 
 type NullablePaymentRequestTenderInfo struct {

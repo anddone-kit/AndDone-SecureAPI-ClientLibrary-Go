@@ -24,7 +24,7 @@ type VendorRequestDTO struct {
 	VendorName string `json:"vendorName"`
 	VendorAliasName *string `json:"vendorAliasName,omitempty"`
 	// Database name of the vendor
-	VendorDbName string `json:"vendorDbName"`
+	VendorDbName *string `json:"vendorDbName,omitempty"`
 	LegalEntityType string `json:"legalEntityType"`
 	PaymentMethodType string `json:"paymentMethodType"`
 	NotificationType string `json:"notificationType"`
@@ -44,10 +44,9 @@ type _VendorRequestDTO VendorRequestDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVendorRequestDTO(vendorName string, vendorDbName string, legalEntityType string, paymentMethodType string, notificationType string, phoneNumber string, email string, physicalAddress VendorRequestDTOPhysicalAddress) *VendorRequestDTO {
+func NewVendorRequestDTO(vendorName string, legalEntityType string, paymentMethodType string, notificationType string, phoneNumber string, email string, physicalAddress VendorRequestDTOPhysicalAddress) *VendorRequestDTO {
 	this := VendorRequestDTO{}
 	this.VendorName = vendorName
-	this.VendorDbName = vendorDbName
 	this.LegalEntityType = legalEntityType
 	this.PaymentMethodType = paymentMethodType
 	this.NotificationType = notificationType
@@ -121,28 +120,36 @@ func (o *VendorRequestDTO) SetVendorAliasName(v string) {
 	o.VendorAliasName = &v
 }
 
-// GetVendorDbName returns the VendorDbName field value
+// GetVendorDbName returns the VendorDbName field value if set, zero value otherwise.
 func (o *VendorRequestDTO) GetVendorDbName() string {
-	if o == nil {
+	if o == nil || IsNil(o.VendorDbName) {
 		var ret string
 		return ret
 	}
-
-	return o.VendorDbName
+	return *o.VendorDbName
 }
 
-// GetVendorDbNameOk returns a tuple with the VendorDbName field value
+// GetVendorDbNameOk returns a tuple with the VendorDbName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VendorRequestDTO) GetVendorDbNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.VendorDbName) {
 		return nil, false
 	}
-	return &o.VendorDbName, true
+	return o.VendorDbName, true
 }
 
-// SetVendorDbName sets field value
+// HasVendorDbName returns a boolean if a field has been set.
+func (o *VendorRequestDTO) HasVendorDbName() bool {
+	if o != nil && !IsNil(o.VendorDbName) {
+		return true
+	}
+
+	return false
+}
+
+// SetVendorDbName gets a reference to the given string and assigns it to the VendorDbName field.
 func (o *VendorRequestDTO) SetVendorDbName(v string) {
-	o.VendorDbName = v
+	o.VendorDbName = &v
 }
 
 // GetLegalEntityType returns the LegalEntityType field value
@@ -463,7 +470,9 @@ func (o VendorRequestDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.VendorAliasName) {
 		toSerialize["vendorAliasName"] = o.VendorAliasName
 	}
-	toSerialize["vendorDbName"] = o.VendorDbName
+	if !IsNil(o.VendorDbName) {
+		toSerialize["vendorDbName"] = o.VendorDbName
+	}
 	toSerialize["legalEntityType"] = o.LegalEntityType
 	toSerialize["paymentMethodType"] = o.PaymentMethodType
 	toSerialize["notificationType"] = o.NotificationType
@@ -494,7 +503,6 @@ func (o *VendorRequestDTO) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"vendorName",
-		"vendorDbName",
 		"legalEntityType",
 		"paymentMethodType",
 		"notificationType",

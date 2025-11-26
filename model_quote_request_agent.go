@@ -21,7 +21,7 @@ var _ MappedNullable = &QuoteRequestAgent{}
 type QuoteRequestAgent struct {
 	UniqueID *string `json:"uniqueID,omitempty"`
 	Email *string `json:"email,omitempty"`
-	Address *QuoteRequestAgentAddress `json:"address,omitempty"`
+	Address *QuoteRequestInsuredAddress `json:"address,omitempty"`
 }
 
 // NewQuoteRequestAgent instantiates a new QuoteRequestAgent object
@@ -106,9 +106,9 @@ func (o *QuoteRequestAgent) SetEmail(v string) {
 }
 
 // GetAddress returns the Address field value if set, zero value otherwise.
-func (o *QuoteRequestAgent) GetAddress() QuoteRequestAgentAddress {
+func (o *QuoteRequestAgent) GetAddress() QuoteRequestInsuredAddress {
 	if o == nil || IsNil(o.Address) {
-		var ret QuoteRequestAgentAddress
+		var ret QuoteRequestInsuredAddress
 		return ret
 	}
 	return *o.Address
@@ -116,7 +116,7 @@ func (o *QuoteRequestAgent) GetAddress() QuoteRequestAgentAddress {
 
 // GetAddressOk returns a tuple with the Address field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *QuoteRequestAgent) GetAddressOk() (*QuoteRequestAgentAddress, bool) {
+func (o *QuoteRequestAgent) GetAddressOk() (*QuoteRequestInsuredAddress, bool) {
 	if o == nil || IsNil(o.Address) {
 		return nil, false
 	}
@@ -132,8 +132,8 @@ func (o *QuoteRequestAgent) HasAddress() bool {
 	return false
 }
 
-// SetAddress gets a reference to the given QuoteRequestAgentAddress and assigns it to the Address field.
-func (o *QuoteRequestAgent) SetAddress(v QuoteRequestAgentAddress) {
+// SetAddress gets a reference to the given QuoteRequestInsuredAddress and assigns it to the Address field.
+func (o *QuoteRequestAgent) SetAddress(v QuoteRequestInsuredAddress) {
 	o.Address = &v
 }
 

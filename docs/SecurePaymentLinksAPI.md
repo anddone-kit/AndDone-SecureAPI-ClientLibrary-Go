@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -143,7 +143,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -221,7 +221,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -256,7 +256,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	paymentLinkRequest := *openapiclient.NewPaymentLinkRequest("MerchantId_example", "Title_example", float32(123), int32(123), "ExpireInUnit_example", *openapiclient.NewPaymentLinkRequestSettings(*openapiclient.NewPaymentLinkRequestSettingsIntent([]string{"PaymentTypes_example"})), []openapiclient.PaymentLinkResponseReferenceDataListInner{*openapiclient.NewPaymentLinkResponseReferenceDataListInner()}) // PaymentLinkRequest | Payment Link Request
+	paymentLinkRequest := *openapiclient.NewPaymentLinkRequest("MerchantId_example", "Title_example", float32(123), "PaymentDescription_example", int32(123), "ExpireInUnit_example", *openapiclient.NewPaymentLinkRequestSettings(*openapiclient.NewPaymentLinkRequestSettingsIntent([]string{"PaymentTypes_example"})), []openapiclient.PaymentLinkRequestReferenceDataListInner{*openapiclient.NewPaymentLinkRequestReferenceDataListInner("ReferenceType_example", "ReferenceNumber_example")}) // PaymentLinkRequest | Payment Link Request
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -293,7 +293,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecurePaymentsAPIService(t *testing.T) {
@@ -22,11 +27,28 @@ func Test_openapi_SecurePaymentsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecurePaymentsAPIService SecurePaymentsExportPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecurePaymentsAPI.SecurePaymentsExportPost(context.Background()).Execute()
+		ctx := apiClient.SecurePaymentsAPI.SecurePaymentsExportPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+
+		httpRes, err := apiClient.SecurePaymentsAPI.SecurePaymentsExportPostExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -35,21 +57,90 @@ func Test_openapi_SecurePaymentsAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentsAPIService SecurePaymentsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentsAPI.SecurePaymentsPost(context.Background()).Execute()
+		suppressTechnologyFee := false
+		token := "g8waKwVv"
+		paymentReference := "PMT-543216785"
+
+		var amount float32 = 178
+		bankName := "Bank of America"
+		accountNumber := "132456789"
+		routingNumber := "011000138"
+		accountType := "checking"
+		accountHolderName := "John Doe"
+
+		transactionCode := "Web"
+		channelType := "ACH"
+
+		phone := "8003213388"
+		firstName := "John"
+		lastName := "Smith"
+		addressLine1 := "30"
+		addressLine2 := "Memorial Drive"
+		city := "Avon"
+		state := "NY"
+		var country int32 = 1
+		postalCode := "12701"
+
+		var request openapiclient.PaymentRequest
+		request.SuppressTechnologyFee = &suppressTechnologyFee
+		request.Token = &token
+		request.PaymentReference = &paymentReference
+		request.TenderInfo = openapiclient.PaymentRequestTenderInfo{
+			Amount:            &amount,
+			BankName:          &bankName,
+			AccountNumber:     &accountNumber,
+			RoutingNumber:     &routingNumber,
+			AccountType:       &accountType,
+			AccountHolderName: &accountHolderName,
+		}
+		request.TransactionCode = transactionCode
+		request.ChannelType = channelType
+		request.BillingContact = &openapiclient.TransactionPaymentResponseBillingContact{
+			Phone: &phone,
+			Name: &openapiclient.TransactionPaymentResponseBillingContactName{
+				FirstName: &firstName,
+				LastName:  &lastName,
+			},
+			Address: &openapiclient.TransactionPaymentResponseBillingContactAddress{
+				AddressLine1: &addressLine1,
+				AddressLine2: &addressLine2,
+				City:         &city,
+				State:        &state,
+				Country:      &country,
+				PostalCode:   &postalCode,
+			},
+		}
+
+		ctx := apiClient.SecurePaymentsAPI.SecurePaymentsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PaymentRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePaymentsAPI.SecurePaymentsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
+		assert.Equal(t, 201, httpRes.StatusCode)
+		fmt.Printf("%+v\n", httpRes.StatusCode)
+		fmt.Printf("%+v\n", resp.GetTransactionId())
 
 	})
 
 	t.Run("Test SecurePaymentsAPIService SecurePaymentsSearchPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentsAPI.SecurePaymentsSearchPost(context.Background()).Execute()
+		ctx := apiClient.SecurePaymentsAPI.SecurePaymentsSearchPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+
+		resp, httpRes, err := apiClient.SecurePaymentsAPI.SecurePaymentsSearchPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -59,10 +150,33 @@ func Test_openapi_SecurePaymentsAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentsAPIService SecurePaymentsdetailsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		// t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentsAPI.SecurePaymentsdetailsPost(context.Background()).Execute()
+		id := "c5ffedc0-d42e-439e-9efa-526528937e98"
+		paymentType := "OpenPayment"
+		// paymentToken := "MxakMkkd"
+		// paymentType := "PaymentIntent"
 
+		var request openapiclient.SecurePaymentDetailsRequest
+		request.Id = &id
+		// request.PaymentToken = &paymentToken
+		request.Type = paymentType
+
+		ctx := apiClient.SecurePaymentsAPI.SecurePaymentsdetailsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecurePaymentDetailsRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePaymentsAPI.SecurePaymentsdetailsPostExecute(ctx)
+
+		fmt.Print(resp)
+		fmt.Print('\n')
+		fmt.Print(httpRes)
+		fmt.Print('\n')
+		fmt.Print(err)
+		fmt.Print('\n')
 		require.Nil(t, err)
 		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)

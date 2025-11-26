@@ -19,13 +19,13 @@ var _ MappedNullable = &PFEndorsementRequestQuoteInsuredAddress{}
 
 // PFEndorsementRequestQuoteInsuredAddress This denotes the address of the insured.
 type PFEndorsementRequestQuoteInsuredAddress struct {
-	Name *string `json:"Name,omitempty"`
-	Address1 *string `json:"Address1,omitempty"`
-	Address2 *string `json:"Address2,omitempty"`
-	City *string `json:"City,omitempty"`
-	State *string `json:"State,omitempty"`
-	Zip *string `json:"Zip,omitempty"`
-	Phone *string `json:"Phone,omitempty"`
+	Name *string `json:"name,omitempty"`
+	Address1 *string `json:"address1,omitempty"`
+	Address2 *string `json:"address2,omitempty"`
+	City *string `json:"city,omitempty"`
+	State *string `json:"state,omitempty"`
+	Zip *string `json:"zip,omitempty"`
+	Phone *string `json:"phone,omitempty"`
 }
 
 // NewPFEndorsementRequestQuoteInsuredAddress instantiates a new PFEndorsementRequestQuoteInsuredAddress object
@@ -280,25 +280,25 @@ func (o PFEndorsementRequestQuoteInsuredAddress) MarshalJSON() ([]byte, error) {
 func (o PFEndorsementRequestQuoteInsuredAddress) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Name) {
-		toSerialize["Name"] = o.Name
+		toSerialize["name"] = o.Name
 	}
 	if !IsNil(o.Address1) {
-		toSerialize["Address1"] = o.Address1
+		toSerialize["address1"] = o.Address1
 	}
 	if !IsNil(o.Address2) {
-		toSerialize["Address2"] = o.Address2
+		toSerialize["address2"] = o.Address2
 	}
 	if !IsNil(o.City) {
-		toSerialize["City"] = o.City
+		toSerialize["city"] = o.City
 	}
 	if !IsNil(o.State) {
-		toSerialize["State"] = o.State
+		toSerialize["state"] = o.State
 	}
 	if !IsNil(o.Zip) {
-		toSerialize["Zip"] = o.Zip
+		toSerialize["zip"] = o.Zip
 	}
 	if !IsNil(o.Phone) {
-		toSerialize["Phone"] = o.Phone
+		toSerialize["phone"] = o.Phone
 	}
 	return toSerialize, nil
 }

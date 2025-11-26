@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **BatchId** | Pointer to **string** | The batch ID associated with the eSign process. | [optional] 
 **AgentUrl** | Pointer to **string** | The URL for the agent to sign. | [optional] 
 **InsuredUrl** | Pointer to **string** | The URL for the insured to sign. | [optional] 
-**ESignOption** | Pointer to **float32** | The option chosen for eSign. | [optional] 
+**ESignOption** | Pointer to **int32** | The option chosen for eSign. | [optional] 
 
 ## Methods
 
@@ -157,20 +157,20 @@ HasInsuredUrl returns a boolean if a field has been set.
 
 ### GetESignOption
 
-`func (o *PFGenerateQuoteResponseItemESignResult) GetESignOption() float32`
+`func (o *PFGenerateQuoteResponseItemESignResult) GetESignOption() int32`
 
 GetESignOption returns the ESignOption field if non-nil, zero value otherwise.
 
 ### GetESignOptionOk
 
-`func (o *PFGenerateQuoteResponseItemESignResult) GetESignOptionOk() (*float32, bool)`
+`func (o *PFGenerateQuoteResponseItemESignResult) GetESignOptionOk() (*int32, bool)`
 
 GetESignOptionOk returns a tuple with the ESignOption field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetESignOption
 
-`func (o *PFGenerateQuoteResponseItemESignResult) SetESignOption(v float32)`
+`func (o *PFGenerateQuoteResponseItemESignResult) SetESignOption(v int32)`
 
 SetESignOption sets ESignOption field to given value.
 

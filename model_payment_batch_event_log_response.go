@@ -24,7 +24,7 @@ type PaymentBatchEventLogResponse struct {
 	MerchantId *string `json:"merchantId,omitempty"`
 	PreviousEventStatus *string `json:"previousEventStatus,omitempty"`
 	EventStatus *string `json:"eventStatus,omitempty"`
-	VoidedCount *float32 `json:"voidedCount,omitempty"`
+	VoidedCount *int32 `json:"voidedCount,omitempty"`
 	VoidedAmount *float32 `json:"voidedAmount,omitempty"`
 	ClosedOn *string `json:"closedOn,omitempty"`
 	EventDate *string `json:"eventDate,omitempty"`
@@ -213,9 +213,9 @@ func (o *PaymentBatchEventLogResponse) SetEventStatus(v string) {
 }
 
 // GetVoidedCount returns the VoidedCount field value if set, zero value otherwise.
-func (o *PaymentBatchEventLogResponse) GetVoidedCount() float32 {
+func (o *PaymentBatchEventLogResponse) GetVoidedCount() int32 {
 	if o == nil || IsNil(o.VoidedCount) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.VoidedCount
@@ -223,7 +223,7 @@ func (o *PaymentBatchEventLogResponse) GetVoidedCount() float32 {
 
 // GetVoidedCountOk returns a tuple with the VoidedCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentBatchEventLogResponse) GetVoidedCountOk() (*float32, bool) {
+func (o *PaymentBatchEventLogResponse) GetVoidedCountOk() (*int32, bool) {
 	if o == nil || IsNil(o.VoidedCount) {
 		return nil, false
 	}
@@ -239,8 +239,8 @@ func (o *PaymentBatchEventLogResponse) HasVoidedCount() bool {
 	return false
 }
 
-// SetVoidedCount gets a reference to the given float32 and assigns it to the VoidedCount field.
-func (o *PaymentBatchEventLogResponse) SetVoidedCount(v float32) {
+// SetVoidedCount gets a reference to the given int32 and assigns it to the VoidedCount field.
+func (o *PaymentBatchEventLogResponse) SetVoidedCount(v int32) {
 	o.VoidedCount = &v
 }
 

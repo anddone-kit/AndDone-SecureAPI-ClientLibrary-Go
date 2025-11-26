@@ -19,7 +19,7 @@ var _ MappedNullable = &PagePaymentListResponseDTO{}
 
 // PagePaymentListResponseDTO struct for PagePaymentListResponseDTO
 type PagePaymentListResponseDTO struct {
-	TotalRowCount *float32 `json:"totalRowCount,omitempty"`
+	TotalRowCount *int32 `json:"totalRowCount,omitempty"`
 	TotalAmount *float32 `json:"totalAmount,omitempty"`
 	Data []PagePaymentListResponseDTODataInner `json:"data,omitempty"`
 }
@@ -42,9 +42,9 @@ func NewPagePaymentListResponseDTOWithDefaults() *PagePaymentListResponseDTO {
 }
 
 // GetTotalRowCount returns the TotalRowCount field value if set, zero value otherwise.
-func (o *PagePaymentListResponseDTO) GetTotalRowCount() float32 {
+func (o *PagePaymentListResponseDTO) GetTotalRowCount() int32 {
 	if o == nil || IsNil(o.TotalRowCount) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.TotalRowCount
@@ -52,7 +52,7 @@ func (o *PagePaymentListResponseDTO) GetTotalRowCount() float32 {
 
 // GetTotalRowCountOk returns a tuple with the TotalRowCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PagePaymentListResponseDTO) GetTotalRowCountOk() (*float32, bool) {
+func (o *PagePaymentListResponseDTO) GetTotalRowCountOk() (*int32, bool) {
 	if o == nil || IsNil(o.TotalRowCount) {
 		return nil, false
 	}
@@ -68,8 +68,8 @@ func (o *PagePaymentListResponseDTO) HasTotalRowCount() bool {
 	return false
 }
 
-// SetTotalRowCount gets a reference to the given float32 and assigns it to the TotalRowCount field.
-func (o *PagePaymentListResponseDTO) SetTotalRowCount(v float32) {
+// SetTotalRowCount gets a reference to the given int32 and assigns it to the TotalRowCount field.
+func (o *PagePaymentListResponseDTO) SetTotalRowCount(v int32) {
 	o.TotalRowCount = &v
 }
 

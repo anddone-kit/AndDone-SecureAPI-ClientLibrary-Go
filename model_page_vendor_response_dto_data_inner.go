@@ -37,7 +37,7 @@ type PageVendorResponseDTODataInner struct {
 	UseSameAsPhysicalAddress *bool `json:"useSameAsPhysicalAddress,omitempty"`
 	PhysicalAddress *VendorResponseDTORemittanceAddress `json:"physicalAddress,omitempty"`
 	RemittanceAddress *VendorResponseDTORemittanceAddress `json:"remittanceAddress,omitempty"`
-	VerificationResults []VendorResponseDTOVerificationResultsInner `json:"verificationResults,omitempty"`
+	VerificationResults *VendorResponseDTOVerificationResultsInner `json:"verificationResults,omitempty"`
 	CreatedBy *string `json:"createdBy,omitempty"`
 	ModifiedBy *string `json:"modifiedBy,omitempty"`
 	CreatedOn *string `json:"createdOn,omitempty"`
@@ -640,17 +640,17 @@ func (o *PageVendorResponseDTODataInner) SetRemittanceAddress(v VendorResponseDT
 }
 
 // GetVerificationResults returns the VerificationResults field value if set, zero value otherwise.
-func (o *PageVendorResponseDTODataInner) GetVerificationResults() []VendorResponseDTOVerificationResultsInner {
+func (o *PageVendorResponseDTODataInner) GetVerificationResults() VendorResponseDTOVerificationResultsInner {
 	if o == nil || IsNil(o.VerificationResults) {
-		var ret []VendorResponseDTOVerificationResultsInner
+		var ret VendorResponseDTOVerificationResultsInner
 		return ret
 	}
-	return o.VerificationResults
+	return *o.VerificationResults
 }
 
 // GetVerificationResultsOk returns a tuple with the VerificationResults field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PageVendorResponseDTODataInner) GetVerificationResultsOk() ([]VendorResponseDTOVerificationResultsInner, bool) {
+func (o *PageVendorResponseDTODataInner) GetVerificationResultsOk() (*VendorResponseDTOVerificationResultsInner, bool) {
 	if o == nil || IsNil(o.VerificationResults) {
 		return nil, false
 	}
@@ -666,9 +666,9 @@ func (o *PageVendorResponseDTODataInner) HasVerificationResults() bool {
 	return false
 }
 
-// SetVerificationResults gets a reference to the given []VendorResponseDTOVerificationResultsInner and assigns it to the VerificationResults field.
-func (o *PageVendorResponseDTODataInner) SetVerificationResults(v []VendorResponseDTOVerificationResultsInner) {
-	o.VerificationResults = v
+// SetVerificationResults gets a reference to the given VendorResponseDTOVerificationResultsInner and assigns it to the VerificationResults field.
+func (o *PageVendorResponseDTODataInner) SetVerificationResults(v VendorResponseDTOVerificationResultsInner) {
+	o.VerificationResults = &v
 }
 
 // GetCreatedBy returns the CreatedBy field value if set, zero value otherwise.

@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **Apr** | Pointer to **float32** | The annual percentage rate (APR). | [optional] 
 **Installments** | Pointer to **int32** | The number of installments. | [optional] 
 **BatchId** | Pointer to **string** | The batch ID. | [optional] 
+**AutopayStatus** | Pointer to **string** | The autopayStatus. | [optional] 
 **PaymentsRetained** | Pointer to **int32** | The number of payments retained. | [optional] 
 **PaymentRetainedAmount** | Pointer to **float32** | The amount retained from the payment. | [optional] 
 **RetailAgentRegisterLoginURL** | Pointer to **string** | The URL for the retail agent register login. | [optional] 
@@ -40,6 +41,7 @@ Name | Type | Description | Notes
 **IsDownPaymentRequired** | Pointer to **bool** | Indicates if a down payment is required. | [optional] 
 **IsEsignRequired** | Pointer to **bool** | Indicates if eSign is required. | [optional] 
 **IsDeleted** | Pointer to **bool** | Indicates if the quote is deleted. | [optional] 
+**OfferAutoPay** | Pointer to **bool** | The OfferAutoPay Status. | [optional] 
 **CreatedOn** | Pointer to **string** | The date when the quote was created. | [optional] 
 **CreatedBy** | Pointer to **string** | The user who created the quote. | [optional] 
 **ModifiedOn** | Pointer to **string** | The date when the quote was last modified. | [optional] 
@@ -716,6 +718,31 @@ SetBatchId sets BatchId field to given value.
 
 HasBatchId returns a boolean if a field has been set.
 
+### GetAutopayStatus
+
+`func (o *QuoteResponse) GetAutopayStatus() string`
+
+GetAutopayStatus returns the AutopayStatus field if non-nil, zero value otherwise.
+
+### GetAutopayStatusOk
+
+`func (o *QuoteResponse) GetAutopayStatusOk() (*string, bool)`
+
+GetAutopayStatusOk returns a tuple with the AutopayStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutopayStatus
+
+`func (o *QuoteResponse) SetAutopayStatus(v string)`
+
+SetAutopayStatus sets AutopayStatus field to given value.
+
+### HasAutopayStatus
+
+`func (o *QuoteResponse) HasAutopayStatus() bool`
+
+HasAutopayStatus returns a boolean if a field has been set.
+
 ### GetPaymentsRetained
 
 `func (o *QuoteResponse) GetPaymentsRetained() int32`
@@ -965,6 +992,31 @@ SetIsDeleted sets IsDeleted field to given value.
 `func (o *QuoteResponse) HasIsDeleted() bool`
 
 HasIsDeleted returns a boolean if a field has been set.
+
+### GetOfferAutoPay
+
+`func (o *QuoteResponse) GetOfferAutoPay() bool`
+
+GetOfferAutoPay returns the OfferAutoPay field if non-nil, zero value otherwise.
+
+### GetOfferAutoPayOk
+
+`func (o *QuoteResponse) GetOfferAutoPayOk() (*bool, bool)`
+
+GetOfferAutoPayOk returns a tuple with the OfferAutoPay field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOfferAutoPay
+
+`func (o *QuoteResponse) SetOfferAutoPay(v bool)`
+
+SetOfferAutoPay sets OfferAutoPay field to given value.
+
+### HasOfferAutoPay
+
+`func (o *QuoteResponse) HasOfferAutoPay() bool`
+
+HasOfferAutoPay returns a boolean if a field has been set.
 
 ### GetCreatedOn
 

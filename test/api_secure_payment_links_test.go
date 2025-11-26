@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecurePaymentLinksAPIService(t *testing.T) {
@@ -22,11 +27,34 @@ func Test_openapi_SecurePaymentLinksAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecurePaymentLinksAPIService SecurePaymentlinksDetailsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksDetailsPost(context.Background()).Execute()
+		paymentLinkId := "n8Mk49Nv"
+
+		var request openapiclient.SecurePaymentLinkRequest
+		request.PaymentLinkId = paymentLinkId
+
+		ctx := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksDetailsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecurePaymentLinkRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksDetailsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,9 +64,21 @@ func Test_openapi_SecurePaymentLinksAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentLinksAPIService SecurePaymentlinksExpirationsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksExpirationsPost(context.Background()).Execute()
+		paymentLinkId := "n8Mk49Nv"
+
+		var request openapiclient.SecurePaymentLinkRequest
+		request.PaymentLinkId = paymentLinkId
+
+		ctx := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksExpirationsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecurePaymentLinkRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksExpirationsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -48,11 +88,29 @@ func Test_openapi_SecurePaymentLinksAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentLinksAPIService SecurePaymentlinksIdPut", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
 		var id string
 
-		resp, httpRes, err := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksIdPut(context.Background(), id).Execute()
+		title := "PL-5386753092138"
+		var amount float32 = 200
+		var expireIn int32 = 7
+		expireInUnit := "6"
+
+		var request openapiclient.SecureUpdatePaymentLinkRequest
+		request.Title = &title
+		request.Amount = &amount
+		request.ExpireIn = &expireIn
+		request.ExpireInUnit = &expireInUnit
+
+		ctx := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksIdPut(context.Background(), id)
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureUpdatePaymentLinkRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksIdPutExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -62,9 +120,66 @@ func Test_openapi_SecurePaymentLinksAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentLinksAPIService SecurePaymentlinksPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksPost(context.Background()).Execute()
+		title := "PL-5386753092138"
+		merchantId := keys.XAppKey
+		paymentDescription := "Test Premium down payment."
+		var amount float32 = 200
+		var expireIn int32 = 7
+		expireInUnit := "6"
+		referenceType := "2"
+		referenceNumber := "TEST00000002"
+		referenceKey := ""
+		responseType := "1"
+		callbackApiUrl := "https://www.anddone.com"
+		callbackMessage := "Thank you for your payment!"
+		var redirectionTime float32 = 0
+
+		firstName := "Testing"
+		lastName := "Tester"
+		email := "tt@test.com"
+		phone := "9876543210"
+
+		additionalDetailsPreference := "2"
+
+		var request openapiclient.PaymentLinkRequest
+		request.Title = title
+		request.MerchantId = merchantId
+		request.PaymentDescription = &paymentDescription
+		request.Amount = amount
+		request.ExpireIn = expireIn
+		request.ExpireInUnit = expireInUnit
+		request.ReferenceType = &referenceType
+		request.ReferenceNumber = &referenceNumber
+		request.ReferenceKey = &referenceKey
+		request.ResponseType = &responseType
+		request.CallbackParameters = &openapiclient.PaymentLinkResponseCallbackParameters{
+			CallbackApiUrl:  &callbackApiUrl,
+			CallbackMessage: &callbackMessage,
+			RedirectionTime: &redirectionTime,
+		}
+		request.Customers = []openapiclient.PaymentLinkResponseCustomersInner{{
+			FirstName: &firstName,
+			LastName:  &lastName,
+			Email:     &email,
+			Phone:     &phone,
+		}}
+		request.Settings = openapiclient.PaymentLinkRequestSettings{
+			AdditionalDetailsPreference: &additionalDetailsPreference,
+			Intent: openapiclient.PaymentLinkRequestSettingsIntent{
+				PaymentTypes: []string{"ACH", "CreditCard", "DebitCard"},
+			},
+		}
+
+		ctx := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PaymentLinkRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePaymentLinksAPI.SecurePaymentlinksPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

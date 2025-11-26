@@ -69,7 +69,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -104,7 +104,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	paymentIntentRequest := *openapiclient.NewPaymentIntentRequest("Title_example", float32(123), *openapiclient.NewPaymentIntentRequestIntent(), "AdditionalDetailsPreference_example") // PaymentIntentRequest | Payment Intent Request (optional)
+	paymentIntentRequest := *openapiclient.NewPaymentIntentRequest("Title_example", float32(123), *openapiclient.NewPaymentIntentRequestIntent([]string{"PaymentTypes_example"}), "AdditionalDetailsPreference_example") // PaymentIntentRequest | Payment Intent Request (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -141,7 +141,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

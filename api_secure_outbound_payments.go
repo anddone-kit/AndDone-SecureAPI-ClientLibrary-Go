@@ -138,34 +138,6 @@ func (a *SecureOutboundPaymentsAPIService) VendorapiSecureOutboundPaymentsTimeli
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.paymentTimeLineRequestDto
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -317,34 +289,6 @@ func (a *SecureOutboundPaymentsAPIService) VendorapiSecureOutboundpaymentsCancel
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.cancelPaymentRequestDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -489,34 +433,159 @@ func (a *SecureOutboundPaymentsAPIService) VendorapiSecureOutboundpaymentsDetail
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.paymentRequestDetailDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
 	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiVendorapiSecureOutboundpaymentsImagePostRequest struct {
+	ctx context.Context
+	ApiService *SecureOutboundPaymentsAPIService
+	xApiKey *string
+	xAppKey *string
+	xVersion *float32
+	origin *string
+	paymentTimeLineRequestDto *PaymentTimeLineRequestDto
+}
+
+// an authorization header
+func (r ApiVendorapiSecureOutboundpaymentsImagePostRequest) XApiKey(xApiKey string) ApiVendorapiSecureOutboundpaymentsImagePostRequest {
+	r.xApiKey = &xApiKey
+	return r
+}
+
+// an authorization header
+func (r ApiVendorapiSecureOutboundpaymentsImagePostRequest) XAppKey(xAppKey string) ApiVendorapiSecureOutboundpaymentsImagePostRequest {
+	r.xAppKey = &xAppKey
+	return r
+}
+
+// x-version
+func (r ApiVendorapiSecureOutboundpaymentsImagePostRequest) XVersion(xVersion float32) ApiVendorapiSecureOutboundpaymentsImagePostRequest {
+	r.xVersion = &xVersion
+	return r
+}
+
+// origin
+func (r ApiVendorapiSecureOutboundpaymentsImagePostRequest) Origin(origin string) ApiVendorapiSecureOutboundpaymentsImagePostRequest {
+	r.origin = &origin
+	return r
+}
+
+// OutboundPaymentImageRequestDto
+func (r ApiVendorapiSecureOutboundpaymentsImagePostRequest) PaymentTimeLineRequestDto(paymentTimeLineRequestDto PaymentTimeLineRequestDto) ApiVendorapiSecureOutboundpaymentsImagePostRequest {
+	r.paymentTimeLineRequestDto = &paymentTimeLineRequestDto
+	return r
+}
+
+func (r ApiVendorapiSecureOutboundpaymentsImagePostRequest) Execute() (*OutboundPaymentImageResponseDTO, *http.Response, error) {
+	return r.ApiService.VendorapiSecureOutboundpaymentsImagePostExecute(r)
+}
+
+/*
+VendorapiSecureOutboundpaymentsImagePost This API gets outbound payment JPG image in Base64 string format
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiVendorapiSecureOutboundpaymentsImagePostRequest
+*/
+func (a *SecureOutboundPaymentsAPIService) VendorapiSecureOutboundpaymentsImagePost(ctx context.Context) ApiVendorapiSecureOutboundpaymentsImagePostRequest {
+	return ApiVendorapiSecureOutboundpaymentsImagePostRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return OutboundPaymentImageResponseDTO
+func (a *SecureOutboundPaymentsAPIService) VendorapiSecureOutboundpaymentsImagePostExecute(r ApiVendorapiSecureOutboundpaymentsImagePostRequest) (*OutboundPaymentImageResponseDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OutboundPaymentImageResponseDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecureOutboundPaymentsAPIService.VendorapiSecureOutboundpaymentsImagePost")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/vendorapi/secure/outboundpayments/image"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.xApiKey == nil {
+		return localVarReturnValue, nil, reportError("xApiKey is required and must be specified")
+	}
+	if r.xAppKey == nil {
+		return localVarReturnValue, nil, reportError("xAppKey is required and must be specified")
+	}
+	if r.xVersion == nil {
+		return localVarReturnValue, nil, reportError("xVersion is required and must be specified")
+	}
+	if r.origin == nil {
+		return localVarReturnValue, nil, reportError("origin is required and must be specified")
+	}
+	if r.paymentTimeLineRequestDto == nil {
+		return localVarReturnValue, nil, reportError("paymentTimeLineRequestDto is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-api-key", r.xApiKey, "simple", "")
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-app-key", r.xAppKey, "simple", "")
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-version", r.xVersion, "simple", "")
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
+	// body params
+	localVarPostBody = r.paymentTimeLineRequestDto
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -670,34 +739,6 @@ func (a *SecureOutboundPaymentsAPIService) VendorapiSecureOutboundpaymentsPostEx
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.paymentRequestDto
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -754,7 +795,10 @@ type ApiVendorapiSecureOutboundpaymentsSearchPostRequest struct {
 	startDate *string
 	endDate *string
 	searchText *string
+	startRow *int32
+	pageSize *int32
 	sortField *string
+	asc *bool
 }
 
 // an authorization header
@@ -853,9 +897,27 @@ func (r ApiVendorapiSecureOutboundpaymentsSearchPostRequest) SearchText(searchTe
 	return r
 }
 
+// sets startRow
+func (r ApiVendorapiSecureOutboundpaymentsSearchPostRequest) StartRow(startRow int32) ApiVendorapiSecureOutboundpaymentsSearchPostRequest {
+	r.startRow = &startRow
+	return r
+}
+
+// sets pageSize
+func (r ApiVendorapiSecureOutboundpaymentsSearchPostRequest) PageSize(pageSize int32) ApiVendorapiSecureOutboundpaymentsSearchPostRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
 // sets sortField
 func (r ApiVendorapiSecureOutboundpaymentsSearchPostRequest) SortField(sortField string) ApiVendorapiSecureOutboundpaymentsSearchPostRequest {
 	r.sortField = &sortField
+	return r
+}
+
+// Set Asc
+func (r ApiVendorapiSecureOutboundpaymentsSearchPostRequest) Asc(asc bool) ApiVendorapiSecureOutboundpaymentsSearchPostRequest {
+	r.asc = &asc
 	return r
 }
 
@@ -945,8 +1007,17 @@ func (a *SecureOutboundPaymentsAPIService) VendorapiSecureOutboundpaymentsSearch
 	if r.searchText != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchText", r.searchText, "form", "")
 	}
+	if r.startRow != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "startRow", r.startRow, "form", "")
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	}
 	if r.sortField != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortField", r.sortField, "form", "")
+	}
+	if r.asc != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "asc", r.asc, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -969,34 +1040,6 @@ func (a *SecureOutboundPaymentsAPIService) VendorapiSecureOutboundpaymentsSearch
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-app-key", r.xAppKey, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-version", r.xVersion, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

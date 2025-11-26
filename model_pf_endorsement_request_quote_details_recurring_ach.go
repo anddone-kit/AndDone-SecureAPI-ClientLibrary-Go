@@ -19,11 +19,11 @@ var _ MappedNullable = &PFEndorsementRequestQuoteDetailsRecurringACH{}
 
 // PFEndorsementRequestQuoteDetailsRecurringACH struct for PFEndorsementRequestQuoteDetailsRecurringACH
 type PFEndorsementRequestQuoteDetailsRecurringACH struct {
-	EnrollRecurringAch *bool `json:"EnrollRecurringAch,omitempty"`
-	BankRoutingNumber *string `json:"BankRoutingNumber,omitempty"`
-	BankAcctNumber *string `json:"BankAcctNumber,omitempty"`
-	IsCheckingAccount *bool `json:"IsCheckingAccount,omitempty"`
-	AchDisclosure *string `json:"AchDisclosure,omitempty"`
+	EnrollRecurringAch *bool `json:"enrollRecurringAch,omitempty"`
+	BankRoutingNumber *string `json:"bankRoutingNumber,omitempty"`
+	BankAcctNumber *string `json:"bankAcctNumber,omitempty"`
+	IsCheckingAccount *bool `json:"isCheckingAccount,omitempty"`
+	AchDisclosure *string `json:"achDisclosure,omitempty"`
 }
 
 // NewPFEndorsementRequestQuoteDetailsRecurringACH instantiates a new PFEndorsementRequestQuoteDetailsRecurringACH object
@@ -214,19 +214,19 @@ func (o PFEndorsementRequestQuoteDetailsRecurringACH) MarshalJSON() ([]byte, err
 func (o PFEndorsementRequestQuoteDetailsRecurringACH) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.EnrollRecurringAch) {
-		toSerialize["EnrollRecurringAch"] = o.EnrollRecurringAch
+		toSerialize["enrollRecurringAch"] = o.EnrollRecurringAch
 	}
 	if !IsNil(o.BankRoutingNumber) {
-		toSerialize["BankRoutingNumber"] = o.BankRoutingNumber
+		toSerialize["bankRoutingNumber"] = o.BankRoutingNumber
 	}
 	if !IsNil(o.BankAcctNumber) {
-		toSerialize["BankAcctNumber"] = o.BankAcctNumber
+		toSerialize["bankAcctNumber"] = o.BankAcctNumber
 	}
 	if !IsNil(o.IsCheckingAccount) {
-		toSerialize["IsCheckingAccount"] = o.IsCheckingAccount
+		toSerialize["isCheckingAccount"] = o.IsCheckingAccount
 	}
 	if !IsNil(o.AchDisclosure) {
-		toSerialize["AchDisclosure"] = o.AchDisclosure
+		toSerialize["achDisclosure"] = o.AchDisclosure
 	}
 	return toSerialize, nil
 }

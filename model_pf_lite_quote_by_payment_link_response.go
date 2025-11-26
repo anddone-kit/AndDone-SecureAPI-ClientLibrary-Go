@@ -30,7 +30,7 @@ type PFLiteQuoteByPaymentLinkResponse struct {
 	// Identifier of the merchant
 	MerchantId *string `json:"merchantId,omitempty"`
 	// Identifier of the program
-	ProgramId *float32 `json:"programId,omitempty"`
+	ProgramId *int32 `json:"programId,omitempty"`
 	// Identifier of the payment link
 	PaymentLinkId *string `json:"paymentLinkId,omitempty"`
 	// Account number
@@ -58,7 +58,7 @@ type PFLiteQuoteByPaymentLinkResponse struct {
 	// Payment amount
 	PaymentAmount *float32 `json:"paymentAmount,omitempty"`
 	// Document stamp
-	DocStamp *float32 `json:"docStamp,omitempty"`
+	DocStamp *int32 `json:"docStamp,omitempty"`
 	// First due date
 	FirstDueDate *string `json:"firstDueDate,omitempty"`
 	// Annual percentage rate
@@ -67,8 +67,10 @@ type PFLiteQuoteByPaymentLinkResponse struct {
 	Installments *int32 `json:"installments,omitempty"`
 	// Batch identifier
 	BatchId *string `json:"batchId,omitempty"`
+	// Autopayment status
+	AutopayStatus *string `json:"autopayStatus,omitempty"`
 	// Number of payments retained
-	PaymentsRetained *float32 `json:"paymentsRetained,omitempty"`
+	PaymentsRetained *int32 `json:"paymentsRetained,omitempty"`
 	// Amount retained from payments
 	PaymentRetainedAmount *float32 `json:"paymentRetainedAmount,omitempty"`
 	// URL for retail agent registration/login
@@ -283,9 +285,9 @@ func (o *PFLiteQuoteByPaymentLinkResponse) SetMerchantId(v string) {
 }
 
 // GetProgramId returns the ProgramId field value if set, zero value otherwise.
-func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramId() float32 {
+func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramId() int32 {
 	if o == nil || IsNil(o.ProgramId) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.ProgramId
@@ -293,7 +295,7 @@ func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramId() float32 {
 
 // GetProgramIdOk returns a tuple with the ProgramId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramIdOk() (*float32, bool) {
+func (o *PFLiteQuoteByPaymentLinkResponse) GetProgramIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ProgramId) {
 		return nil, false
 	}
@@ -309,8 +311,8 @@ func (o *PFLiteQuoteByPaymentLinkResponse) HasProgramId() bool {
 	return false
 }
 
-// SetProgramId gets a reference to the given float32 and assigns it to the ProgramId field.
-func (o *PFLiteQuoteByPaymentLinkResponse) SetProgramId(v float32) {
+// SetProgramId gets a reference to the given int32 and assigns it to the ProgramId field.
+func (o *PFLiteQuoteByPaymentLinkResponse) SetProgramId(v int32) {
 	o.ProgramId = &v
 }
 
@@ -763,9 +765,9 @@ func (o *PFLiteQuoteByPaymentLinkResponse) SetPaymentAmount(v float32) {
 }
 
 // GetDocStamp returns the DocStamp field value if set, zero value otherwise.
-func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStamp() float32 {
+func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStamp() int32 {
 	if o == nil || IsNil(o.DocStamp) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.DocStamp
@@ -773,7 +775,7 @@ func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStamp() float32 {
 
 // GetDocStampOk returns a tuple with the DocStamp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStampOk() (*float32, bool) {
+func (o *PFLiteQuoteByPaymentLinkResponse) GetDocStampOk() (*int32, bool) {
 	if o == nil || IsNil(o.DocStamp) {
 		return nil, false
 	}
@@ -789,8 +791,8 @@ func (o *PFLiteQuoteByPaymentLinkResponse) HasDocStamp() bool {
 	return false
 }
 
-// SetDocStamp gets a reference to the given float32 and assigns it to the DocStamp field.
-func (o *PFLiteQuoteByPaymentLinkResponse) SetDocStamp(v float32) {
+// SetDocStamp gets a reference to the given int32 and assigns it to the DocStamp field.
+func (o *PFLiteQuoteByPaymentLinkResponse) SetDocStamp(v int32) {
 	o.DocStamp = &v
 }
 
@@ -922,10 +924,42 @@ func (o *PFLiteQuoteByPaymentLinkResponse) SetBatchId(v string) {
 	o.BatchId = &v
 }
 
+// GetAutopayStatus returns the AutopayStatus field value if set, zero value otherwise.
+func (o *PFLiteQuoteByPaymentLinkResponse) GetAutopayStatus() string {
+	if o == nil || IsNil(o.AutopayStatus) {
+		var ret string
+		return ret
+	}
+	return *o.AutopayStatus
+}
+
+// GetAutopayStatusOk returns a tuple with the AutopayStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PFLiteQuoteByPaymentLinkResponse) GetAutopayStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.AutopayStatus) {
+		return nil, false
+	}
+	return o.AutopayStatus, true
+}
+
+// HasAutopayStatus returns a boolean if a field has been set.
+func (o *PFLiteQuoteByPaymentLinkResponse) HasAutopayStatus() bool {
+	if o != nil && !IsNil(o.AutopayStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutopayStatus gets a reference to the given string and assigns it to the AutopayStatus field.
+func (o *PFLiteQuoteByPaymentLinkResponse) SetAutopayStatus(v string) {
+	o.AutopayStatus = &v
+}
+
 // GetPaymentsRetained returns the PaymentsRetained field value if set, zero value otherwise.
-func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetained() float32 {
+func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetained() int32 {
 	if o == nil || IsNil(o.PaymentsRetained) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.PaymentsRetained
@@ -933,7 +967,7 @@ func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetained() float32 {
 
 // GetPaymentsRetainedOk returns a tuple with the PaymentsRetained field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetainedOk() (*float32, bool) {
+func (o *PFLiteQuoteByPaymentLinkResponse) GetPaymentsRetainedOk() (*int32, bool) {
 	if o == nil || IsNil(o.PaymentsRetained) {
 		return nil, false
 	}
@@ -949,8 +983,8 @@ func (o *PFLiteQuoteByPaymentLinkResponse) HasPaymentsRetained() bool {
 	return false
 }
 
-// SetPaymentsRetained gets a reference to the given float32 and assigns it to the PaymentsRetained field.
-func (o *PFLiteQuoteByPaymentLinkResponse) SetPaymentsRetained(v float32) {
+// SetPaymentsRetained gets a reference to the given int32 and assigns it to the PaymentsRetained field.
+func (o *PFLiteQuoteByPaymentLinkResponse) SetPaymentsRetained(v int32) {
 	o.PaymentsRetained = &v
 }
 
@@ -1518,6 +1552,9 @@ func (o PFLiteQuoteByPaymentLinkResponse) ToMap() (map[string]interface{}, error
 	}
 	if !IsNil(o.BatchId) {
 		toSerialize["batchId"] = o.BatchId
+	}
+	if !IsNil(o.AutopayStatus) {
+		toSerialize["autopayStatus"] = o.AutopayStatus
 	}
 	if !IsNil(o.PaymentsRetained) {
 		toSerialize["paymentsRetained"] = o.PaymentsRetained

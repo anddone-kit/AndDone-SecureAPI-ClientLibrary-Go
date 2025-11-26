@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 **Commercial** | Pointer to **string** | This denotes the Commercial. | [optional] 
 **Coupon** | Pointer to **string** | This denotes the Coupon. | [optional] 
 **CouponInvoicePrinted** | Pointer to **bool** | This denotes the flag if invoice printed or not. | [optional] 
-**Crd** | Pointer to **float32** | This denotes the Crd. | [optional] 
+**Crd** | Pointer to **int32** | This denotes the Crd. | [optional] 
 **Interval** | Pointer to **string** | This denotes the Interval. | [optional] 
 **Installments** | Pointer to **int32** | This denotes the number of installments. | [optional] 
-**ProgramID** | Pointer to **float32** | This denotes the program ID. | [optional] 
-**BrokerFee** | Pointer to **float32** | This denotes the broker fees. | [optional] 
+**ProgramID** | Pointer to **int32** | This denotes the program ID. | [optional] 
+**BrokerFee** | Pointer to **int32** | This denotes the broker fees. | [optional] 
 **ESignOption** | Pointer to **string** | This denotes the eSign Option. | [optional] 
 **ProcessDownPayment** | Pointer to **bool** | This denotes the flag that down payment is processed or not. | [optional] 
 **ProcessDownPaymentNoReason** | Pointer to **string** | This denotes the Process Down Payment No Reason. | [optional] 
@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **BatchID** | Pointer to **string** | This denotes the batch ID. | [optional] 
 **ReturnPFA** | Pointer to **bool** | This denotes the flag whether to return PFA or not. | [optional] 
 **EqualPayments** | Pointer to **string** | This denotes the equal payments. | [optional] 
-**QuoteExpirationDays** | Pointer to **float32** | This denotes the number of days to expire. | [optional] 
+**QuoteExpirationDays** | Pointer to **int32** | This denotes the number of days to expire. | [optional] 
 **BypassCADNB** | Pointer to **bool** | This denotes the flag whether to bypass CADNB. | [optional] 
 **AllowZeroAPR** | Pointer to **bool** | This denotes the Allow Zero APR. | [optional] 
 **AssociatedAccountNumber** | Pointer to **string** | This denotes the associated account number. | [optional] 
@@ -124,20 +124,20 @@ HasCouponInvoicePrinted returns a boolean if a field has been set.
 
 ### GetCrd
 
-`func (o *PFEndorsementRequestQuoteDetails) GetCrd() float32`
+`func (o *PFEndorsementRequestQuoteDetails) GetCrd() int32`
 
 GetCrd returns the Crd field if non-nil, zero value otherwise.
 
 ### GetCrdOk
 
-`func (o *PFEndorsementRequestQuoteDetails) GetCrdOk() (*float32, bool)`
+`func (o *PFEndorsementRequestQuoteDetails) GetCrdOk() (*int32, bool)`
 
 GetCrdOk returns a tuple with the Crd field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCrd
 
-`func (o *PFEndorsementRequestQuoteDetails) SetCrd(v float32)`
+`func (o *PFEndorsementRequestQuoteDetails) SetCrd(v int32)`
 
 SetCrd sets Crd field to given value.
 
@@ -199,20 +199,20 @@ HasInstallments returns a boolean if a field has been set.
 
 ### GetProgramID
 
-`func (o *PFEndorsementRequestQuoteDetails) GetProgramID() float32`
+`func (o *PFEndorsementRequestQuoteDetails) GetProgramID() int32`
 
 GetProgramID returns the ProgramID field if non-nil, zero value otherwise.
 
 ### GetProgramIDOk
 
-`func (o *PFEndorsementRequestQuoteDetails) GetProgramIDOk() (*float32, bool)`
+`func (o *PFEndorsementRequestQuoteDetails) GetProgramIDOk() (*int32, bool)`
 
 GetProgramIDOk returns a tuple with the ProgramID field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgramID
 
-`func (o *PFEndorsementRequestQuoteDetails) SetProgramID(v float32)`
+`func (o *PFEndorsementRequestQuoteDetails) SetProgramID(v int32)`
 
 SetProgramID sets ProgramID field to given value.
 
@@ -224,20 +224,20 @@ HasProgramID returns a boolean if a field has been set.
 
 ### GetBrokerFee
 
-`func (o *PFEndorsementRequestQuoteDetails) GetBrokerFee() float32`
+`func (o *PFEndorsementRequestQuoteDetails) GetBrokerFee() int32`
 
 GetBrokerFee returns the BrokerFee field if non-nil, zero value otherwise.
 
 ### GetBrokerFeeOk
 
-`func (o *PFEndorsementRequestQuoteDetails) GetBrokerFeeOk() (*float32, bool)`
+`func (o *PFEndorsementRequestQuoteDetails) GetBrokerFeeOk() (*int32, bool)`
 
 GetBrokerFeeOk returns a tuple with the BrokerFee field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBrokerFee
 
-`func (o *PFEndorsementRequestQuoteDetails) SetBrokerFee(v float32)`
+`func (o *PFEndorsementRequestQuoteDetails) SetBrokerFee(v int32)`
 
 SetBrokerFee sets BrokerFee field to given value.
 
@@ -474,20 +474,20 @@ HasEqualPayments returns a boolean if a field has been set.
 
 ### GetQuoteExpirationDays
 
-`func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDays() float32`
+`func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDays() int32`
 
 GetQuoteExpirationDays returns the QuoteExpirationDays field if non-nil, zero value otherwise.
 
 ### GetQuoteExpirationDaysOk
 
-`func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDaysOk() (*float32, bool)`
+`func (o *PFEndorsementRequestQuoteDetails) GetQuoteExpirationDaysOk() (*int32, bool)`
 
 GetQuoteExpirationDaysOk returns a tuple with the QuoteExpirationDays field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuoteExpirationDays
 
-`func (o *PFEndorsementRequestQuoteDetails) SetQuoteExpirationDays(v float32)`
+`func (o *PFEndorsementRequestQuoteDetails) SetQuoteExpirationDays(v int32)`
 
 SetQuoteExpirationDays sets QuoteExpirationDays field to given value.
 

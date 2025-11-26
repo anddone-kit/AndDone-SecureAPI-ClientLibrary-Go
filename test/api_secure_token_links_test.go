@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecureTokenLinksAPIService(t *testing.T) {
@@ -22,11 +27,34 @@ func Test_openapi_SecureTokenLinksAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecureTokenLinksAPIService SecureTokenlinksDetailsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksDetailsPost(context.Background()).Execute()
+		tokenLinkId := "68KVRPKx"
+
+		var request openapiclient.SecureTokenLinkRequest
+		request.TokenLinkId = tokenLinkId
+
+		ctx := apiClient.SecureTokenLinksAPI.SecureTokenlinksDetailsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureTokenLinkRequest(request)
+
+		resp, httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksDetailsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,9 +64,21 @@ func Test_openapi_SecureTokenLinksAPIService(t *testing.T) {
 
 	t.Run("Test SecureTokenLinksAPIService SecureTokenlinksExpirationsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksExpirationsPost(context.Background()).Execute()
+		tokenLinkId := "68KVRPKx"
+
+		var request openapiclient.SecureTokenLinkRequest
+		request.TokenLinkId = tokenLinkId
+
+		ctx := apiClient.SecureTokenLinksAPI.SecureTokenlinksExpirationsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureTokenLinkRequest(request)
+
+		resp, httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksExpirationsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -48,9 +88,15 @@ func Test_openapi_SecureTokenLinksAPIService(t *testing.T) {
 
 	t.Run("Test SecureTokenLinksAPIService SecureTokenlinksListPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksListPost(context.Background()).Execute()
+		ctx := apiClient.SecureTokenLinksAPI.SecureTokenlinksListPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+
+		resp, httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksListPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -60,9 +106,30 @@ func Test_openapi_SecureTokenLinksAPIService(t *testing.T) {
 
 	t.Run("Test SecureTokenLinksAPIService SecureTokenlinksPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksPost(context.Background()).Execute()
+		merchantId := keys.XAppKey
+		title := "Go TL 001"
+		var intent openapiclient.TokenLinkSecureRequestIntent
+		intent.PaymentTypes = []string{"ACH", "CreditCard", "DebitCard"}
+		var expireIn int32 = 7
+		expireInUnit := "4"
+
+		var request openapiclient.TokenLinkSecureRequest
+		request.MerchantId = &merchantId
+		request.Title = title
+		request.Intent = intent
+		request.ExpireIn = expireIn
+		request.ExpireInUnit = expireInUnit
+
+		ctx := apiClient.SecureTokenLinksAPI.SecureTokenlinksPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.TokenLinkSecureRequest(request)
+
+		resp, httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -72,9 +139,28 @@ func Test_openapi_SecureTokenLinksAPIService(t *testing.T) {
 
 	t.Run("Test SecureTokenLinksAPIService SecureTokenlinksPut", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksPut(context.Background()).Execute()
+		tokenLinkId := "ZdmJLjwv"
+		var expireIn int32 = 8
+		expireInUnit := "4"
+		var intent openapiclient.PaymentIntentRequestIntent
+		intent.PaymentTypes = []string{"ACH", "CreditCard", "DebitCard"}
+
+		var request openapiclient.SecureTokenLinkUpdateRequest
+		request.TokenLinkId = tokenLinkId
+		request.ExpireIn = expireIn
+		request.ExpireInUnit = expireInUnit
+		request.Intent = intent
+
+		ctx := apiClient.SecureTokenLinksAPI.SecureTokenlinksPut(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureTokenLinkUpdateRequest(request)
+
+		httpRes, err := apiClient.SecureTokenLinksAPI.SecureTokenlinksPutExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)

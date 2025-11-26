@@ -30,7 +30,7 @@ type PaymentLinkResponse struct {
 	ExpireInUnit *string `json:"expireInUnit,omitempty"`
 	ExpireOn *string `json:"expireOn,omitempty"`
 	Payments []PaymentLinkResponsePaymentsInner `json:"payments,omitempty"`
-	NoOfPaymentMade *float32 `json:"noOfPaymentMade,omitempty"`
+	NoOfPaymentMade *int32 `json:"noOfPaymentMade,omitempty"`
 	TotalPaidAmount *float32 `json:"totalPaidAmount,omitempty"`
 	LinkStatus *string `json:"linkStatus,omitempty"`
 	InvoiceNumber *string `json:"invoiceNumber,omitempty"`
@@ -432,9 +432,9 @@ func (o *PaymentLinkResponse) SetPayments(v []PaymentLinkResponsePaymentsInner) 
 }
 
 // GetNoOfPaymentMade returns the NoOfPaymentMade field value if set, zero value otherwise.
-func (o *PaymentLinkResponse) GetNoOfPaymentMade() float32 {
+func (o *PaymentLinkResponse) GetNoOfPaymentMade() int32 {
 	if o == nil || IsNil(o.NoOfPaymentMade) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.NoOfPaymentMade
@@ -442,7 +442,7 @@ func (o *PaymentLinkResponse) GetNoOfPaymentMade() float32 {
 
 // GetNoOfPaymentMadeOk returns a tuple with the NoOfPaymentMade field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentLinkResponse) GetNoOfPaymentMadeOk() (*float32, bool) {
+func (o *PaymentLinkResponse) GetNoOfPaymentMadeOk() (*int32, bool) {
 	if o == nil || IsNil(o.NoOfPaymentMade) {
 		return nil, false
 	}
@@ -458,8 +458,8 @@ func (o *PaymentLinkResponse) HasNoOfPaymentMade() bool {
 	return false
 }
 
-// SetNoOfPaymentMade gets a reference to the given float32 and assigns it to the NoOfPaymentMade field.
-func (o *PaymentLinkResponse) SetNoOfPaymentMade(v float32) {
+// SetNoOfPaymentMade gets a reference to the given int32 and assigns it to the NoOfPaymentMade field.
+func (o *PaymentLinkResponse) SetNoOfPaymentMade(v int32) {
 	o.NoOfPaymentMade = &v
 }
 

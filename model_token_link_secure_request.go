@@ -26,7 +26,7 @@ type TokenLinkSecureRequest struct {
 	ExpireIn int32 `json:"expireIn"`
 	ExpireInUnit string `json:"expireInUnit"`
 	ResponseType *string `json:"responseType,omitempty"`
-	Intent TokenLinkSecureRequestIntent `json:"intent"`
+	Intent PaymentIntentRequestIntent `json:"intent"`
 	CallbackParameters *PaymentLinkResponseCallbackParameters `json:"callbackParameters,omitempty"`
 	Customers []TokenLinkSecureRequestCustomersInner `json:"customers,omitempty"`
 }
@@ -37,7 +37,7 @@ type _TokenLinkSecureRequest TokenLinkSecureRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTokenLinkSecureRequest(title string, expireIn int32, expireInUnit string, intent TokenLinkSecureRequestIntent) *TokenLinkSecureRequest {
+func NewTokenLinkSecureRequest(title string, expireIn int32, expireInUnit string, intent PaymentIntentRequestIntent) *TokenLinkSecureRequest {
 	this := TokenLinkSecureRequest{}
 	this.Title = title
 	this.ExpireIn = expireIn
@@ -191,9 +191,9 @@ func (o *TokenLinkSecureRequest) SetResponseType(v string) {
 }
 
 // GetIntent returns the Intent field value
-func (o *TokenLinkSecureRequest) GetIntent() TokenLinkSecureRequestIntent {
+func (o *TokenLinkSecureRequest) GetIntent() PaymentIntentRequestIntent {
 	if o == nil {
-		var ret TokenLinkSecureRequestIntent
+		var ret PaymentIntentRequestIntent
 		return ret
 	}
 
@@ -202,7 +202,7 @@ func (o *TokenLinkSecureRequest) GetIntent() TokenLinkSecureRequestIntent {
 
 // GetIntentOk returns a tuple with the Intent field value
 // and a boolean to check if the value has been set.
-func (o *TokenLinkSecureRequest) GetIntentOk() (*TokenLinkSecureRequestIntent, bool) {
+func (o *TokenLinkSecureRequest) GetIntentOk() (*PaymentIntentRequestIntent, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -210,7 +210,7 @@ func (o *TokenLinkSecureRequest) GetIntentOk() (*TokenLinkSecureRequestIntent, b
 }
 
 // SetIntent sets field value
-func (o *TokenLinkSecureRequest) SetIntent(v TokenLinkSecureRequestIntent) {
+func (o *TokenLinkSecureRequest) SetIntent(v PaymentIntentRequestIntent) {
 	o.Intent = v
 }
 

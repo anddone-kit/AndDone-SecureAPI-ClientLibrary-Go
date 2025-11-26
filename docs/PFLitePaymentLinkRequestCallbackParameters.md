@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **ReferenceNo** | Pointer to **string** |  | [optional] 
 **ReferenceType** | Pointer to **string** |  | [optional] 
 **TransactionId** | Pointer to **string** |  | [optional] 
-**RedirectionTime** | Pointer to **float32** |  | [optional] 
+**RedirectionTime** | Pointer to **int32** |  | [optional] 
 
 ## Methods
 
@@ -209,20 +209,20 @@ HasTransactionId returns a boolean if a field has been set.
 
 ### GetRedirectionTime
 
-`func (o *PFLitePaymentLinkRequestCallbackParameters) GetRedirectionTime() float32`
+`func (o *PFLitePaymentLinkRequestCallbackParameters) GetRedirectionTime() int32`
 
 GetRedirectionTime returns the RedirectionTime field if non-nil, zero value otherwise.
 
 ### GetRedirectionTimeOk
 
-`func (o *PFLitePaymentLinkRequestCallbackParameters) GetRedirectionTimeOk() (*float32, bool)`
+`func (o *PFLitePaymentLinkRequestCallbackParameters) GetRedirectionTimeOk() (*int32, bool)`
 
 GetRedirectionTimeOk returns a tuple with the RedirectionTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRedirectionTime
 
-`func (o *PFLitePaymentLinkRequestCallbackParameters) SetRedirectionTime(v float32)`
+`func (o *PFLitePaymentLinkRequestCallbackParameters) SetRedirectionTime(v int32)`
 
 SetRedirectionTime sets RedirectionTime field to given value.
 

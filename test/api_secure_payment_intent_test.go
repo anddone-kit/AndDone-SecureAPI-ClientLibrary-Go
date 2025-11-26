@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecurePaymentIntentAPIService(t *testing.T) {
@@ -22,11 +27,31 @@ func Test_openapi_SecurePaymentIntentAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test SecurePaymentIntentAPIService SecurePaymentintentsExpirationsPost", func(t *testing.T) {
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
 
-		t.Skip("skip test")  // remove to run test
+	var keys Key
 
-		resp, httpRes, err := apiClient.SecurePaymentIntentAPI.SecurePaymentintentsExpirationsPost(context.Background()).Execute()
+	json.Unmarshal(byteValue, &keys)
+
+	t.Run("Test SecurePaymentIntentAPIService SecurePaymentintentsExpirationsididPost", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var id string = "Dv4DAKJv"
+
+		ctx := apiClient.SecurePaymentIntentAPI.SecurePaymentintentsExpirationsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.Id(id)
+
+		resp, httpRes, err := apiClient.SecurePaymentIntentAPI.SecurePaymentintentsExpirationsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,13 +61,58 @@ func Test_openapi_SecurePaymentIntentAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentIntentAPIService SecurePaymentintentsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		// t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentIntentAPI.SecurePaymentintentsPost(context.Background()).Execute()
+		// var amount float32 = 1000
+		// title := "Go PI 001"
+		// shortDescription := "shortDescription"
+		// paymentDescription := "paymentDescription"
+		// invoiceNumber := "golang"
+		// expiresIn := "30000"
+		// enablePremiumFinance := true
+
+		// var request openapiclient.PaymentIntentRequest
+		// request.Amount = amount
+		// request.Title = title
+		// request.ShortDescription = &shortDescription
+		// request.PaymentDescription = &paymentDescription
+		// request.InvoiceNumber = &invoiceNumber
+		// request.ExpiresIn = &expiresIn
+		// request.EnablePremiumFinance = &enablePremiumFinance
+		// request.Intent = openapiclient.PaymentIntentRequestIntent{
+		// 	PaymentTypes: []string{"CreditCard"},
+		// }
+
+		data := `{
+			"saveForFuture": true,
+			"amount": 1000,
+			"title": "API Explorer Go Test 003",
+			"shortDescription": "shortDescription",
+			"paymentDescription": "paymentDescription",
+			"invoiceNumber": "postman",
+			"expiresIn": "300000",
+			"intent": {
+				"paymentTypes": ["CreditCard"]
+			},
+			"enablePremiumFinance": true,
+			"additionalDetailsPreference": "NoAdditionalDetails"
+		}`
+
+		var requestBody openapiclient.PaymentIntentRequest
+		json.Unmarshal([]byte(data), &requestBody)
+
+		ctx := apiClient.SecurePaymentIntentAPI.SecurePaymentintentsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PaymentIntentRequest(requestBody)
+
+		resp, httpRes, err := apiClient.SecurePaymentIntentAPI.SecurePaymentintentsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
+		assert.Equal(t, 201, httpRes.StatusCode)
 
 	})
 

@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 **MerchantId** | **string** |  | 
 **Title** | **string** |  | 
 **Amount** | **float32** |  | 
-**PaymentDescription** | Pointer to **string** |  | [optional] 
+**PaymentDescription** | **string** |  | 
 **Customers** | Pointer to [**[]PaymentLinkResponseCustomersInner**](PaymentLinkResponseCustomersInner.md) |  | [optional] 
 **InvoiceNumber** | Pointer to **string** |  | [optional] 
-**ExpireBy** | Pointer to **float32** |  | [optional] 
+**ExpireBy** | Pointer to **int32** |  | [optional] 
 **ExpireIn** | **int32** |  | 
 **ExpireInUnit** | **string** |  | 
 **ExpireOn** | Pointer to **string** |  | [optional] 
@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **ReferenceType** | Pointer to **string** |  | [optional] 
 **ReferenceNumber** | Pointer to **string** |  | [optional] 
 **ReferenceKey** | Pointer to **string** |  | [optional] 
-**ReferenceDataList** | [**[]PaymentLinkResponseReferenceDataListInner**](PaymentLinkResponseReferenceDataListInner.md) |  | 
+**ReferenceDataList** | [**[]PaymentLinkRequestReferenceDataListInner**](PaymentLinkRequestReferenceDataListInner.md) |  | 
 **EnablePremiumFinance** | Pointer to **bool** |  | [optional] 
 **SuppressTechnologyFee** | Pointer to **bool** |  | [optional] 
 **OverrideTechnologyFee** | Pointer to **float32** |  | [optional] 
@@ -41,7 +41,7 @@ Name | Type | Description | Notes
 
 ### NewPaymentLinkRequest
 
-`func NewPaymentLinkRequest(merchantId string, title string, amount float32, expireIn int32, expireInUnit string, settings PaymentLinkRequestSettings, referenceDataList []PaymentLinkResponseReferenceDataListInner, ) *PaymentLinkRequest`
+`func NewPaymentLinkRequest(merchantId string, title string, amount float32, paymentDescription string, expireIn int32, expireInUnit string, settings PaymentLinkRequestSettings, referenceDataList []PaymentLinkRequestReferenceDataListInner, ) *PaymentLinkRequest`
 
 NewPaymentLinkRequest instantiates a new PaymentLinkRequest object
 This constructor will assign default values to properties that have it defined,
@@ -135,11 +135,6 @@ and a boolean to check if the value has been set.
 
 SetPaymentDescription sets PaymentDescription field to given value.
 
-### HasPaymentDescription
-
-`func (o *PaymentLinkRequest) HasPaymentDescription() bool`
-
-HasPaymentDescription returns a boolean if a field has been set.
 
 ### GetCustomers
 
@@ -193,20 +188,20 @@ HasInvoiceNumber returns a boolean if a field has been set.
 
 ### GetExpireBy
 
-`func (o *PaymentLinkRequest) GetExpireBy() float32`
+`func (o *PaymentLinkRequest) GetExpireBy() int32`
 
 GetExpireBy returns the ExpireBy field if non-nil, zero value otherwise.
 
 ### GetExpireByOk
 
-`func (o *PaymentLinkRequest) GetExpireByOk() (*float32, bool)`
+`func (o *PaymentLinkRequest) GetExpireByOk() (*int32, bool)`
 
 GetExpireByOk returns a tuple with the ExpireBy field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExpireBy
 
-`func (o *PaymentLinkRequest) SetExpireBy(v float32)`
+`func (o *PaymentLinkRequest) SetExpireBy(v int32)`
 
 SetExpireBy sets ExpireBy field to given value.
 
@@ -603,20 +598,20 @@ HasReferenceKey returns a boolean if a field has been set.
 
 ### GetReferenceDataList
 
-`func (o *PaymentLinkRequest) GetReferenceDataList() []PaymentLinkResponseReferenceDataListInner`
+`func (o *PaymentLinkRequest) GetReferenceDataList() []PaymentLinkRequestReferenceDataListInner`
 
 GetReferenceDataList returns the ReferenceDataList field if non-nil, zero value otherwise.
 
 ### GetReferenceDataListOk
 
-`func (o *PaymentLinkRequest) GetReferenceDataListOk() (*[]PaymentLinkResponseReferenceDataListInner, bool)`
+`func (o *PaymentLinkRequest) GetReferenceDataListOk() (*[]PaymentLinkRequestReferenceDataListInner, bool)`
 
 GetReferenceDataListOk returns a tuple with the ReferenceDataList field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReferenceDataList
 
-`func (o *PaymentLinkRequest) SetReferenceDataList(v []PaymentLinkResponseReferenceDataListInner)`
+`func (o *PaymentLinkRequest) SetReferenceDataList(v []PaymentLinkRequestReferenceDataListInner)`
 
 SetReferenceDataList sets ReferenceDataList field to given value.
 

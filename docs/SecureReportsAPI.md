@@ -31,7 +31,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	reportDownloadRequest := *openapiclient.NewReportDownloadRequest() // ReportDownloadRequest | ReportDownloadRequest (optional)
+	reportDownloadRequest := *openapiclient.NewReportDownloadRequest("ReportId_example") // ReportDownloadRequest | ReportDownloadRequest (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

@@ -73,7 +73,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -145,7 +145,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -217,7 +217,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -252,7 +252,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	vendorRequestDTO := *openapiclient.NewVendorRequestDTO("VendorName_example", "VendorDbName_example", "LegalEntityType_example", "PaymentMethodType_example", "NotificationType_example", "PhoneNumber_example", "Email_example", *openapiclient.NewVendorRequestDTOPhysicalAddress("Attention_example", "AddressLine1_example", "City_example", "State_example", "Country_example", "PostalCode_example", "AddressSource_example")) // VendorRequestDTO | VendorRequestDTO
+	vendorRequestDTO := *openapiclient.NewVendorRequestDTO("VendorName_example", "LegalEntityType_example", "PaymentMethodType_example", "NotificationType_example", "PhoneNumber_example", "Email_example", *openapiclient.NewVendorRequestDTOPhysicalAddress("Attention_example", "AddressLine1_example", "City_example", "State_example", "Country_example", "PostalCode_example", "AddressSource_example")) // VendorRequestDTO | VendorRequestDTO
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -289,7 +289,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -332,10 +332,10 @@ func main() {
 	createdBy := "createdBy_example" // string | Set createdBy (optional)
 	startDate := "startDate_example" // string | set start Date (optional)
 	endDate := "endDate_example" // string | set end Date (optional)
-	pageSize := float32(8.14) // float32 | Set PageSize (optional)
+	pageSize := int32(56) // int32 | Set PageSize (optional)
 	searchText := "searchText_example" // string | search Text (optional)
 	sortField := "sortField_example" // string | Set SortField (optional)
-	startRow := "startRow_example" // string | Set StartRow (optional)
+	startRow := int32(56) // int32 | Set StartRow (optional)
 	asc := true // bool | Set Asc (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -373,10 +373,10 @@ Name | Type | Description  | Notes
  **createdBy** | **string** | Set createdBy | 
  **startDate** | **string** | set start Date | 
  **endDate** | **string** | set end Date | 
- **pageSize** | **float32** | Set PageSize | 
+ **pageSize** | **int32** | Set PageSize | 
  **searchText** | **string** | search Text | 
  **sortField** | **string** | Set SortField | 
- **startRow** | **string** | Set StartRow | 
+ **startRow** | **int32** | Set StartRow | 
  **asc** | **bool** | Set Asc | 
 
 ### Return type
@@ -385,7 +385,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -455,7 +455,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -527,7 +527,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -597,7 +597,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

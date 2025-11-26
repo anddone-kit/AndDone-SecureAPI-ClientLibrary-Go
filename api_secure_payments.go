@@ -51,7 +51,7 @@ type ApiSecurePaymentsExportPostRequest struct {
 	exportToPDF *bool
 	transactionOrigins *string
 	transactionSourceType *string
-	sourceId *float32
+	sourceId *int32
 	traceNumbers *string
 	binNumber *string
 	processMethod *string
@@ -69,7 +69,7 @@ type ApiSecurePaymentsExportPostRequest struct {
 	batchId *string
 	sortField *string
 	startRow *int32
-	pageSize *float32
+	pageSize *int32
 	asc *bool
 }
 
@@ -230,7 +230,7 @@ func (r ApiSecurePaymentsExportPostRequest) TransactionSourceType(transactionSou
 }
 
 // Set SourceId
-func (r ApiSecurePaymentsExportPostRequest) SourceId(sourceId float32) ApiSecurePaymentsExportPostRequest {
+func (r ApiSecurePaymentsExportPostRequest) SourceId(sourceId int32) ApiSecurePaymentsExportPostRequest {
 	r.sourceId = &sourceId
 	return r
 }
@@ -338,7 +338,7 @@ func (r ApiSecurePaymentsExportPostRequest) StartRow(startRow int32) ApiSecurePa
 }
 
 // Set PageSize
-func (r ApiSecurePaymentsExportPostRequest) PageSize(pageSize float32) ApiSecurePaymentsExportPostRequest {
+func (r ApiSecurePaymentsExportPostRequest) PageSize(pageSize int32) ApiSecurePaymentsExportPostRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -544,34 +544,6 @@ func (a *SecurePaymentsAPIService) SecurePaymentsExportPostExecute(r ApiSecurePa
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-app-key", r.xAppKey, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-version", r.xVersion, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -716,34 +688,6 @@ func (a *SecurePaymentsAPIService) SecurePaymentsPostExecute(r ApiSecurePayments
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.paymentRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -810,7 +754,7 @@ type ApiSecurePaymentsSearchPostRequest struct {
 	exportToPDF *bool
 	transactionOrigins *string
 	transactionSourceType *string
-	sourceId *float32
+	sourceId *int32
 	traceNumbers *string
 	binNumber *string
 	processMethod *string
@@ -826,9 +770,10 @@ type ApiSecurePaymentsSearchPostRequest struct {
 	paymentCategories *string
 	suppressTechnologyFee *bool
 	batchId *string
+	transactionsCount *bool
 	sortField *string
 	startRow *int32
-	pageSize *float32
+	pageSize *int32
 	asc *bool
 }
 
@@ -989,7 +934,7 @@ func (r ApiSecurePaymentsSearchPostRequest) TransactionSourceType(transactionSou
 }
 
 // Set SourceId
-func (r ApiSecurePaymentsSearchPostRequest) SourceId(sourceId float32) ApiSecurePaymentsSearchPostRequest {
+func (r ApiSecurePaymentsSearchPostRequest) SourceId(sourceId int32) ApiSecurePaymentsSearchPostRequest {
 	r.sourceId = &sourceId
 	return r
 }
@@ -1084,6 +1029,12 @@ func (r ApiSecurePaymentsSearchPostRequest) BatchId(batchId string) ApiSecurePay
 	return r
 }
 
+// Set whether to return only the transactions count
+func (r ApiSecurePaymentsSearchPostRequest) TransactionsCount(transactionsCount bool) ApiSecurePaymentsSearchPostRequest {
+	r.transactionsCount = &transactionsCount
+	return r
+}
+
 // SortField
 func (r ApiSecurePaymentsSearchPostRequest) SortField(sortField string) ApiSecurePaymentsSearchPostRequest {
 	r.sortField = &sortField
@@ -1097,7 +1048,7 @@ func (r ApiSecurePaymentsSearchPostRequest) StartRow(startRow int32) ApiSecurePa
 }
 
 // Set PageSize
-func (r ApiSecurePaymentsSearchPostRequest) PageSize(pageSize float32) ApiSecurePaymentsSearchPostRequest {
+func (r ApiSecurePaymentsSearchPostRequest) PageSize(pageSize int32) ApiSecurePaymentsSearchPostRequest {
 	r.pageSize = &pageSize
 	return r
 }
@@ -1272,6 +1223,9 @@ func (a *SecurePaymentsAPIService) SecurePaymentsSearchPostExecute(r ApiSecurePa
 	if r.batchId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "batchId", r.batchId, "form", "")
 	}
+	if r.transactionsCount != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "transactionsCount", r.transactionsCount, "form", "")
+	}
 	if r.sortField != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortField", r.sortField, "form", "")
 	}
@@ -1305,34 +1259,6 @@ func (a *SecurePaymentsAPIService) SecurePaymentsSearchPostExecute(r ApiSecurePa
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-app-key", r.xAppKey, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "x-version", r.xVersion, "simple", "")
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1486,34 +1412,6 @@ func (a *SecurePaymentsAPIService) SecurePaymentsdetailsPostExecute(r ApiSecureP
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
 	// body params
 	localVarPostBody = r.securePaymentDetailsRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-api-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-api-key"] = key
-			}
-		}
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["x-app-key"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["x-app-key"] = key
-			}
-		}
-	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
@@ -22,11 +27,35 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test SecureEmbeddedPremiumFinanceAPIService SecureEpfMerchantsQuotesPolicyPut", func(t *testing.T) {
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
 
-		t.Skip("skip test")  // remove to run test
+	var keys Key
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfMerchantsQuotesPolicyPut(context.Background()).Execute()
+	json.Unmarshal(byteValue, &keys)
+
+	t.Run("Test SecureEmbeddedPremiumFinanceAPIService SecureMerchantsEpfQuotesPolicyPut", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var request openapiclient.PFPolicyUpdateRequestDTO
+		request.QuoteKey = 28283515
+		request.Premium = 9000
+		request.Category = "FIRE"
+		request.NewPolicyNumber = "1256"
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfMerchantsQuotesPolicyPut(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFPolicyUpdateRequestDTO(request)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfMerchantsQuotesPolicyPutExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,9 +65,21 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 
 	t.Run("Test SecureEmbeddedPremiumFinanceAPIService SecureEpfQuotesBookingPut", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesBookingPut(context.Background()).Execute()
+		var quoteKey int32 = 28283515
+
+		var request openapiclient.PFQuoteBookingRequest
+		request.QuoteKey = quoteKey
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesBookingPut(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFQuoteBookingRequest(request)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesBookingPutExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -48,9 +89,29 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 
 	t.Run("Test SecureEmbeddedPremiumFinanceAPIService SecureEpfQuotesCaptureesignPut", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesCaptureesignPut(context.Background()).Execute()
+		merchantToken := keys.XAppKey
+		ipAddress := "101.205.12.14"
+		macAddress := "12-34-56-78-9A-BC"
+		captchaToken := "rewgwgwehrtehwytrbwbtyjcxcvnt"
+
+		var request openapiclient.PFQuoteEsignRequest
+		request.MerchantToken = &merchantToken
+		request.QuoteKey = "28283514"
+		request.InsuredName = "John"
+		request.IpAddress = &ipAddress
+		request.MacAddress = &macAddress
+		request.CaptchaToken = &captchaToken
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesCaptureesignPut(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PFQuoteEsignRequest(request)
+
+		httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesCaptureesignPutExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -59,9 +120,99 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 
 	t.Run("Test SecureEmbeddedPremiumFinanceAPIService SecureEpfQuotesGeneratePost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesGeneratePost(context.Background()).Execute()
+		batchId := "Batch-00543738"
+		downPaymentMethod := "BOTH"
+		downPaymentPaidBy := "Insured"
+
+		insuredName := "Sam"
+		insuredAddress1 := "1055 Broadway"
+		insuredCity := "Kansas City"
+		insuredState := "MO"
+		insuredZip := "64105"
+
+		agentName := "Insurance Agency"
+		agentAddress1 := "PO Box 486"
+		agentCity := "Kansas City"
+		agentState := "KY"
+		agentZip := "64105"
+
+		uniqueId := keys.XAppKey
+		agentCustomerNumber := "Suyash"
+
+		companyId := "LIC"
+		companyName := "LEXINGTON INSURANCE COMPANY"
+		companyCity := "Kansas City"
+		companyState := "MO"
+
+		var policyID int32 = 2
+		var term int32 = 12
+		var zero float32 = 0
+		expirationDate := "2025-12-01T00:00:00"
+
+		email := "dylan.smith@fmkagency.com"
+
+		var request openapiclient.QuoteRequest
+		request.PaymentIntentId = "78EQV6V8"
+		request.Details = openapiclient.QuoteRequestDetails{
+			ProgramIDs:        []int32{82262},
+			BatchID:           &batchId,
+			DownPaymentMethod: &downPaymentMethod,
+			DownPaymentPaidBy: &downPaymentPaidBy,
+		}
+		request.Insured = openapiclient.QuoteRequestInsured{
+			UniqueId:            &uniqueId,
+			AgentCustomerNumber: &agentCustomerNumber,
+			Email:               "dylan.smith@fmkagency.com",
+			Address: openapiclient.QuoteRequestInsuredAddress{
+				Name:     insuredName,
+				Address1: insuredAddress1,
+				City:     insuredCity,
+				State:    insuredState,
+				Zip:      insuredZip,
+			},
+		}
+		request.Agent = openapiclient.QuoteRequestAgent{
+			UniqueID: &uniqueId,
+			Email:    &email,
+			Address: &openapiclient.QuoteRequestAgentAddress{
+				Name:     agentName,
+				Address1: agentAddress1,
+				City:     &agentCity,
+				State:    &agentState,
+				Zip:      &agentZip,
+			},
+		}
+		request.Policies = []openapiclient.QuoteRequestPoliciesInner{
+			{
+				PolicyID:         &policyID,
+				Premium:          1000,
+				Fee:              &zero,
+				Tax:              &zero,
+				Coverage:         "FIRE",
+				EffectiveDate:    "2024-12-01T00:00:00",
+				ExpirationDate:   &expirationDate,
+				Term:             &term,
+				MinimumEarned:    &zero,
+				MinimumLiability: &zero,
+				Company: openapiclient.QuoteRequestPoliciesInnerCompany{
+					UniqueId: companyId,
+					Name:     companyName,
+					City:     &companyCity,
+					State:    &companyState,
+				},
+			},
+		}
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesGeneratePost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.QuoteRequest(request)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesGeneratePostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -71,9 +222,19 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 
 	t.Run("Test SecureEmbeddedPremiumFinanceAPIService SecureEpfQuotesIntentPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesIntentPost(context.Background()).Execute()
+		var request openapiclient.GetQuoteRequest
+		request.PaymentIntentId = "Gx1XY4nv"
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesIntentPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.GetQuoteRequest(request)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesIntentPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -83,9 +244,21 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 
 	t.Run("Test SecureEmbeddedPremiumFinanceAPIService SecureEpfQuotesPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesPost(context.Background()).Execute()
+		quoteKey := "28283514"
+
+		var request openapiclient.GetQuoteKeyRequest
+		request.QuoteKey = quoteKey
+
+		ctx := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.GetQuoteKeyRequest(request)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfQuotesPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -95,14 +268,19 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 
 	t.Run("Test SecureEmbeddedPremiumFinanceAPIService SecureEpfRetrievepfaPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfRetrievepfaPost(context.Background()).Execute()
+		ctx := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfRetrievepfaPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+
+		resp, httpRes, err := apiClient.SecureEmbeddedPremiumFinanceAPI.SecureEpfRetrievepfaPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
-
 }

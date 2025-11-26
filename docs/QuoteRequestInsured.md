@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Email** | **string** |  | 
 **CareOf** | Pointer to **string** |  | [optional] 
 **UniqueId** | Pointer to **string** |  | [optional] 
-**Address** | [**QuoteRequestInsuredAddress**](QuoteRequestInsuredAddress.md) |  | 
+**Address** | Pointer to [**QuoteRequestInsuredAddress**](QuoteRequestInsuredAddress.md) |  | [optional] 
 **HasDataChangeAgentCustomerNumber** | Pointer to **bool** |  | [optional] 
 **HasDataChangeName** | Pointer to **bool** |  | [optional] 
 **HasDataChangeAddress1** | Pointer to **bool** |  | [optional] 
@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewQuoteRequestInsured
 
-`func NewQuoteRequestInsured(email string, address QuoteRequestInsuredAddress, ) *QuoteRequestInsured`
+`func NewQuoteRequestInsured(email string, ) *QuoteRequestInsured`
 
 NewQuoteRequestInsured instantiates a new QuoteRequestInsured object
 This constructor will assign default values to properties that have it defined,
@@ -154,6 +154,11 @@ and a boolean to check if the value has been set.
 
 SetAddress sets Address field to given value.
 
+### HasAddress
+
+`func (o *QuoteRequestInsured) HasAddress() bool`
+
+HasAddress returns a boolean if a field has been set.
 
 ### GetHasDataChangeAgentCustomerNumber
 

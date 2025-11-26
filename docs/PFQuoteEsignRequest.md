@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **MacAddress** | Pointer to **string** | This denotes the MAC address of the client. | [optional] 
 **CaptchaToken** | Pointer to **string** | This denotes the captchaToken. | [optional] 
 **ActionName** | Pointer to **string** | This denotes the action name. | [optional] 
+**IsSignAPA** | Pointer to **bool** | This denotes isSignAPA status. | [optional] 
 
 ## Methods
 
@@ -195,6 +196,31 @@ SetActionName sets ActionName field to given value.
 `func (o *PFQuoteEsignRequest) HasActionName() bool`
 
 HasActionName returns a boolean if a field has been set.
+
+### GetIsSignAPA
+
+`func (o *PFQuoteEsignRequest) GetIsSignAPA() bool`
+
+GetIsSignAPA returns the IsSignAPA field if non-nil, zero value otherwise.
+
+### GetIsSignAPAOk
+
+`func (o *PFQuoteEsignRequest) GetIsSignAPAOk() (*bool, bool)`
+
+GetIsSignAPAOk returns a tuple with the IsSignAPA field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsSignAPA
+
+`func (o *PFQuoteEsignRequest) SetIsSignAPA(v bool)`
+
+SetIsSignAPA sets IsSignAPA field to given value.
+
+### HasIsSignAPA
+
+`func (o *PFQuoteEsignRequest) HasIsSignAPA() bool`
+
+HasIsSignAPA returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

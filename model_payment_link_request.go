@@ -24,10 +24,10 @@ type PaymentLinkRequest struct {
 	MerchantId string `json:"merchantId"`
 	Title string `json:"title"`
 	Amount float32 `json:"amount"`
-	PaymentDescription *string `json:"paymentDescription,omitempty"`
+	PaymentDescription string `json:"paymentDescription"`
 	Customers []PaymentLinkResponseCustomersInner `json:"customers,omitempty"`
 	InvoiceNumber *string `json:"invoiceNumber,omitempty"`
-	ExpireBy *float32 `json:"expireBy,omitempty"`
+	ExpireBy *int32 `json:"expireBy,omitempty"`
 	ExpireIn int32 `json:"expireIn"`
 	ExpireInUnit string `json:"expireInUnit"`
 	ExpireOn *string `json:"expireOn,omitempty"`
@@ -44,7 +44,7 @@ type PaymentLinkRequest struct {
 	ReferenceType *string `json:"referenceType,omitempty"`
 	ReferenceNumber *string `json:"referenceNumber,omitempty"`
 	ReferenceKey *string `json:"referenceKey,omitempty"`
-	ReferenceDataList []PaymentLinkResponseReferenceDataListInner `json:"referenceDataList"`
+	ReferenceDataList []PaymentLinkRequestReferenceDataListInner `json:"referenceDataList"`
 	EnablePremiumFinance *bool `json:"enablePremiumFinance,omitempty"`
 	SuppressTechnologyFee *bool `json:"suppressTechnologyFee,omitempty"`
 	OverrideTechnologyFee *float32 `json:"overrideTechnologyFee,omitempty"`
@@ -61,11 +61,12 @@ type _PaymentLinkRequest PaymentLinkRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPaymentLinkRequest(merchantId string, title string, amount float32, expireIn int32, expireInUnit string, settings PaymentLinkRequestSettings, referenceDataList []PaymentLinkResponseReferenceDataListInner) *PaymentLinkRequest {
+func NewPaymentLinkRequest(merchantId string, title string, amount float32, paymentDescription string, expireIn int32, expireInUnit string, settings PaymentLinkRequestSettings, referenceDataList []PaymentLinkRequestReferenceDataListInner) *PaymentLinkRequest {
 	this := PaymentLinkRequest{}
 	this.MerchantId = merchantId
 	this.Title = title
 	this.Amount = amount
+	this.PaymentDescription = paymentDescription
 	this.ExpireIn = expireIn
 	this.ExpireInUnit = expireInUnit
 	this.Settings = settings
@@ -153,36 +154,28 @@ func (o *PaymentLinkRequest) SetAmount(v float32) {
 	o.Amount = v
 }
 
-// GetPaymentDescription returns the PaymentDescription field value if set, zero value otherwise.
+// GetPaymentDescription returns the PaymentDescription field value
 func (o *PaymentLinkRequest) GetPaymentDescription() string {
-	if o == nil || IsNil(o.PaymentDescription) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.PaymentDescription
+
+	return o.PaymentDescription
 }
 
-// GetPaymentDescriptionOk returns a tuple with the PaymentDescription field value if set, nil otherwise
+// GetPaymentDescriptionOk returns a tuple with the PaymentDescription field value
 // and a boolean to check if the value has been set.
 func (o *PaymentLinkRequest) GetPaymentDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.PaymentDescription) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PaymentDescription, true
+	return &o.PaymentDescription, true
 }
 
-// HasPaymentDescription returns a boolean if a field has been set.
-func (o *PaymentLinkRequest) HasPaymentDescription() bool {
-	if o != nil && !IsNil(o.PaymentDescription) {
-		return true
-	}
-
-	return false
-}
-
-// SetPaymentDescription gets a reference to the given string and assigns it to the PaymentDescription field.
+// SetPaymentDescription sets field value
 func (o *PaymentLinkRequest) SetPaymentDescription(v string) {
-	o.PaymentDescription = &v
+	o.PaymentDescription = v
 }
 
 // GetCustomers returns the Customers field value if set, zero value otherwise.
@@ -250,9 +243,9 @@ func (o *PaymentLinkRequest) SetInvoiceNumber(v string) {
 }
 
 // GetExpireBy returns the ExpireBy field value if set, zero value otherwise.
-func (o *PaymentLinkRequest) GetExpireBy() float32 {
+func (o *PaymentLinkRequest) GetExpireBy() int32 {
 	if o == nil || IsNil(o.ExpireBy) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.ExpireBy
@@ -260,7 +253,7 @@ func (o *PaymentLinkRequest) GetExpireBy() float32 {
 
 // GetExpireByOk returns a tuple with the ExpireBy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PaymentLinkRequest) GetExpireByOk() (*float32, bool) {
+func (o *PaymentLinkRequest) GetExpireByOk() (*int32, bool) {
 	if o == nil || IsNil(o.ExpireBy) {
 		return nil, false
 	}
@@ -276,8 +269,8 @@ func (o *PaymentLinkRequest) HasExpireBy() bool {
 	return false
 }
 
-// SetExpireBy gets a reference to the given float32 and assigns it to the ExpireBy field.
-func (o *PaymentLinkRequest) SetExpireBy(v float32) {
+// SetExpireBy gets a reference to the given int32 and assigns it to the ExpireBy field.
+func (o *PaymentLinkRequest) SetExpireBy(v int32) {
 	o.ExpireBy = &v
 }
 
@@ -770,9 +763,9 @@ func (o *PaymentLinkRequest) SetReferenceKey(v string) {
 }
 
 // GetReferenceDataList returns the ReferenceDataList field value
-func (o *PaymentLinkRequest) GetReferenceDataList() []PaymentLinkResponseReferenceDataListInner {
+func (o *PaymentLinkRequest) GetReferenceDataList() []PaymentLinkRequestReferenceDataListInner {
 	if o == nil {
-		var ret []PaymentLinkResponseReferenceDataListInner
+		var ret []PaymentLinkRequestReferenceDataListInner
 		return ret
 	}
 
@@ -781,7 +774,7 @@ func (o *PaymentLinkRequest) GetReferenceDataList() []PaymentLinkResponseReferen
 
 // GetReferenceDataListOk returns a tuple with the ReferenceDataList field value
 // and a boolean to check if the value has been set.
-func (o *PaymentLinkRequest) GetReferenceDataListOk() ([]PaymentLinkResponseReferenceDataListInner, bool) {
+func (o *PaymentLinkRequest) GetReferenceDataListOk() ([]PaymentLinkRequestReferenceDataListInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -789,7 +782,7 @@ func (o *PaymentLinkRequest) GetReferenceDataListOk() ([]PaymentLinkResponseRefe
 }
 
 // SetReferenceDataList sets field value
-func (o *PaymentLinkRequest) SetReferenceDataList(v []PaymentLinkResponseReferenceDataListInner) {
+func (o *PaymentLinkRequest) SetReferenceDataList(v []PaymentLinkRequestReferenceDataListInner) {
 	o.ReferenceDataList = v
 }
 
@@ -1062,9 +1055,7 @@ func (o PaymentLinkRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["merchantId"] = o.MerchantId
 	toSerialize["title"] = o.Title
 	toSerialize["amount"] = o.Amount
-	if !IsNil(o.PaymentDescription) {
-		toSerialize["paymentDescription"] = o.PaymentDescription
-	}
+	toSerialize["paymentDescription"] = o.PaymentDescription
 	if !IsNil(o.Customers) {
 		toSerialize["customers"] = o.Customers
 	}
@@ -1152,6 +1143,7 @@ func (o *PaymentLinkRequest) UnmarshalJSON(data []byte) (err error) {
 		"merchantId",
 		"title",
 		"amount",
+		"paymentDescription",
 		"expireIn",
 		"expireInUnit",
 		"settings",

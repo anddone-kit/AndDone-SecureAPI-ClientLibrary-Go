@@ -56,7 +56,7 @@ func main() {
 	exportToPDF := true // bool | Export To PDF (optional)
 	transactionOrigins := "transactionOrigins_example" // string | Type of origin used in the transaction (optional)
 	transactionSourceType := "transactionSourceType_example" // string | Transaction source type of the transaction (optional)
-	sourceId := float32(8.14) // float32 | Set SourceId (optional)
+	sourceId := int32(56) // int32 | Set SourceId (optional)
 	traceNumbers := "traceNumbers_example" // string | TraceNumbers associated with the transaction (optional)
 	binNumber := "binNumber_example" // string | BinNumber (optional)
 	processMethod := "processMethod_example" // string | Process Method used for the transaction (optional)
@@ -74,7 +74,7 @@ func main() {
 	batchId := "batchId_example" // string | BatchId (optional)
 	sortField := "sortField_example" // string | SortField (optional)
 	startRow := int32(56) // int32 | Set StartRow (optional)
-	pageSize := float32(8.14) // float32 | Set PageSize (optional)
+	pageSize := int32(56) // int32 | Set PageSize (optional)
 	asc := true // bool | Set Asc (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -124,7 +124,7 @@ Name | Type | Description  | Notes
  **exportToPDF** | **bool** | Export To PDF | 
  **transactionOrigins** | **string** | Type of origin used in the transaction | 
  **transactionSourceType** | **string** | Transaction source type of the transaction | 
- **sourceId** | **float32** | Set SourceId | 
+ **sourceId** | **int32** | Set SourceId | 
  **traceNumbers** | **string** | TraceNumbers associated with the transaction | 
  **binNumber** | **string** | BinNumber | 
  **processMethod** | **string** | Process Method used for the transaction | 
@@ -142,7 +142,7 @@ Name | Type | Description  | Notes
  **batchId** | **string** | BatchId | 
  **sortField** | **string** | SortField | 
  **startRow** | **int32** | Set StartRow | 
- **pageSize** | **float32** | Set PageSize | 
+ **pageSize** | **int32** | Set PageSize | 
  **asc** | **bool** | Set Asc | 
 
 ### Return type
@@ -151,7 +151,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -186,7 +186,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	paymentRequest := *openapiclient.NewPaymentRequest("Type_example", "TransactionCode_example", "ChannelType_example", *openapiclient.NewPaymentRequestTenderInfo()) // PaymentRequest | Payment Detail
+	paymentRequest := *openapiclient.NewPaymentRequest("Type_example", "TransactionCode_example", "ChannelType_example", *openapiclient.NewPaymentRequestTenderInfo(float32(123))) // PaymentRequest | Payment Detail
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -223,7 +223,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -237,7 +237,7 @@ Name | Type | Description  | Notes
 
 ## SecurePaymentsSearchPost
 
-> MerchantTransactionEntityResponse SecurePaymentsSearchPost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).StartDate(startDate).EndDate(endDate).TransactionIds(transactionIds).ReferenceTransactionId(referenceTransactionId).TransactionStatuses(transactionStatuses).CustomerIds(customerIds).TransactionType(transactionType).AuthCode(authCode).CardHolderName(cardHolderName).ShopperName(shopperName).Amount(amount).FromAmount(fromAmount).ToAmount(toAmount).ChannelTypes(channelTypes).MaskAccount(maskAccount).CustomerName(customerName).RecurringId(recurringId).ReferenceNo(referenceNo).ExportToCsv(exportToCsv).ExportToPDF(exportToPDF).TransactionOrigins(transactionOrigins).TransactionSourceType(transactionSourceType).SourceId(sourceId).TraceNumbers(traceNumbers).BinNumber(binNumber).ProcessMethod(processMethod).SearchText(searchText).MerchantReference(merchantReference).AdditionalFields(additionalFields).AdditionalFieldValue(additionalFieldValue).PaymentMethod(paymentMethod).AccountAlias(accountAlias).IsPaid(isPaid).PaymentTypes(paymentTypes).MerchantId(merchantId).PaymentCategories(paymentCategories).SuppressTechnologyFee(suppressTechnologyFee).BatchId(batchId).SortField(sortField).StartRow(startRow).PageSize(pageSize).Asc(asc).Execute()
+> MerchantTransactionEntityResponse SecurePaymentsSearchPost(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).StartDate(startDate).EndDate(endDate).TransactionIds(transactionIds).ReferenceTransactionId(referenceTransactionId).TransactionStatuses(transactionStatuses).CustomerIds(customerIds).TransactionType(transactionType).AuthCode(authCode).CardHolderName(cardHolderName).ShopperName(shopperName).Amount(amount).FromAmount(fromAmount).ToAmount(toAmount).ChannelTypes(channelTypes).MaskAccount(maskAccount).CustomerName(customerName).RecurringId(recurringId).ReferenceNo(referenceNo).ExportToCsv(exportToCsv).ExportToPDF(exportToPDF).TransactionOrigins(transactionOrigins).TransactionSourceType(transactionSourceType).SourceId(sourceId).TraceNumbers(traceNumbers).BinNumber(binNumber).ProcessMethod(processMethod).SearchText(searchText).MerchantReference(merchantReference).AdditionalFields(additionalFields).AdditionalFieldValue(additionalFieldValue).PaymentMethod(paymentMethod).AccountAlias(accountAlias).IsPaid(isPaid).PaymentTypes(paymentTypes).MerchantId(merchantId).PaymentCategories(paymentCategories).SuppressTechnologyFee(suppressTechnologyFee).BatchId(batchId).TransactionsCount(transactionsCount).SortField(sortField).StartRow(startRow).PageSize(pageSize).Asc(asc).Execute()
 
 This API gets Secure payment by search criteria for the merchant.
 
@@ -280,7 +280,7 @@ func main() {
 	exportToPDF := true // bool | Export To PDF (optional)
 	transactionOrigins := "transactionOrigins_example" // string | Type of origin used in the transaction (optional)
 	transactionSourceType := "transactionSourceType_example" // string | Transaction source type of the transaction (optional)
-	sourceId := float32(8.14) // float32 | Set SourceId (optional)
+	sourceId := int32(56) // int32 | Set SourceId (optional)
 	traceNumbers := "traceNumbers_example" // string | TraceNumbers associated with the transaction (optional)
 	binNumber := "binNumber_example" // string | BinNumber (optional)
 	processMethod := "processMethod_example" // string | Process Method used for the transaction (optional)
@@ -296,14 +296,15 @@ func main() {
 	paymentCategories := "paymentCategories_example" // string | Set PaymentCategories (optional)
 	suppressTechnologyFee := true // bool | SuppressTechnologyFee (optional)
 	batchId := "batchId_example" // string | BatchId (optional)
+	transactionsCount := true // bool | Set whether to return only the transactions count (optional)
 	sortField := "sortField_example" // string | SortField (optional)
 	startRow := int32(56) // int32 | Set StartRow (optional)
-	pageSize := float32(8.14) // float32 | Set PageSize (optional)
+	pageSize := int32(56) // int32 | Set PageSize (optional)
 	asc := true // bool | Set Asc (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurePaymentsAPI.SecurePaymentsSearchPost(context.Background()).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).StartDate(startDate).EndDate(endDate).TransactionIds(transactionIds).ReferenceTransactionId(referenceTransactionId).TransactionStatuses(transactionStatuses).CustomerIds(customerIds).TransactionType(transactionType).AuthCode(authCode).CardHolderName(cardHolderName).ShopperName(shopperName).Amount(amount).FromAmount(fromAmount).ToAmount(toAmount).ChannelTypes(channelTypes).MaskAccount(maskAccount).CustomerName(customerName).RecurringId(recurringId).ReferenceNo(referenceNo).ExportToCsv(exportToCsv).ExportToPDF(exportToPDF).TransactionOrigins(transactionOrigins).TransactionSourceType(transactionSourceType).SourceId(sourceId).TraceNumbers(traceNumbers).BinNumber(binNumber).ProcessMethod(processMethod).SearchText(searchText).MerchantReference(merchantReference).AdditionalFields(additionalFields).AdditionalFieldValue(additionalFieldValue).PaymentMethod(paymentMethod).AccountAlias(accountAlias).IsPaid(isPaid).PaymentTypes(paymentTypes).MerchantId(merchantId).PaymentCategories(paymentCategories).SuppressTechnologyFee(suppressTechnologyFee).BatchId(batchId).SortField(sortField).StartRow(startRow).PageSize(pageSize).Asc(asc).Execute()
+	resp, r, err := apiClient.SecurePaymentsAPI.SecurePaymentsSearchPost(context.Background()).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).StartDate(startDate).EndDate(endDate).TransactionIds(transactionIds).ReferenceTransactionId(referenceTransactionId).TransactionStatuses(transactionStatuses).CustomerIds(customerIds).TransactionType(transactionType).AuthCode(authCode).CardHolderName(cardHolderName).ShopperName(shopperName).Amount(amount).FromAmount(fromAmount).ToAmount(toAmount).ChannelTypes(channelTypes).MaskAccount(maskAccount).CustomerName(customerName).RecurringId(recurringId).ReferenceNo(referenceNo).ExportToCsv(exportToCsv).ExportToPDF(exportToPDF).TransactionOrigins(transactionOrigins).TransactionSourceType(transactionSourceType).SourceId(sourceId).TraceNumbers(traceNumbers).BinNumber(binNumber).ProcessMethod(processMethod).SearchText(searchText).MerchantReference(merchantReference).AdditionalFields(additionalFields).AdditionalFieldValue(additionalFieldValue).PaymentMethod(paymentMethod).AccountAlias(accountAlias).IsPaid(isPaid).PaymentTypes(paymentTypes).MerchantId(merchantId).PaymentCategories(paymentCategories).SuppressTechnologyFee(suppressTechnologyFee).BatchId(batchId).TransactionsCount(transactionsCount).SortField(sortField).StartRow(startRow).PageSize(pageSize).Asc(asc).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurePaymentsAPI.SecurePaymentsSearchPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -350,7 +351,7 @@ Name | Type | Description  | Notes
  **exportToPDF** | **bool** | Export To PDF | 
  **transactionOrigins** | **string** | Type of origin used in the transaction | 
  **transactionSourceType** | **string** | Transaction source type of the transaction | 
- **sourceId** | **float32** | Set SourceId | 
+ **sourceId** | **int32** | Set SourceId | 
  **traceNumbers** | **string** | TraceNumbers associated with the transaction | 
  **binNumber** | **string** | BinNumber | 
  **processMethod** | **string** | Process Method used for the transaction | 
@@ -366,9 +367,10 @@ Name | Type | Description  | Notes
  **paymentCategories** | **string** | Set PaymentCategories | 
  **suppressTechnologyFee** | **bool** | SuppressTechnologyFee | 
  **batchId** | **string** | BatchId | 
+ **transactionsCount** | **bool** | Set whether to return only the transactions count | 
  **sortField** | **string** | SortField | 
  **startRow** | **int32** | Set StartRow | 
- **pageSize** | **float32** | Set PageSize | 
+ **pageSize** | **int32** | Set PageSize | 
  **asc** | **bool** | Set Asc | 
 
 ### Return type
@@ -377,7 +379,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -449,7 +451,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

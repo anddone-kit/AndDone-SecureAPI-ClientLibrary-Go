@@ -23,12 +23,12 @@ var _ MappedNullable = &PFEndorsementRequestQuote{}
 type PFEndorsementRequestQuote struct {
 	AccountNumber *string `json:"accountNumber,omitempty"`
 	// This denotes the agreementId received in check endorsement API.
-	AgreementId string `json:"agreementId"`
+	AgreementId int32 `json:"agreementId"`
 	MerchantReference string `json:"merchantReference"`
 	Policies []PFEndorsementRequestQuotePoliciesInner `json:"policies"`
 	Details *PFEndorsementRequestQuoteDetails `json:"details,omitempty"`
-	Insured *PFEndorsementRequestQuoteInsured `json:"Insured,omitempty"`
-	Agent *PFEndorsementRequestQuoteAgent `json:"Agent,omitempty"`
+	Insured *PFEndorsementRequestQuoteInsured `json:"insured,omitempty"`
+	Agent *PFLiteSecureQuoteRequestAgent `json:"agent,omitempty"`
 	Communication *PFEndorsementRequestQuoteCommunication `json:"communication,omitempty"`
 }
 
@@ -38,7 +38,7 @@ type _PFEndorsementRequestQuote PFEndorsementRequestQuote
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPFEndorsementRequestQuote(agreementId string, merchantReference string, policies []PFEndorsementRequestQuotePoliciesInner) *PFEndorsementRequestQuote {
+func NewPFEndorsementRequestQuote(agreementId int32, merchantReference string, policies []PFEndorsementRequestQuotePoliciesInner) *PFEndorsementRequestQuote {
 	this := PFEndorsementRequestQuote{}
 	this.AgreementId = agreementId
 	this.MerchantReference = merchantReference
@@ -87,9 +87,9 @@ func (o *PFEndorsementRequestQuote) SetAccountNumber(v string) {
 }
 
 // GetAgreementId returns the AgreementId field value
-func (o *PFEndorsementRequestQuote) GetAgreementId() string {
+func (o *PFEndorsementRequestQuote) GetAgreementId() int32 {
 	if o == nil {
-		var ret string
+		var ret int32
 		return ret
 	}
 
@@ -98,7 +98,7 @@ func (o *PFEndorsementRequestQuote) GetAgreementId() string {
 
 // GetAgreementIdOk returns a tuple with the AgreementId field value
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuote) GetAgreementIdOk() (*string, bool) {
+func (o *PFEndorsementRequestQuote) GetAgreementIdOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -106,7 +106,7 @@ func (o *PFEndorsementRequestQuote) GetAgreementIdOk() (*string, bool) {
 }
 
 // SetAgreementId sets field value
-func (o *PFEndorsementRequestQuote) SetAgreementId(v string) {
+func (o *PFEndorsementRequestQuote) SetAgreementId(v int32) {
 	o.AgreementId = v
 }
 
@@ -223,9 +223,9 @@ func (o *PFEndorsementRequestQuote) SetInsured(v PFEndorsementRequestQuoteInsure
 }
 
 // GetAgent returns the Agent field value if set, zero value otherwise.
-func (o *PFEndorsementRequestQuote) GetAgent() PFEndorsementRequestQuoteAgent {
+func (o *PFEndorsementRequestQuote) GetAgent() PFLiteSecureQuoteRequestAgent {
 	if o == nil || IsNil(o.Agent) {
-		var ret PFEndorsementRequestQuoteAgent
+		var ret PFLiteSecureQuoteRequestAgent
 		return ret
 	}
 	return *o.Agent
@@ -233,7 +233,7 @@ func (o *PFEndorsementRequestQuote) GetAgent() PFEndorsementRequestQuoteAgent {
 
 // GetAgentOk returns a tuple with the Agent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFEndorsementRequestQuote) GetAgentOk() (*PFEndorsementRequestQuoteAgent, bool) {
+func (o *PFEndorsementRequestQuote) GetAgentOk() (*PFLiteSecureQuoteRequestAgent, bool) {
 	if o == nil || IsNil(o.Agent) {
 		return nil, false
 	}
@@ -249,8 +249,8 @@ func (o *PFEndorsementRequestQuote) HasAgent() bool {
 	return false
 }
 
-// SetAgent gets a reference to the given PFEndorsementRequestQuoteAgent and assigns it to the Agent field.
-func (o *PFEndorsementRequestQuote) SetAgent(v PFEndorsementRequestQuoteAgent) {
+// SetAgent gets a reference to the given PFLiteSecureQuoteRequestAgent and assigns it to the Agent field.
+func (o *PFEndorsementRequestQuote) SetAgent(v PFLiteSecureQuoteRequestAgent) {
 	o.Agent = &v
 }
 
@@ -306,10 +306,10 @@ func (o PFEndorsementRequestQuote) ToMap() (map[string]interface{}, error) {
 		toSerialize["details"] = o.Details
 	}
 	if !IsNil(o.Insured) {
-		toSerialize["Insured"] = o.Insured
+		toSerialize["insured"] = o.Insured
 	}
 	if !IsNil(o.Agent) {
-		toSerialize["Agent"] = o.Agent
+		toSerialize["agent"] = o.Agent
 	}
 	if !IsNil(o.Communication) {
 		toSerialize["communication"] = o.Communication

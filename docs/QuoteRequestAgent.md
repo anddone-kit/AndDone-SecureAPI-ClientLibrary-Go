@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **UniqueID** | Pointer to **string** |  | [optional] 
 **Email** | Pointer to **string** |  | [optional] 
-**Address** | Pointer to [**QuoteRequestAgentAddress**](QuoteRequestAgentAddress.md) |  | [optional] 
+**Address** | Pointer to [**QuoteRequestInsuredAddress**](QuoteRequestInsuredAddress.md) |  | [optional] 
 
 ## Methods
 
@@ -79,20 +79,20 @@ HasEmail returns a boolean if a field has been set.
 
 ### GetAddress
 
-`func (o *QuoteRequestAgent) GetAddress() QuoteRequestAgentAddress`
+`func (o *QuoteRequestAgent) GetAddress() QuoteRequestInsuredAddress`
 
 GetAddress returns the Address field if non-nil, zero value otherwise.
 
 ### GetAddressOk
 
-`func (o *QuoteRequestAgent) GetAddressOk() (*QuoteRequestAgentAddress, bool)`
+`func (o *QuoteRequestAgent) GetAddressOk() (*QuoteRequestInsuredAddress, bool)`
 
 GetAddressOk returns a tuple with the Address field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAddress
 
-`func (o *QuoteRequestAgent) SetAddress(v QuoteRequestAgentAddress)`
+`func (o *QuoteRequestAgent) SetAddress(v QuoteRequestInsuredAddress)`
 
 SetAddress sets Address field to given value.
 

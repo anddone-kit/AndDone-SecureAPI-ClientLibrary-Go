@@ -35,6 +35,8 @@ type PFQuoteEsignRequest struct {
 	CaptchaToken *string `json:"captchaToken,omitempty"`
 	// This denotes the action name.
 	ActionName *string `json:"actionName,omitempty"`
+	// This denotes isSignAPA status.
+	IsSignAPA *bool `json:"isSignAPA,omitempty"`
 }
 
 type _PFQuoteEsignRequest PFQuoteEsignRequest
@@ -266,6 +268,38 @@ func (o *PFQuoteEsignRequest) SetActionName(v string) {
 	o.ActionName = &v
 }
 
+// GetIsSignAPA returns the IsSignAPA field value if set, zero value otherwise.
+func (o *PFQuoteEsignRequest) GetIsSignAPA() bool {
+	if o == nil || IsNil(o.IsSignAPA) {
+		var ret bool
+		return ret
+	}
+	return *o.IsSignAPA
+}
+
+// GetIsSignAPAOk returns a tuple with the IsSignAPA field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PFQuoteEsignRequest) GetIsSignAPAOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsSignAPA) {
+		return nil, false
+	}
+	return o.IsSignAPA, true
+}
+
+// HasIsSignAPA returns a boolean if a field has been set.
+func (o *PFQuoteEsignRequest) HasIsSignAPA() bool {
+	if o != nil && !IsNil(o.IsSignAPA) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsSignAPA gets a reference to the given bool and assigns it to the IsSignAPA field.
+func (o *PFQuoteEsignRequest) SetIsSignAPA(v bool) {
+	o.IsSignAPA = &v
+}
+
 func (o PFQuoteEsignRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -292,6 +326,9 @@ func (o PFQuoteEsignRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ActionName) {
 		toSerialize["actionName"] = o.ActionName
+	}
+	if !IsNil(o.IsSignAPA) {
+		toSerialize["isSignAPA"] = o.IsSignAPA
 	}
 	return toSerialize, nil
 }

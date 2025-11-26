@@ -27,8 +27,8 @@ Name | Type | Description | Notes
 **Remarks** | Pointer to **string** |  | [optional] 
 **RecurringType** | Pointer to **string** |  | [optional] 
 **RecurringId** | Pointer to **string** |  | [optional] 
-**InstallmentNumber** | Pointer to **float32** |  | [optional] 
-**InstallmentCount** | Pointer to **float32** |  | [optional] 
+**InstallmentNumber** | Pointer to **int32** |  | [optional] 
+**InstallmentCount** | Pointer to **int32** |  | [optional] 
 **AllowDuplicates** | Pointer to **bool** |  | [optional] 
 **VerificationEnabled** | Pointer to **bool** |  | [optional] 
 **SentSuccessNotification** | Pointer to **bool** |  | [optional] 
@@ -39,7 +39,7 @@ Name | Type | Description | Notes
 **TransactionStatus** | Pointer to **string** |  | [optional] 
 **PreviousTransactionStatus** | Pointer to **string** |  | [optional] 
 **TransactionResult** | Pointer to [**TransactionPaymentResponseTransactionResult**](TransactionPaymentResponseTransactionResult.md) |  | [optional] 
-**Level** | Pointer to **float32** |  | [optional] 
+**Level** | Pointer to **int32** |  | [optional] 
 **PartnerId** | Pointer to **string** |  | [optional] 
 **OrderId** | Pointer to **string** |  | [optional] 
 **InvoiceId** | Pointer to **string** |  | [optional] 
@@ -646,20 +646,20 @@ HasRecurringId returns a boolean if a field has been set.
 
 ### GetInstallmentNumber
 
-`func (o *SecureTransactionDetailDTO) GetInstallmentNumber() float32`
+`func (o *SecureTransactionDetailDTO) GetInstallmentNumber() int32`
 
 GetInstallmentNumber returns the InstallmentNumber field if non-nil, zero value otherwise.
 
 ### GetInstallmentNumberOk
 
-`func (o *SecureTransactionDetailDTO) GetInstallmentNumberOk() (*float32, bool)`
+`func (o *SecureTransactionDetailDTO) GetInstallmentNumberOk() (*int32, bool)`
 
 GetInstallmentNumberOk returns a tuple with the InstallmentNumber field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInstallmentNumber
 
-`func (o *SecureTransactionDetailDTO) SetInstallmentNumber(v float32)`
+`func (o *SecureTransactionDetailDTO) SetInstallmentNumber(v int32)`
 
 SetInstallmentNumber sets InstallmentNumber field to given value.
 
@@ -671,20 +671,20 @@ HasInstallmentNumber returns a boolean if a field has been set.
 
 ### GetInstallmentCount
 
-`func (o *SecureTransactionDetailDTO) GetInstallmentCount() float32`
+`func (o *SecureTransactionDetailDTO) GetInstallmentCount() int32`
 
 GetInstallmentCount returns the InstallmentCount field if non-nil, zero value otherwise.
 
 ### GetInstallmentCountOk
 
-`func (o *SecureTransactionDetailDTO) GetInstallmentCountOk() (*float32, bool)`
+`func (o *SecureTransactionDetailDTO) GetInstallmentCountOk() (*int32, bool)`
 
 GetInstallmentCountOk returns a tuple with the InstallmentCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInstallmentCount
 
-`func (o *SecureTransactionDetailDTO) SetInstallmentCount(v float32)`
+`func (o *SecureTransactionDetailDTO) SetInstallmentCount(v int32)`
 
 SetInstallmentCount sets InstallmentCount field to given value.
 
@@ -946,20 +946,20 @@ HasTransactionResult returns a boolean if a field has been set.
 
 ### GetLevel
 
-`func (o *SecureTransactionDetailDTO) GetLevel() float32`
+`func (o *SecureTransactionDetailDTO) GetLevel() int32`
 
 GetLevel returns the Level field if non-nil, zero value otherwise.
 
 ### GetLevelOk
 
-`func (o *SecureTransactionDetailDTO) GetLevelOk() (*float32, bool)`
+`func (o *SecureTransactionDetailDTO) GetLevelOk() (*int32, bool)`
 
 GetLevelOk returns a tuple with the Level field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLevel
 
-`func (o *SecureTransactionDetailDTO) SetLevel(v float32)`
+`func (o *SecureTransactionDetailDTO) SetLevel(v int32)`
 
 SetLevel sets Level field to given value.
 

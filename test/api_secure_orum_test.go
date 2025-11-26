@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecureOrumAPIService(t *testing.T) {
@@ -22,11 +27,34 @@ func Test_openapi_SecureOrumAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecureOrumAPIService SecureBankaccountsDetailsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		// t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureOrumAPI.SecureBankaccountsDetailsPost(context.Background()).Execute()
+		id := "220a5d64-b9c7-46c8-adb2-c13fe66abcb2"
+
+		var request openapiclient.VerificationEntityRequest
+		request.Id = id
+
+		ctx := apiClient.SecureOrumAPI.SecureBankaccountsDetailsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.VerificationEntityRequest(request)
+
+		resp, httpRes, err := apiClient.SecureOrumAPI.SecureBankaccountsDetailsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,7 +64,29 @@ func Test_openapi_SecureOrumAPIService(t *testing.T) {
 
 	t.Run("Test SecureOrumAPIService SecureBankaccountsVerifyPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
+
+		StatementDisplayName := "Johns Account"
+
+		var Id int32 = 1
+		Type := "Vendor"
+
+		var request openapiclient.VerifyBankAccountRequest
+		request.AccountNumber = "132456790"
+		request.RoutingNumber = "121000358"
+		request.AccountHolderName = "John Doe"
+		request.StatementDisplayName = &StatementDisplayName
+		request.BankAccountEntity = &openapiclient.VerifyBankAccountRequestBankAccountEntity{
+			Id:   &Id,
+			Type: &Type,
+		}
+
+		ctx := apiClient.SecureOrumAPI.SecureBankaccountsVerifyPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.VerifyBankAccountRequest(request)
 
 		resp, httpRes, err := apiClient.SecureOrumAPI.SecureBankaccountsVerifyPost(context.Background()).Execute()
 

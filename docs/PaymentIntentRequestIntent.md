@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PaymentTypes** | Pointer to **[]string** |  | [optional] 
+**PaymentTypes** | **[]string** |  | 
 
 ## Methods
 
 ### NewPaymentIntentRequestIntent
 
-`func NewPaymentIntentRequestIntent() *PaymentIntentRequestIntent`
+`func NewPaymentIntentRequestIntent(paymentTypes []string, ) *PaymentIntentRequestIntent`
 
 NewPaymentIntentRequestIntent instantiates a new PaymentIntentRequestIntent object
 This constructor will assign default values to properties that have it defined,
@@ -44,11 +44,6 @@ and a boolean to check if the value has been set.
 
 SetPaymentTypes sets PaymentTypes field to given value.
 
-### HasPaymentTypes
-
-`func (o *PaymentIntentRequestIntent) HasPaymentTypes() bool`
-
-HasPaymentTypes returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

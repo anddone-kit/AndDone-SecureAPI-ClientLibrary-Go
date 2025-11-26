@@ -30,7 +30,7 @@ type MerchantTransactionEntityResponseDataInner struct {
 	ReferenceTransactionId *string `json:"referenceTransactionId,omitempty"`
 	ReferenceCustomerId *string `json:"referenceCustomerId,omitempty"`
 	RecurringId *string `json:"recurringId,omitempty"`
-	BatchId *float32 `json:"batchId,omitempty"`
+	BatchId *int32 `json:"batchId,omitempty"`
 	TransactionStatus *string `json:"transactionStatus,omitempty"`
 	SettlementDate *string `json:"settlementDate,omitempty"`
 	AuthCode *string `json:"authCode,omitempty"`
@@ -455,9 +455,9 @@ func (o *MerchantTransactionEntityResponseDataInner) SetRecurringId(v string) {
 }
 
 // GetBatchId returns the BatchId field value if set, zero value otherwise.
-func (o *MerchantTransactionEntityResponseDataInner) GetBatchId() float32 {
+func (o *MerchantTransactionEntityResponseDataInner) GetBatchId() int32 {
 	if o == nil || IsNil(o.BatchId) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.BatchId
@@ -465,7 +465,7 @@ func (o *MerchantTransactionEntityResponseDataInner) GetBatchId() float32 {
 
 // GetBatchIdOk returns a tuple with the BatchId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MerchantTransactionEntityResponseDataInner) GetBatchIdOk() (*float32, bool) {
+func (o *MerchantTransactionEntityResponseDataInner) GetBatchIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.BatchId) {
 		return nil, false
 	}
@@ -481,8 +481,8 @@ func (o *MerchantTransactionEntityResponseDataInner) HasBatchId() bool {
 	return false
 }
 
-// SetBatchId gets a reference to the given float32 and assigns it to the BatchId field.
-func (o *MerchantTransactionEntityResponseDataInner) SetBatchId(v float32) {
+// SetBatchId gets a reference to the given int32 and assigns it to the BatchId field.
+func (o *MerchantTransactionEntityResponseDataInner) SetBatchId(v int32) {
 	o.BatchId = &v
 }
 

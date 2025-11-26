@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecureOutboundPaymentsAPIService(t *testing.T) {
@@ -22,11 +27,32 @@ func Test_openapi_SecureOutboundPaymentsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecureOutboundPaymentsAPIService VendorapiSecureOutboundPaymentsTimelinesPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundPaymentsTimelinesPost(context.Background()).Execute()
+		var request openapiclient.PaymentTimeLineRequestDto
+		request.PaymentId = "5a5b9d55-7d93-4b5d-81eb-682adff13562"
+
+		ctx := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundPaymentsTimelinesPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PaymentTimeLineRequestDto(request)
+
+		resp, httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundPaymentsTimelinesPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,9 +62,19 @@ func Test_openapi_SecureOutboundPaymentsAPIService(t *testing.T) {
 
 	t.Run("Test SecureOutboundPaymentsAPIService VendorapiSecureOutboundpaymentsCancelPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsCancelPost(context.Background()).Execute()
+		var request openapiclient.CancelPaymentRequestDTO
+		request.PaymentId = "5a5b9d55-7d93-4b5d-81eb-682adff13562"
+
+		ctx := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsCancelPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.CancelPaymentRequestDTO(request)
+
+		httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsCancelPostExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -47,9 +83,19 @@ func Test_openapi_SecureOutboundPaymentsAPIService(t *testing.T) {
 
 	t.Run("Test SecureOutboundPaymentsAPIService VendorapiSecureOutboundpaymentsDetailPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsDetailPost(context.Background()).Execute()
+		var request openapiclient.PaymentRequestDetailDTO
+		request.PaymentId = "5a5b9d55-7d93-4b5d-81eb-682adff13562"
+
+		ctx := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsDetailPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PaymentRequestDetailDTO(request)
+
+		resp, httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsDetailPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -59,9 +105,99 @@ func Test_openapi_SecureOutboundPaymentsAPIService(t *testing.T) {
 
 	t.Run("Test SecureOutboundPaymentsAPIService VendorapiSecureOutboundpaymentsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsPost(context.Background()).Execute()
+		AccountNumber := "1234567890"
+		RoutingNumber := "121000358"
+
+		var checkNumber int32 = 1003
+		Memo := "Self transfer"
+		CheckDate := "06-19-2025"
+
+		Name1 := "Item1"
+		Value1 := "04-24-2024"
+		Type1 := "Date"
+		Name2 := "Amount1"
+		Value2 := "100.12"
+		Type2 := "Decimal"
+		Name3 := "desc"
+		Value3 := "500"
+		Type3 := "text"
+
+		var request openapiclient.PaymentRequestDto
+		request.VendorId = "Dv4VRa8R"
+		request.PaymentMethod = "Check"
+		request.Amount = 70.23
+		request.BankDetail = &openapiclient.BankDetailDto{
+			AccountNumber: &AccountNumber,
+			RoutingNumber: &RoutingNumber,
+		}
+		request.Data = openapiclient.PaymentRequestDtoData{
+			CheckNumber: &checkNumber,
+			Memo:        &Memo,
+			CheckDate:   &CheckDate,
+			RemittanceData: &openapiclient.PaymentRequestDtoDataRemittanceData{
+				Headings: []openapiclient.HeadingDto{
+					{
+						Name: &Name1,
+						Type: &Type1,
+					},
+					{
+						Name: &Name2,
+						Type: &Type2,
+					},
+					{
+						Name: &Name3,
+						Type: &Type3,
+					},
+				},
+				Rows: [][]openapiclient.RowDto{
+					{
+						{
+							Name:  &Name1,
+							Value: &Value1,
+							Type:  &Type1,
+						},
+						{
+							Name:  &Name2,
+							Value: &Value2,
+							Type:  &Type2,
+						},
+						{
+							Name:  &Name3,
+							Value: &Value2,
+							Type:  &Type3,
+						},
+					},
+					{
+						{
+							Name:  &Name1,
+							Value: &Value1,
+							Type:  &Type1,
+						},
+						{
+							Name:  &Name2,
+							Value: &Value3,
+							Type:  &Type2,
+						},
+						{
+							Name:  &Name3,
+							Value: &Value3,
+							Type:  &Type3,
+						},
+					},
+				},
+			},
+		}
+
+		ctx := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PaymentRequestDto(request)
+
+		resp, httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -71,9 +207,28 @@ func Test_openapi_SecureOutboundPaymentsAPIService(t *testing.T) {
 
 	t.Run("Test SecureOutboundPaymentsAPIService VendorapiSecureOutboundpaymentsSearchPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsSearchPost(context.Background()).Execute()
+		ctx := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsSearchPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.VendorId("")
+		ctx = ctx.PaymentBasedId("")
+		ctx = ctx.PaymentId("")
+		ctx = ctx.VendorName("")
+		ctx = ctx.PaymentMethodType("")
+		ctx = ctx.PaymentMethodStatus("")
+		// ctx = ctx.Amount(float32())
+		// ctx = ctx.FromAmount(float32())
+		// ctx = ctx.ToAmount(float32())
+		ctx = ctx.StartDate("")
+		ctx = ctx.EndDate("")
+		ctx = ctx.SearchText("")
+		ctx = ctx.SortField("")
+
+		resp, httpRes, err := apiClient.SecureOutboundPaymentsAPI.VendorapiSecureOutboundpaymentsSearchPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

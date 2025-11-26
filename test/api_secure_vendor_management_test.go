@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
@@ -22,11 +27,33 @@ func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecureVendorManagementAPIService VendorapiSecureMerchantsVendorsDeletePost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsDeletePost(context.Background()).Execute()
+		var request openapiclient.SecureVendorStatusRequestDTO
+		request.VendorId = "J8P6PBvm"
+		request.Reason = "Need this action"
+
+		ctx := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsDeletePost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureVendorStatusRequestDTO(request)
+
+		httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsDeletePostExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -35,9 +62,19 @@ func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
 
 	t.Run("Test SecureVendorManagementAPIService VendorapiSecureMerchantsVendorsDetailsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsDetailsPost(context.Background()).Execute()
+		var request openapiclient.SecureVendorRequestDTO
+		request.VendorId = "Dv4VRa8R"
+
+		ctx := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsDetailsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureVendorRequestDTO(request)
+
+		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsDetailsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -47,9 +84,76 @@ func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
 
 	t.Run("Test SecureVendorManagementAPIService VendorapiSecureMerchantsVendorsEditPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsEditPost(context.Background()).Execute()
+		VendorName := "Vendor Name"
+		Alias := "Alias"
+		VendorDbName := "DB Name"
+		LegalEntityType := "Corportation"
+		PaymentMethodType := "Check"
+		NotificationType := "Email"
+		VendorNotes := "Some Notes"
+		PhoneNumber := "1234567890"
+		IsMobileNumber := true
+		UseSameAsPhysicalAddress := true
+		Url := "https://vendor.com"
+
+		Attention := "Attention"
+		AddressLine1 := "123 Main St"
+		AddressLine2 := "Apt 101"
+		City := "Pittsford"
+		State := "NJ"
+		Country := "1"
+		PostalCode := "12345"
+		AddressSource := "Manual"
+
+		AttentionPhysical := "Attention 2"
+		AddressLine1Physical := "456 Main St"
+		AddressLine2Physical := "Apt 202"
+		CountryPhysical := "US"
+		PostalCodePhysical := "54321"
+
+		var request openapiclient.SecureVendorUpdateRequestDTO
+		request.VendorName = &VendorName
+		request.VendorAliasName = &Alias
+		request.VendorDbName = &VendorDbName
+		request.LegalEntityType = &LegalEntityType
+		request.PaymentMethodType = &PaymentMethodType
+		request.NotificationType = &NotificationType
+		request.VendorNotes = &VendorNotes
+		request.PhoneNumber = &PhoneNumber
+		request.IsMobileNumber = &IsMobileNumber
+		request.UseSameAsPhysicalAddress = &UseSameAsPhysicalAddress
+		request.Url = &Url
+		request.RemittanceAddress = &openapiclient.SecureVendorUpdateRequestDTORemittanceAddress{
+			Attention:     &Attention,
+			AddressLine1:  &AddressLine1,
+			AddressLine2:  &AddressLine2,
+			City:          &City,
+			State:         &State,
+			Country:       &Country,
+			PostalCode:    &PostalCode,
+			AddressSource: &AddressSource,
+		}
+		request.PhysicalAddress = &openapiclient.SecureVendorUpdateRequestDTORemittanceAddress{
+			Attention:     &AttentionPhysical,
+			AddressLine1:  &AddressLine1Physical,
+			AddressLine2:  &AddressLine2Physical,
+			City:          &City,
+			State:         &State,
+			Country:       &CountryPhysical,
+			PostalCode:    &PostalCodePhysical,
+			AddressSource: &AddressSource,
+		}
+
+		ctx := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsEditPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureVendorUpdateRequestDTO(request)
+
+		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsEditPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -59,7 +163,57 @@ func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
 
 	t.Run("Test SecureVendorManagementAPIService VendorapiSecureMerchantsVendorsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
+
+		Alias := "Alias"
+		VendorNotes := "Some Notes"
+		IsMobileNumber := true
+		UseSameAsPhysicalAddress := true
+		Url := "https://vendor.com"
+
+		AddressLine2 := "Apt 101"
+
+		AddressLine2Physical := "Apt 202"
+
+		var request openapiclient.VendorRequestDTO
+		request.VendorName = "Vendor Name"
+		request.VendorAliasName = &Alias
+		request.VendorDbName = "DB Name"
+		request.LegalEntityType = "Corportation"
+		request.PaymentMethodType = "Check"
+		request.NotificationType = "Email"
+		request.VendorNotes = &VendorNotes
+		request.PhoneNumber = "1234567890"
+		request.IsMobileNumber = &IsMobileNumber
+		request.UseSameAsPhysicalAddress = &UseSameAsPhysicalAddress
+		request.Url = &Url
+		request.RemittanceAddress = &openapiclient.VendorRequestDTORemittanceAddress{
+			Attention:     "Attention",
+			AddressLine1:  "123 Main St",
+			AddressLine2:  &AddressLine2,
+			City:          "Pittsford",
+			State:         "NJ",
+			Country:       "1",
+			PostalCode:    "12345",
+			AddressSource: "Manual",
+		}
+		request.PhysicalAddress = openapiclient.VendorRequestDTOPhysicalAddress{
+			Attention:     "Attention 2",
+			AddressLine1:  "456 Main St",
+			AddressLine2:  &AddressLine2Physical,
+			City:          "Pittsford",
+			State:         "NJ",
+			Country:       "US",
+			PostalCode:    "54321",
+			AddressSource: "Manual",
+		}
+
+		ctx := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.VendorRequestDTO(request)
 
 		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsPost(context.Background()).Execute()
 
@@ -71,9 +225,29 @@ func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
 
 	t.Run("Test SecureVendorManagementAPIService VendorapiSecureMerchantsVendorsSearchPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsSearchPost(context.Background()).Execute()
+		ctx := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsSearchPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+
+		ctx = ctx.PaymentMethodType("")
+		ctx = ctx.Attention("")
+		ctx = ctx.VendorId("")
+		ctx = ctx.VendorName("")
+		ctx = ctx.VendorStatus("")
+		ctx = ctx.CreatedBy("")
+		ctx = ctx.StartDate("")
+		ctx = ctx.EndDate("")
+		ctx = ctx.PageSize(float32(10))
+		ctx = ctx.SearchText("")
+		ctx = ctx.SortField("")
+		ctx = ctx.StartRow("0")
+		ctx = ctx.Asc(true)
+
+		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsSearchPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -83,9 +257,20 @@ func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
 
 	t.Run("Test SecureVendorManagementAPIService VendorapiSecureMerchantsVendorsSuspendPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsSuspendPost(context.Background()).Execute()
+		var request openapiclient.SecureVendorStatusRequestDTO
+		request.VendorId = "J8P6PBvm"
+		request.Reason = "Need this action"
+
+		ctx := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsSuspendPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureVendorStatusRequestDTO(request)
+
+		httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsSuspendPostExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -94,9 +279,19 @@ func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
 
 	t.Run("Test SecureVendorManagementAPIService VendorapiSecureMerchantsVendorsTimelinePost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsTimelinePost(context.Background()).Execute()
+		var request openapiclient.SecureVendorTimelineRequestDTO
+		request.VendorId = "J8P6PBvm"
+
+		ctx := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsTimelinePost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureVendorTimelineRequestDTO(request)
+
+		resp, httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsTimelinePostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -106,9 +301,20 @@ func Test_openapi_SecureVendorManagementAPIService(t *testing.T) {
 
 	t.Run("Test SecureVendorManagementAPIService VendorapiSecureMerchantsVendorsUnsuspendPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsUnsuspendPost(context.Background()).Execute()
+		var request openapiclient.SecureVendorStatusRequestDTO
+		request.VendorId = "J8P6PBvm"
+		request.Reason = "Need this action"
+
+		ctx := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsUnsuspendPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureVendorStatusRequestDTO(request)
+
+		httpRes, err := apiClient.SecureVendorManagementAPI.VendorapiSecureMerchantsVendorsUnsuspendPostExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)

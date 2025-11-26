@@ -24,7 +24,7 @@ type PFLiteGenerateQuoteResponseItemESignResult struct {
 	BatchId *string `json:"batchId,omitempty"`
 	AgentUrl *string `json:"agentUrl,omitempty"`
 	InsuredUrl *string `json:"insuredUrl,omitempty"`
-	ESignOption *float32 `json:"eSignOption,omitempty"`
+	ESignOption *int32 `json:"eSignOption,omitempty"`
 }
 
 // NewPFLiteGenerateQuoteResponseItemESignResult instantiates a new PFLiteGenerateQuoteResponseItemESignResult object
@@ -205,9 +205,9 @@ func (o *PFLiteGenerateQuoteResponseItemESignResult) SetInsuredUrl(v string) {
 }
 
 // GetESignOption returns the ESignOption field value if set, zero value otherwise.
-func (o *PFLiteGenerateQuoteResponseItemESignResult) GetESignOption() float32 {
+func (o *PFLiteGenerateQuoteResponseItemESignResult) GetESignOption() int32 {
 	if o == nil || IsNil(o.ESignOption) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.ESignOption
@@ -215,7 +215,7 @@ func (o *PFLiteGenerateQuoteResponseItemESignResult) GetESignOption() float32 {
 
 // GetESignOptionOk returns a tuple with the ESignOption field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PFLiteGenerateQuoteResponseItemESignResult) GetESignOptionOk() (*float32, bool) {
+func (o *PFLiteGenerateQuoteResponseItemESignResult) GetESignOptionOk() (*int32, bool) {
 	if o == nil || IsNil(o.ESignOption) {
 		return nil, false
 	}
@@ -231,8 +231,8 @@ func (o *PFLiteGenerateQuoteResponseItemESignResult) HasESignOption() bool {
 	return false
 }
 
-// SetESignOption gets a reference to the given float32 and assigns it to the ESignOption field.
-func (o *PFLiteGenerateQuoteResponseItemESignResult) SetESignOption(v float32) {
+// SetESignOption gets a reference to the given int32 and assigns it to the ESignOption field.
+func (o *PFLiteGenerateQuoteResponseItemESignResult) SetESignOption(v int32) {
 	o.ESignOption = &v
 }
 

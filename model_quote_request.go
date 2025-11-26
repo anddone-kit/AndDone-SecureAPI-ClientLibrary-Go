@@ -22,6 +22,7 @@ var _ MappedNullable = &QuoteRequest{}
 // QuoteRequest struct for QuoteRequest
 type QuoteRequest struct {
 	MerchantId *string `json:"merchantId,omitempty"`
+	OfferAutoPay *bool `json:"offerAutoPay,omitempty"`
 	PaymentIntentId string `json:"paymentIntentId"`
 	Details QuoteRequestDetails `json:"details"`
 	Insured QuoteRequestInsured `json:"insured"`
@@ -83,6 +84,38 @@ func (o *QuoteRequest) HasMerchantId() bool {
 // SetMerchantId gets a reference to the given string and assigns it to the MerchantId field.
 func (o *QuoteRequest) SetMerchantId(v string) {
 	o.MerchantId = &v
+}
+
+// GetOfferAutoPay returns the OfferAutoPay field value if set, zero value otherwise.
+func (o *QuoteRequest) GetOfferAutoPay() bool {
+	if o == nil || IsNil(o.OfferAutoPay) {
+		var ret bool
+		return ret
+	}
+	return *o.OfferAutoPay
+}
+
+// GetOfferAutoPayOk returns a tuple with the OfferAutoPay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QuoteRequest) GetOfferAutoPayOk() (*bool, bool) {
+	if o == nil || IsNil(o.OfferAutoPay) {
+		return nil, false
+	}
+	return o.OfferAutoPay, true
+}
+
+// HasOfferAutoPay returns a boolean if a field has been set.
+func (o *QuoteRequest) HasOfferAutoPay() bool {
+	if o != nil && !IsNil(o.OfferAutoPay) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfferAutoPay gets a reference to the given bool and assigns it to the OfferAutoPay field.
+func (o *QuoteRequest) SetOfferAutoPay(v bool) {
+	o.OfferAutoPay = &v
 }
 
 // GetPaymentIntentId returns the PaymentIntentId field value
@@ -217,6 +250,9 @@ func (o QuoteRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.MerchantId) {
 		toSerialize["merchantId"] = o.MerchantId
+	}
+	if !IsNil(o.OfferAutoPay) {
+		toSerialize["offerAutoPay"] = o.OfferAutoPay
 	}
 	toSerialize["paymentIntentId"] = o.PaymentIntentId
 	toSerialize["details"] = o.Details

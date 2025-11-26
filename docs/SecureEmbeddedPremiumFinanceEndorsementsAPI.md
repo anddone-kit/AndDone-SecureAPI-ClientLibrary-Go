@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -84,7 +84,7 @@ Name | Type | Description  | Notes
 
 ## SecureEpfQuoteEndorsementBookingPut
 
-> PFUpdatePFAResponse SecureEpfQuoteEndorsementBookingPut(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).PFQuoteBookingRequest(pFQuoteBookingRequest).Execute()
+> PFUpdatePFAResponse SecureEpfQuoteEndorsementBookingPut(ctx).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).SecurePFQuoteBookingRequest(securePFQuoteBookingRequest).Execute()
 
 This API will update PFA to book a endorsement quote.
 
@@ -105,11 +105,11 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	pFQuoteBookingRequest := *openapiclient.NewPFQuoteBookingRequest(int32(123)) // PFQuoteBookingRequest | PFQuoteBooking Request details
+	securePFQuoteBookingRequest := *openapiclient.NewSecurePFQuoteBookingRequest(int32(123)) // SecurePFQuoteBookingRequest | PFQuoteBooking Request details
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementBookingPut(context.Background()).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).PFQuoteBookingRequest(pFQuoteBookingRequest).Execute()
+	resp, r, err := apiClient.SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementBookingPut(context.Background()).XApiKey(xApiKey).XAppKey(xAppKey).XVersion(xVersion).Origin(origin).SecurePFQuoteBookingRequest(securePFQuoteBookingRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecureEmbeddedPremiumFinanceEndorsementsAPI.SecureEpfQuoteEndorsementBookingPut``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -134,7 +134,7 @@ Name | Type | Description  | Notes
  **xAppKey** | **string** | an authorization header | 
  **xVersion** | **float32** | x-version | 
  **origin** | **string** | origin | 
- **pFQuoteBookingRequest** | [**PFQuoteBookingRequest**](PFQuoteBookingRequest.md) | PFQuoteBooking Request details | 
+ **securePFQuoteBookingRequest** | [**SecurePFQuoteBookingRequest**](SecurePFQuoteBookingRequest.md) | PFQuoteBooking Request details | 
 
 ### Return type
 
@@ -142,7 +142,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 
@@ -177,7 +177,7 @@ func main() {
 	xAppKey := "xAppKey_example" // string | an authorization header
 	xVersion := float32(8.14) // float32 | x-version
 	origin := "origin_example" // string | origin
-	pFEndorsementRequest := *openapiclient.NewPFEndorsementRequest(*openapiclient.NewPFEndorsementRequestQuote("AgreementId_example", "MerchantReference_example", []openapiclient.PFEndorsementRequestQuotePoliciesInner{*openapiclient.NewPFEndorsementRequestQuotePoliciesInner(float32(123), "EffectiveDate_example", "ExpirationDate_example")})) // PFEndorsementRequest | PF Endorsement Request details
+	pFEndorsementRequest := *openapiclient.NewPFEndorsementRequest(*openapiclient.NewPFEndorsementRequestQuote(int32(123), "MerchantReference_example", []openapiclient.PFEndorsementRequestQuotePoliciesInner{*openapiclient.NewPFEndorsementRequestQuotePoliciesInner(float32(123), "EffectiveDate_example", "ExpirationDate_example")})) // PFEndorsementRequest | PF Endorsement Request details
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -214,7 +214,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[x-api-key](../README.md#x-api-key), [x-app-key](../README.md#x-app-key)
+No authorization required
 
 ### HTTP request headers
 

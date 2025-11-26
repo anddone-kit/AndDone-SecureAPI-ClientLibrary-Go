@@ -5,19 +5,19 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccountNumber** | Pointer to **string** |  | [optional] 
-**AgreementId** | **string** | This denotes the agreementId received in check endorsement API. | 
+**AgreementId** | **int32** | This denotes the agreementId received in check endorsement API. | 
 **MerchantReference** | **string** |  | 
 **Policies** | [**[]PFEndorsementRequestQuotePoliciesInner**](PFEndorsementRequestQuotePoliciesInner.md) |  | 
 **Details** | Pointer to [**PFEndorsementRequestQuoteDetails**](PFEndorsementRequestQuoteDetails.md) |  | [optional] 
 **Insured** | Pointer to [**PFEndorsementRequestQuoteInsured**](PFEndorsementRequestQuoteInsured.md) |  | [optional] 
-**Agent** | Pointer to [**PFEndorsementRequestQuoteAgent**](PFEndorsementRequestQuoteAgent.md) |  | [optional] 
+**Agent** | Pointer to [**PFLiteSecureQuoteRequestAgent**](PFLiteSecureQuoteRequestAgent.md) |  | [optional] 
 **Communication** | Pointer to [**PFEndorsementRequestQuoteCommunication**](PFEndorsementRequestQuoteCommunication.md) |  | [optional] 
 
 ## Methods
 
 ### NewPFEndorsementRequestQuote
 
-`func NewPFEndorsementRequestQuote(agreementId string, merchantReference string, policies []PFEndorsementRequestQuotePoliciesInner, ) *PFEndorsementRequestQuote`
+`func NewPFEndorsementRequestQuote(agreementId int32, merchantReference string, policies []PFEndorsementRequestQuotePoliciesInner, ) *PFEndorsementRequestQuote`
 
 NewPFEndorsementRequestQuote instantiates a new PFEndorsementRequestQuote object
 This constructor will assign default values to properties that have it defined,
@@ -59,20 +59,20 @@ HasAccountNumber returns a boolean if a field has been set.
 
 ### GetAgreementId
 
-`func (o *PFEndorsementRequestQuote) GetAgreementId() string`
+`func (o *PFEndorsementRequestQuote) GetAgreementId() int32`
 
 GetAgreementId returns the AgreementId field if non-nil, zero value otherwise.
 
 ### GetAgreementIdOk
 
-`func (o *PFEndorsementRequestQuote) GetAgreementIdOk() (*string, bool)`
+`func (o *PFEndorsementRequestQuote) GetAgreementIdOk() (*int32, bool)`
 
 GetAgreementIdOk returns a tuple with the AgreementId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAgreementId
 
-`func (o *PFEndorsementRequestQuote) SetAgreementId(v string)`
+`func (o *PFEndorsementRequestQuote) SetAgreementId(v int32)`
 
 SetAgreementId sets AgreementId field to given value.
 
@@ -169,20 +169,20 @@ HasInsured returns a boolean if a field has been set.
 
 ### GetAgent
 
-`func (o *PFEndorsementRequestQuote) GetAgent() PFEndorsementRequestQuoteAgent`
+`func (o *PFEndorsementRequestQuote) GetAgent() PFLiteSecureQuoteRequestAgent`
 
 GetAgent returns the Agent field if non-nil, zero value otherwise.
 
 ### GetAgentOk
 
-`func (o *PFEndorsementRequestQuote) GetAgentOk() (*PFEndorsementRequestQuoteAgent, bool)`
+`func (o *PFEndorsementRequestQuote) GetAgentOk() (*PFLiteSecureQuoteRequestAgent, bool)`
 
 GetAgentOk returns a tuple with the Agent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAgent
 
-`func (o *PFEndorsementRequestQuote) SetAgent(v PFEndorsementRequestQuoteAgent)`
+`func (o *PFEndorsementRequestQuote) SetAgent(v PFLiteSecureQuoteRequestAgent)`
 
 SetAgent sets Agent field to given value.
 

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **MerchantId** | Pointer to **string** |  | [optional] 
 **PreviousEventStatus** | Pointer to **string** |  | [optional] 
 **EventStatus** | Pointer to **string** |  | [optional] 
-**VoidedCount** | Pointer to **float32** |  | [optional] 
+**VoidedCount** | Pointer to **int32** |  | [optional] 
 **VoidedAmount** | Pointer to **float32** |  | [optional] 
 **ClosedOn** | Pointer to **string** |  | [optional] 
 **EventDate** | Pointer to **string** |  | [optional] 
@@ -165,20 +165,20 @@ HasEventStatus returns a boolean if a field has been set.
 
 ### GetVoidedCount
 
-`func (o *PaymentBatchEventLogResponse) GetVoidedCount() float32`
+`func (o *PaymentBatchEventLogResponse) GetVoidedCount() int32`
 
 GetVoidedCount returns the VoidedCount field if non-nil, zero value otherwise.
 
 ### GetVoidedCountOk
 
-`func (o *PaymentBatchEventLogResponse) GetVoidedCountOk() (*float32, bool)`
+`func (o *PaymentBatchEventLogResponse) GetVoidedCountOk() (*int32, bool)`
 
 GetVoidedCountOk returns a tuple with the VoidedCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVoidedCount
 
-`func (o *PaymentBatchEventLogResponse) SetVoidedCount(v float32)`
+`func (o *PaymentBatchEventLogResponse) SetVoidedCount(v int32)`
 
 SetVoidedCount sets VoidedCount field to given value.
 

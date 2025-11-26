@@ -11,10 +11,15 @@ package openapi
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"testing"
+
+	openapiclient "github.com/FMK-Agency/anddone-go-sdk-openapi-codegen"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"testing"
-	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
 )
 
 func Test_openapi_SecurePaymentBatchingAPIService(t *testing.T) {
@@ -22,11 +27,34 @@ func Test_openapi_SecurePaymentBatchingAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	filename := "config.json"
+	jsonFile, err := os.Open(filename)
+	if err != nil {
+		fmt.Printf("Unable to open file %s", filename)
+	}
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var keys Key
+
+	json.Unmarshal(byteValue, &keys)
+
 	t.Run("Test SecurePaymentBatchingAPIService SecureBatchesDetailsPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesDetailsPost(context.Background()).Execute()
+		batchId := "q0xWjmvQ"
+
+		var request openapiclient.SecurePaymentBatchDetailsRequest
+		request.BatchId = batchId
+
+		ctx := apiClient.SecurePaymentBatchingAPI.SecureBatchesDetailsPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecurePaymentBatchDetailsRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesDetailsPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -36,9 +64,21 @@ func Test_openapi_SecurePaymentBatchingAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentBatchingAPIService SecureBatchesExecutePost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesExecutePost(context.Background()).Execute()
+		batchId := "q0xWjmvQ"
+
+		var request openapiclient.SecureBatchExecuteRequest
+		request.BatchId = batchId
+
+		ctx := apiClient.SecurePaymentBatchingAPI.SecureBatchesExecutePost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecureBatchExecuteRequest(request)
+
+		httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesExecutePostExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
@@ -47,9 +87,15 @@ func Test_openapi_SecurePaymentBatchingAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentBatchingAPIService SecureBatchesPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesPost(context.Background()).Execute()
+		ctx := apiClient.SecurePaymentBatchingAPI.SecureBatchesPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+
+		resp, httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -59,9 +105,21 @@ func Test_openapi_SecurePaymentBatchingAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentBatchingAPIService SecureBatchesTimelinesPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesTimelinesPost(context.Background()).Execute()
+		batchId := "q0xWjmvQ"
+
+		var request openapiclient.SecurePaymentBatchDetailsRequest
+		request.BatchId = batchId
+
+		ctx := apiClient.SecurePaymentBatchingAPI.SecureBatchesTimelinesPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.SecurePaymentBatchDetailsRequest(request)
+
+		resp, httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesTimelinesPostExecute(ctx)
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -71,9 +129,26 @@ func Test_openapi_SecurePaymentBatchingAPIService(t *testing.T) {
 
 	t.Run("Test SecurePaymentBatchingAPIService SecureBatchesTransactionsCancelPost", func(t *testing.T) {
 
-		t.Skip("skip test")  // remove to run test
+		t.Skip("skip test") // remove to run test
 
-		httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesTransactionsCancelPost(context.Background()).Execute()
+		merchantId := keys.XAppKey
+		batchId := "q0xWjmvQ"
+		voidReason := "Duplicate Payments"
+
+		var request openapiclient.PaymentBatchCancellationRequest
+		request.MerchantId = merchantId
+		request.BatchId = batchId
+		request.VoidReason = voidReason
+		request.TransactionIds = []string{"878f4804-690b-455c-9ffa-df8a88311255"}
+
+		ctx := apiClient.SecurePaymentBatchingAPI.SecureBatchesTransactionsCancelPost(context.Background())
+		ctx = ctx.XApiKey(keys.XApiKey)
+		ctx = ctx.XAppKey(keys.XAppKey)
+		ctx = ctx.XVersion(keys.XVersion)
+		ctx = ctx.Origin(keys.Origin)
+		ctx = ctx.PaymentBatchCancellationRequest(request)
+
+		httpRes, err := apiClient.SecurePaymentBatchingAPI.SecureBatchesTransactionsCancelPostExecute(ctx)
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
