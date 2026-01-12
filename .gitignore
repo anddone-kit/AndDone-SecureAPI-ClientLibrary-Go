@@ -23,3 +23,4 @@ _testmain.go
 *.test
 *.prof
 config.json
+test\api_explorer_test.go
