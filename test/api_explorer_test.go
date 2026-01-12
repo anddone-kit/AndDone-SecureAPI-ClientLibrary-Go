@@ -28,8 +28,8 @@ func Test_api_explorer(t *testing.T) {
 	json.Unmarshal([]byte(data), &requestBody)
 
 	ctx := apiClient.SecurePaymentsAPI.SecurePaymentsdetailsPost(context.Background())
-	ctx = ctx.XApiKey("T3Hj93GzbuhMLiNQg/yJ/yNArhFJeEHoSLyFZ9IBQkY=")
-	ctx = ctx.XAppKey("bdYqRMdn")
+	ctx = ctx.XApiKey("YOUR_API_KEY")
+	ctx = ctx.XAppKey("YOUR_APP_KEY")
 	ctx = ctx.XVersion(2.3)
 	ctx = ctx.Origin("136.34.79.196/32")
 	ctx = ctx.SecurePaymentDetailsRequest(requestBody)

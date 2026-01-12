@@ -151,7 +151,7 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 		var zero float32 = 0
 		expirationDate := "2025-12-01T00:00:00"
 
-		email := "dylan.smith@fmkagency.com"
+		email := "test@test.com"
 
 		var request openapiclient.QuoteRequest
 		request.PaymentIntentId = "78EQV6V8"
@@ -164,7 +164,7 @@ func Test_openapi_SecureEmbeddedPremiumFinanceAPIService(t *testing.T) {
 		request.Insured = openapiclient.QuoteRequestInsured{
 			UniqueId:            &uniqueId,
 			AgentCustomerNumber: &agentCustomerNumber,
-			Email:               "dylan.smith@fmkagency.com",
+			Email:               "test@test.com",
 			Address: openapiclient.QuoteRequestInsuredAddress{
 				Name:     insuredName,
 				Address1: insuredAddress1,

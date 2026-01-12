@@ -72,13 +72,24 @@ ctx = context.WithValue(context.Background(), openapi.ContextOperationServerVari
 })
 ```
 
+## Getting Started
+
+1. Find and note your company AndDone Developer settings
+    1. Login to (UAT) https://portal.uat.anddone.com/   (Production) https://portal.anddone.com/
+    2. In the left menu, click "Developer" then "API Keys"
+    3. Your xApiKey will be the API Key
+    4. Your xAppKey will be the App Key
+2. Find your Origin by opening a browser and browse to: https://www.whatsmyip.org/  Your origin will be your IP Address
+3. Create a settings file to contain AndDone specific settings
+   1. Rename config.example.json to config.json
+   2. Input your API key, App key, and origin into the appropriate key values of config.json
+
 ## Documentation for API Endpoints
 
 All URIs are relative to *https://api.uat.anddone.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*SecureAutopayEnrollmentAPI* | [**SecureAutopayenrollmentPost**](docs/SecureAutopayEnrollmentAPI.md#secureautopayenrollmentpost) | **Post** /secure/autopayenrollment | This API is used for Autopay Enrollment.
 *SecureEmbeddedPremiumFinanceAPI* | [**SecureEpfMerchantsQuotesPolicyPut**](docs/SecureEmbeddedPremiumFinanceAPI.md#secureepfmerchantsquotespolicyput) | **Put** /secure/epf/merchants/quotes/policy | This API is will update the policy number
 *SecureEmbeddedPremiumFinanceAPI* | [**SecureEpfQuotesBookingPut**](docs/SecureEmbeddedPremiumFinanceAPI.md#secureepfquotesbookingput) | **Put** /secure/epf/quotes/booking | This API will update PFA to book a quote.
 *SecureEmbeddedPremiumFinanceAPI* | [**SecureEpfQuotesCaptureesignPut**](docs/SecureEmbeddedPremiumFinanceAPI.md#secureepfquotescaptureesignput) | **Put** /secure/epf/quotes/captureesign | This API will eSign the pfa with insured name.
@@ -89,10 +100,11 @@ Class | Method | HTTP request | Description
 *SecureEmbeddedPremiumFinanceEndorsementsAPI* | [**SecureEpfEndorsementsPost**](docs/SecureEmbeddedPremiumFinanceEndorsementsAPI.md#secureepfendorsementspost) | **Post** /secure/epf/endorsements | This API will do a check of eligibility of account
 *SecureEmbeddedPremiumFinanceEndorsementsAPI* | [**SecureEpfQuoteEndorsementBookingPut**](docs/SecureEmbeddedPremiumFinanceEndorsementsAPI.md#secureepfquoteendorsementbookingput) | **Put** /secure/epf/quote/endorsement/booking | This API will update PFA to book a endorsement quote.
 *SecureEmbeddedPremiumFinanceEndorsementsAPI* | [**SecureEpfQuoteEndorsementPost**](docs/SecureEmbeddedPremiumFinanceEndorsementsAPI.md#secureepfquoteendorsementpost) | **Post** /secure/epf/quote/endorsement | This API will do return a quote for an existing policy or new policy for an existing account
+*SecureOrumAPI* | [**SecureBankaccountsDetailsPost**](docs/SecureOrumAPI.md#securebankaccountsdetailspost) | **Post** /secure/bankaccounts/details | This API will request for verified bank account.
+*SecureOrumAPI* | [**SecureBankaccountsVerifyPost**](docs/SecureOrumAPI.md#securebankaccountsverifypost) | **Post** /secure/bankaccounts/verify | This API will request for account verification.
 *SecureOutboundPaymentsAPI* | [**VendorapiSecureOutboundPaymentsTimelinesPost**](docs/SecureOutboundPaymentsAPI.md#vendorapisecureoutboundpaymentstimelinespost) | **Post** /vendorapi/secure/outboundPayments/timelines | This API gets outbound payment timelines
 *SecureOutboundPaymentsAPI* | [**VendorapiSecureOutboundpaymentsCancelPost**](docs/SecureOutboundPaymentsAPI.md#vendorapisecureoutboundpaymentscancelpost) | **Post** /vendorapi/secure/outboundpayments/cancel | This API cancel outbound payment request
 *SecureOutboundPaymentsAPI* | [**VendorapiSecureOutboundpaymentsDetailPost**](docs/SecureOutboundPaymentsAPI.md#vendorapisecureoutboundpaymentsdetailpost) | **Post** /vendorapi/secure/outboundpayments/detail | This API fetch outbound payment by paymentId
-*SecureOutboundPaymentsAPI* | [**VendorapiSecureOutboundpaymentsImagePost**](docs/SecureOutboundPaymentsAPI.md#vendorapisecureoutboundpaymentsimagepost) | **Post** /vendorapi/secure/outboundpayments/image | This API gets outbound payment JPG image in Base64 string format
 *SecureOutboundPaymentsAPI* | [**VendorapiSecureOutboundpaymentsPost**](docs/SecureOutboundPaymentsAPI.md#vendorapisecureoutboundpaymentspost) | **Post** /vendorapi/secure/outboundpayments | This API creates outbound payment request
 *SecureOutboundPaymentsAPI* | [**VendorapiSecureOutboundpaymentsSearchPost**](docs/SecureOutboundPaymentsAPI.md#vendorapisecureoutboundpaymentssearchpost) | **Post** /vendorapi/secure/outboundpayments/search | This API gets all outbound payment
 *SecurePaymentBatchingAPI* | [**SecureBatchesDetailsPost**](docs/SecurePaymentBatchingAPI.md#securebatchesdetailspost) | **Post** /secure/batches/details | This API is used for getting Secure Payment Batch Details
@@ -136,8 +148,6 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
- - [AutoPayEnrollmentRequest](docs/AutoPayEnrollmentRequest.md)
- - [AutoPayEnrollmentResponse](docs/AutoPayEnrollmentResponse.md)
  - [BankDetailDto](docs/BankDetailDto.md)
  - [CancelPaymentRequestDTO](docs/CancelPaymentRequestDTO.md)
  - [DataDto](docs/DataDto.md)
@@ -146,7 +156,6 @@ Class | Method | HTTP request | Description
  - [HeadingDto](docs/HeadingDto.md)
  - [MerchantTransactionEntityResponse](docs/MerchantTransactionEntityResponse.md)
  - [MerchantTransactionEntityResponseDataInner](docs/MerchantTransactionEntityResponseDataInner.md)
- - [OutboundPaymentImageResponseDTO](docs/OutboundPaymentImageResponseDTO.md)
  - [OutboundPaymentTimelineResponseDTOInner](docs/OutboundPaymentTimelineResponseDTOInner.md)
  - [PFCheckEndorsementsRequest](docs/PFCheckEndorsementsRequest.md)
  - [PFCheckEndorsementsResponse](docs/PFCheckEndorsementsResponse.md)
@@ -154,6 +163,8 @@ Class | Method | HTTP request | Description
  - [PFCheckEndorsementsResponseItemPoliciesInner](docs/PFCheckEndorsementsResponseItemPoliciesInner.md)
  - [PFEndorsementRequest](docs/PFEndorsementRequest.md)
  - [PFEndorsementRequestQuote](docs/PFEndorsementRequestQuote.md)
+ - [PFEndorsementRequestQuoteAgent](docs/PFEndorsementRequestQuoteAgent.md)
+ - [PFEndorsementRequestQuoteAgentAddress](docs/PFEndorsementRequestQuoteAgentAddress.md)
  - [PFEndorsementRequestQuoteCommunication](docs/PFEndorsementRequestQuoteCommunication.md)
  - [PFEndorsementRequestQuoteDetails](docs/PFEndorsementRequestQuoteDetails.md)
  - [PFEndorsementRequestQuoteDetailsRecurringACH](docs/PFEndorsementRequestQuoteDetailsRecurringACH.md)
@@ -187,8 +198,6 @@ Class | Method | HTTP request | Description
  - [PFLiteQuoteByPaymentLinkResponsePoliciesInner](docs/PFLiteQuoteByPaymentLinkResponsePoliciesInner.md)
  - [PFLiteQuoteByPaymentLinkResponsePoliciesInnerCarrier](docs/PFLiteQuoteByPaymentLinkResponsePoliciesInnerCarrier.md)
  - [PFLiteSecureQuoteRequest](docs/PFLiteSecureQuoteRequest.md)
- - [PFLiteSecureQuoteRequestAgent](docs/PFLiteSecureQuoteRequestAgent.md)
- - [PFLiteSecureQuoteRequestAgentAddress](docs/PFLiteSecureQuoteRequestAgentAddress.md)
  - [PFLiteSecureQuoteRequestInsured](docs/PFLiteSecureQuoteRequestInsured.md)
  - [PFLiteSecureQuoteRequestInsuredAddress](docs/PFLiteSecureQuoteRequestInsuredAddress.md)
  - [PFLiteSecureQuoteRequestMerchant](docs/PFLiteSecureQuoteRequestMerchant.md)
@@ -223,10 +232,8 @@ Class | Method | HTTP request | Description
  - [PaymentIntentRequestSplitsInner](docs/PaymentIntentRequestSplitsInner.md)
  - [PaymentIntentResponse](docs/PaymentIntentResponse.md)
  - [PaymentIntentResponseCustomersInner](docs/PaymentIntentResponseCustomersInner.md)
- - [PaymentIntentResponseIntent](docs/PaymentIntentResponseIntent.md)
  - [PaymentLinkExpiresResponse](docs/PaymentLinkExpiresResponse.md)
  - [PaymentLinkRequest](docs/PaymentLinkRequest.md)
- - [PaymentLinkRequestReferenceDataListInner](docs/PaymentLinkRequestReferenceDataListInner.md)
  - [PaymentLinkRequestSettings](docs/PaymentLinkRequestSettings.md)
  - [PaymentLinkRequestSettingsIntent](docs/PaymentLinkRequestSettingsIntent.md)
  - [PaymentLinkResponse](docs/PaymentLinkResponse.md)
@@ -249,6 +256,7 @@ Class | Method | HTTP request | Description
  - [PaymentTimeLineRequestDto](docs/PaymentTimeLineRequestDto.md)
  - [QuoteRequest](docs/QuoteRequest.md)
  - [QuoteRequestAgent](docs/QuoteRequestAgent.md)
+ - [QuoteRequestAgentAddress](docs/QuoteRequestAgentAddress.md)
  - [QuoteRequestDetails](docs/QuoteRequestDetails.md)
  - [QuoteRequestInsured](docs/QuoteRequestInsured.md)
  - [QuoteRequestInsuredAddress](docs/QuoteRequestInsuredAddress.md)
@@ -264,7 +272,6 @@ Class | Method | HTTP request | Description
  - [SecureBatchExecuteRequest](docs/SecureBatchExecuteRequest.md)
  - [SecureCancelledTransactionResponse](docs/SecureCancelledTransactionResponse.md)
  - [SecureMerchantTokenShortResponse](docs/SecureMerchantTokenShortResponse.md)
- - [SecurePFQuoteBookingRequest](docs/SecurePFQuoteBookingRequest.md)
  - [SecurePaymentBatchDetailsRequest](docs/SecurePaymentBatchDetailsRequest.md)
  - [SecurePaymentDetailsRequest](docs/SecurePaymentDetailsRequest.md)
  - [SecurePaymentLinkRequest](docs/SecurePaymentLinkRequest.md)
@@ -295,18 +302,17 @@ Class | Method | HTTP request | Description
  - [TokenLinkResponseDataInner](docs/TokenLinkResponseDataInner.md)
  - [TokenLinkSecureRequest](docs/TokenLinkSecureRequest.md)
  - [TokenLinkSecureRequestCustomersInner](docs/TokenLinkSecureRequestCustomersInner.md)
+ - [TokenLinkSecureRequestIntent](docs/TokenLinkSecureRequestIntent.md)
  - [TokenRequest](docs/TokenRequest.md)
  - [TransactionDetailResponse](docs/TransactionDetailResponse.md)
  - [TransactionDetailResponseSplitsInner](docs/TransactionDetailResponseSplitsInner.md)
  - [TransactionDetailResponseTenderInfo](docs/TransactionDetailResponseTenderInfo.md)
  - [TransactionPaymentResponse](docs/TransactionPaymentResponse.md)
  - [TransactionPaymentResponseAchTenderInfo](docs/TransactionPaymentResponseAchTenderInfo.md)
- - [TransactionPaymentResponseAchTenderInfoCommissionType](docs/TransactionPaymentResponseAchTenderInfoCommissionType.md)
  - [TransactionPaymentResponseBillingContact](docs/TransactionPaymentResponseBillingContact.md)
  - [TransactionPaymentResponseBillingContactAddress](docs/TransactionPaymentResponseBillingContactAddress.md)
  - [TransactionPaymentResponseBillingContactName](docs/TransactionPaymentResponseBillingContactName.md)
  - [TransactionPaymentResponseCcTenderInfo](docs/TransactionPaymentResponseCcTenderInfo.md)
- - [TransactionPaymentResponseRefundOrigin](docs/TransactionPaymentResponseRefundOrigin.md)
  - [TransactionPaymentResponseRefundTransactions](docs/TransactionPaymentResponseRefundTransactions.md)
  - [TransactionPaymentResponseRefundTransactionsDataInner](docs/TransactionPaymentResponseRefundTransactionsDataInner.md)
  - [TransactionPaymentResponseTransactionEntitySplitResponsesInner](docs/TransactionPaymentResponseTransactionEntitySplitResponsesInner.md)
@@ -321,19 +327,24 @@ Class | Method | HTTP request | Description
  - [VendorResponseDTOTemplate](docs/VendorResponseDTOTemplate.md)
  - [VendorResponseDTOVerificationResultsInner](docs/VendorResponseDTOVerificationResultsInner.md)
  - [VendorTimelineResponseListInner](docs/VendorTimelineResponseListInner.md)
+ - [VerificationEntityRequest](docs/VerificationEntityRequest.md)
+ - [VerifyBankAccountRequest](docs/VerifyBankAccountRequest.md)
+ - [VerifyBankAccountRequestBankAccountEntity](docs/VerifyBankAccountRequestBankAccountEntity.md)
+ - [VerifyBankAccountResponse](docs/VerifyBankAccountResponse.md)
+ - [VerifyBankAccountResponseHttpResponse](docs/VerifyBankAccountResponseHttpResponse.md)
 
 
 ## Documentation For Authorization
 
 
 Authentication schemes defined for the API:
-### api-key
+### x-api-key
 
 - **Type**: API key
 - **API key parameter name**: x-api-key
 - **Location**: HTTP header
 
-Note, each API key must be added to a map of `map[string]APIKey` where the key is: api-key and passed in as the auth context for each request.
+Note, each API key must be added to a map of `map[string]APIKey` where the key is: x-api-key and passed in as the auth context for each request.
 
 Example
 
@@ -342,19 +353,19 @@ auth := context.WithValue(
 		context.Background(),
 		openapi.ContextAPIKeys,
 		map[string]openapi.APIKey{
-			"api-key": {Key: "API_KEY_STRING"},
+			"x-api-key": {Key: "API_KEY_STRING"},
 		},
 	)
 r, err := client.Service.Operation(auth, args)
 ```
 
-### app-key
+### x-app-key
 
 - **Type**: API key
 - **API key parameter name**: x-app-key
 - **Location**: HTTP header
 
-Note, each API key must be added to a map of `map[string]APIKey` where the key is: app-key and passed in as the auth context for each request.
+Note, each API key must be added to a map of `map[string]APIKey` where the key is: x-app-key and passed in as the auth context for each request.
 
 Example
 
@@ -363,7 +374,7 @@ auth := context.WithValue(
 		context.Background(),
 		openapi.ContextAPIKeys,
 		map[string]openapi.APIKey{
-			"app-key": {Key: "API_KEY_STRING"},
+			"x-app-key": {Key: "API_KEY_STRING"},
 		},
 	)
 r, err := client.Service.Operation(auth, args)

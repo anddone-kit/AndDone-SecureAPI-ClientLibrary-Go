@@ -116,7 +116,7 @@ func Test_openapi_SecureEmbeddedPremiumFinanceEndorsementsAPIService(t *testing.
 		state := "MO"
 		zip := "64105"
 
-		email := "dylan.smith@fmkagency.com"
+		email := "test@test.com"
 
 		var request openapiclient.PFEndorsementRequest
 		request.Quote = openapiclient.PFEndorsementRequestQuote{
